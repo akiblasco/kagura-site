@@ -1,0 +1,4326 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Has USD/JPY decoupled from US–Japan interest-rate differentials? Findings, methods, data and the preliminary manuscript of Project KAGURA, 1981–2026">
+      
+      
+      
+        <link rel="canonical" href="https://akiblasco.github.io/kagura-site/decisions/0008-h1b-long-run-protocol/">
+      
+      
+        <link rel="prev" href="../0007-exploratory-structural-break-dating/">
+      
+      
+        <link rel="next" href="../0009-official-policy-event-data/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>0008 H1b long-run protocol - KAGURA Research</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../assets/external/fonts.googleapis.com/css.804a7bde.css">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/external/fonts.googleapis.com/css2.4ffb4530.css">
+    
+      <link rel="stylesheet" href="../../assets/kagura.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0008-h1b-long-run-levels-relationship-confirmatory-claim-not-assessable-exploratory-plan" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KAGURA Research" class="md-header__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KAGURA Research
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              0008 H1b long-run protocol
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../findings/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Findings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../data/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explore the data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../methods/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../learning/INDEX/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../paper/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Research paper
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../reproducibility/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reproducibility
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KAGURA Research" class="md-nav__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    KAGURA Research
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../findings/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Findings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/reports/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full reports
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Full reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/reports/00-research-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research overview (v0.1 foundation)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/reports/01-h1a-short-run-comovement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1a · Short-run sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/reports/02-h1b-long-run-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1b · Long-run fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/phase-a-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase A · Structural breaks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/phase-c-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase C · Policy events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA Research &amp; Learning Companion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/textbook/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Textbook
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Textbook
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/exchange-rates-logs-real-depreciation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Exchange rates, logs and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/regression-coefficients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Regression and interpreting coefficients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/stationarity-unit-roots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Stationarity, unit roots and differencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/hypothesis-testing-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Hypothesis tests, intervals and uncertainty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economics and finance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-series econometrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/cheatsheets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheatsheets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheatsheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/fx-inflation-ppp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FX, inflation, PPP and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, intervals and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series, stationarity and cointegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/kagura-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA results, decisions and limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/journal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case study
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/journal/h1b-methodological-journey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How H1b became "not assessable"
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research paper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reproducibility/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproducibility/supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper supplement S1–S6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproducibility/site-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintaining this site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RESEARCH_SPEC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../HYPOTHESES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hypotheses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions (ADRs)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions (ADRs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0001-sample-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0001 Sample period
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0002-data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0002 Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0003-time-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0003 Time alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0004-h1-exploratory-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0004 H1 exploratory specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0005-carried-share-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0005 Carried-share guard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0006-h1-formal-testing-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0006 H1 formal testing protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0007-exploratory-structural-break-dating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0007 Exploratory structural-break dating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0008 H1b long-run protocol
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0008 H1b long-run protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-decision-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Decision summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-disclosure-what-had-been-seen-before-this-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Disclosure: what had been seen before this ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-original-hypothesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The original hypothesis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-eligibility-requirements-for-a-confirmatory-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Eligibility requirements for a confirmatory method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-why-andrewskim-2006-was-rejected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Why Andrews–Kim (2006) was rejected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-why-wagnerwied-2017-was-rejected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Why Wagner–Wied (2017) was rejected
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Why Wagner–Wied (2017) was rejected">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-source-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Source verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-theoretical-applicability-decisive-regardless-of-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Theoretical applicability (decisive regardless of simulation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-finite-sample-pilot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Finite-sample pilot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-why-the-search-for-a-confirmatory-method-ends-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Why the search for a confirmatory method ends here
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-methodological-infeasibility-empirical-rejection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Methodological infeasibility ≠ empirical rejection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Methodological infeasibility ≠ empirical rejection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-exploratory-significance-levels-do-not-inherit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Exploratory significance levels do not inherit α
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-model-implied-benchmark-fundamental-fair-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Model-implied benchmark ≠ fundamental fair value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-retained-facts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Retained facts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Retained facts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-data-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Data design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-cpi-files-counts-missingness-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 CPI files: counts, missingness and provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-verified-critical-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Verified critical values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-exploratory-h1b-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Exploratory H1b plan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Exploratory H1b plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#90-rules-for-every-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.0 Rules for every step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#91-nominal-vs-real-usdjpy-stage-1-descriptive-no-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Nominal vs real USD/JPY (Stage 1, descriptive, no models)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-integration-diagnostics-stage-1-pre-period" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Integration diagnostics (Stage 1, pre-period)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-estimator-applicability-stage-1-decided-from-92-before-any-levels-estimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Estimator applicability (Stage 1; decided from §9.2 before any levels estimate)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-long-run-model-assessment-stage-1-pre-period" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Long-run model assessment (Stage 1, pre-period)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-stage-2-pre-2022-fit-and-post-2022-deviations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Stage 2: pre-2022 fit and post-2022 deviations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#96-stage-2-regimes-and-omitted-fundamentals-descriptive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Stage 2: regimes and omitted fundamentals (descriptive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#97-stage-1-deliverables-and-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 Stage 1 deliverables and checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-reconciliation-with-adr-0006-frozen-not-modified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Reconciliation with ADR 0006 (frozen; not modified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-remaining-assumptions-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Remaining assumptions and limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-companion-material-and-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Companion material and references
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-order-of-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Order of operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0009-official-policy-event-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0009 Official policy-event data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0010-policy-event-collection-clarifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0010 Policy-event collection clarifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0011-validation-resolution-and-scoped-break-reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0011 Validation resolution and scoped break reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0012-bai-interval-correction-and-audit-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0012 Bai interval correction and audit resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0013-phase-c-event-comparison-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0013 Phase C event-comparison protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0014-phase-c-implementation-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0014 Phase C implementation conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-decision-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Decision summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-disclosure-what-had-been-seen-before-this-adr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Disclosure: what had been seen before this ADR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-original-hypothesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The original hypothesis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-eligibility-requirements-for-a-confirmatory-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Eligibility requirements for a confirmatory method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-why-andrewskim-2006-was-rejected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Why Andrews–Kim (2006) was rejected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-why-wagnerwied-2017-was-rejected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Why Wagner–Wied (2017) was rejected
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Why Wagner–Wied (2017) was rejected">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-source-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Source verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-theoretical-applicability-decisive-regardless-of-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Theoretical applicability (decisive regardless of simulation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-finite-sample-pilot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Finite-sample pilot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-why-the-search-for-a-confirmatory-method-ends-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Why the search for a confirmatory method ends here
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-methodological-infeasibility-empirical-rejection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Methodological infeasibility ≠ empirical rejection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Methodological infeasibility ≠ empirical rejection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-exploratory-significance-levels-do-not-inherit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Exploratory significance levels do not inherit α
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-model-implied-benchmark-fundamental-fair-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Model-implied benchmark ≠ fundamental fair value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-retained-facts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Retained facts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Retained facts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-data-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Data design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-cpi-files-counts-missingness-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 CPI files: counts, missingness and provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-verified-critical-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Verified critical values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-exploratory-h1b-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Exploratory H1b plan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Exploratory H1b plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#90-rules-for-every-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.0 Rules for every step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#91-nominal-vs-real-usdjpy-stage-1-descriptive-no-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Nominal vs real USD/JPY (Stage 1, descriptive, no models)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-integration-diagnostics-stage-1-pre-period" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Integration diagnostics (Stage 1, pre-period)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-estimator-applicability-stage-1-decided-from-92-before-any-levels-estimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Estimator applicability (Stage 1; decided from §9.2 before any levels estimate)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-long-run-model-assessment-stage-1-pre-period" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Long-run model assessment (Stage 1, pre-period)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-stage-2-pre-2022-fit-and-post-2022-deviations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Stage 2: pre-2022 fit and post-2022 deviations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#96-stage-2-regimes-and-omitted-fundamentals-descriptive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Stage 2: regimes and omitted fundamentals (descriptive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#97-stage-1-deliverables-and-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 Stage 1 deliverables and checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-reconciliation-with-adr-0006-frozen-not-modified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Reconciliation with ADR 0006 (frozen; not modified)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-remaining-assumptions-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Remaining assumptions and limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-companion-material-and-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Companion material and references
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-order-of-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Order of operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../reproducibility/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Reproducibility
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../0001-sample-period/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Decisions (ADRs)
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0008-h1b-long-run-levels-relationship-confirmatory-claim-not-assessable-exploratory-plan">ADR 0008 — H1b Long-Run Levels Relationship: Confirmatory Claim Not Assessable; Exploratory Plan<a class="headerlink" href="#adr-0008-h1b-long-run-levels-relationship-confirmatory-claim-not-assessable-exploratory-plan" title="Permanent link">&para;</a></h1>
+<p>Date: 2026-10-23.</p>
+<p><strong>Status: FROZEN 2026-10-24 (revision 5 final: reviewer decisions E1–E4 plus the §9.3
+I(2) correction).</strong></p>
+<ul>
+<li><strong>Freezing</strong> means committing this file and its two companion folders (§12), then
+  pushing. This must happen before any historical H1b regression or test is run, as for
+  ADR 0006 (§11).</li>
+<li><strong>After freezing,</strong> any change needs a new ADR.</li>
+<li><strong>History.</strong> Superseded drafts (revisions 2–4, the Wagner–Wied pilot report and the first
+  revision-5 draft) are in <code>docs/decisions/superseded/0008/</code>. They are history, not
+  authority.</li>
+</ul>
+<h2 id="0-decision-summary">0. Decision summary<a class="headerlink" href="#0-decision-summary" title="Permanent link">&para;</a></h2>
+<p>Approved by the reviewer on 2026-10-23:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>H1b's confirmatory claim (§2) is <strong>NOT ASSESSABLE</strong> with the methods evaluated.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>H1b's α = 0.025 (ADR 0006 §8) is <strong>unused</strong>. It is not reallocated to H1a or to anything else.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The Andrews–Kim and Wagner–Wied results (§4–§5) are <strong>methodological findings from synthetic data</strong>. They are not empirical evidence about USD/JPY.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>H1b continues as <strong>explicitly exploratory</strong> research (§9).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>No exploratory result may be presented as confirming or rejecting the claim in §2.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The search for a confirmatory method has ended. No further candidate will be investigated (§6).</td>
+</tr>
+</tbody>
+</table>
+<p>H1 family error. H1a was run at 0.025 and was inconclusive. H1b spends nothing. The
+family-wise false-support probability for H1 is therefore at most 0.025, within the 0.05
+budget of ADR 0006 §8.</p>
+<h2 id="1-disclosure-what-had-been-seen-before-this-adr">1. Disclosure: what had been seen before this ADR<a class="headerlink" href="#1-disclosure-what-had-been-seen-before-this-adr" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Seen</th>
+<th>Source</th>
+<th>Bearing on H1b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Month-end USD/JPY ≈ 108 (2019-06) vs ≈ 160 (2026-08), at a similar 2Y differential</td>
+<td>README, levels scatter</td>
+<td>Anticipates a post-2022 gap</td>
+</tr>
+<tr>
+<td>The 1980s levels cloud shifts around the Plaza Accord</td>
+<td>Levels scatter</td>
+<td>Pre-period stability is doubtful (A4)</td>
+</tr>
+<tr>
+<td>ADF/KPSS on s and d, in levels and changes</td>
+<td><code>01_exploration</code> §6</td>
+<td>Integration order of s and d partly known</td>
+</tr>
+<tr>
+<td>H1a: β 6.44 → 4.05 (inconclusive); rolling β declined before 2022</td>
+<td><code>02_h1a_formal</code></td>
+<td>Any change may predate 2022-01 (A5)</td>
+</tr>
+<tr>
+<td>CPI-only facts (revision 2): calendar-month effects in Japanese CPI; tax months 1989-04, 1997-04, 2014-04 and 2019-10; x fell 88.7 log-points over 1981–2021</td>
+<td>Review session</td>
+<td>Seasonal and tax handling (§9.2)</td>
+</tr>
+<tr>
+<td>Japan CPI file structure and provenance (§8.2)</td>
+<td>Read-only check</td>
+<td>Resolves A9</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not computed on historical data:</strong>
+- no levels regression;
+- no bounds, ARDL, FM-OLS or D-OLS statistic;
+- no unit-root test on x;
+- no Andrews–Kim or Wagner–Wied statistic;
+- no residual.</p>
+<p>Every model simulation in §4–§5 used synthetic data only.</p>
+<h2 id="2-the-original-hypothesis">2. The original hypothesis<a class="headerlink" href="#2-the-original-hypothesis" title="Permanent link">&para;</a></h2>
+<p><strong>Intended confirmatory claim</strong> (Bonferroni H1 family, α = 0.025). The long-run levels
+relation among the three series below held over 1981-01…2021-12 (T = 492). It did not hold
+over 2022-01…2026-07 (m = 55; the US CPI for 2025-10 is missing).</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s</td>
+<td>100·ln(USD/JPY), month-end</td>
+</tr>
+<tr>
+<td>x</td>
+<td>100·ln(CPI_JP/CPI_US), by reference month</td>
+</tr>
+<tr>
+<td>d</td>
+<td>US 2Y − JGB 2Y, percentage points</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planned procedure:</strong>
+1. A validity gate: an ARDL/PSS bounds test for a pre-period levels relation (Case III,
+   k = 2), after ruling out I(2) variables.
+2. A single end-of-sample breakdown test at 0.025.</p>
+<p><strong>Scope of the claim.</strong> It concerned the <strong>joint</strong> relation. Reading it as "decoupling from
+the differential" required γ &gt; 0 as a wording qualifier. A "supported" outcome would have
+meant a breakdown through any of:
+- a coefficient shift;
+- a loss of cointegration;
+- a change in the residual distribution.</p>
+<p>It would not have dated the change or attributed it to d.</p>
+<h2 id="3-eligibility-requirements-for-a-confirmatory-method">3. Eligibility requirements for a confirmatory method<a class="headerlink" href="#3-eligibility-requirements-for-a-confirmatory-method" title="Permanent link">&para;</a></h2>
+<p>Fixed in revisions 2–3. A candidate had to meet all four:</p>
+<ol>
+<li><strong>Theory.</strong> Its theory covers this design:</li>
+<li>a drifting stochastic-trend regressor x;</li>
+<li>d of uncertain integration order, possibly stationary.</li>
+<li><strong>Size.</strong> Its simulated <strong>full-procedure</strong> null rejection rate at nominal 0.025, at
+   T = 492 and m = 55 with the gap, is acceptably close to 0.025.</li>
+<li><strong>Tuning.</strong> All tuning is fixed in advance, never chosen from the H1b outcome.</li>
+<li><strong>Verifiability.</strong> Its published equations and critical values were read and reproduced.</li>
+</ol>
+<p><strong>Tolerance.</strong> Requirement 2 was screened against 1.5α = 0.0375, using Clopper–Pearson bounds
+so that Monte Carlo noise alone neither passes nor fails a cell.
+- This tolerance is a <strong>project convention, used diagnostically.</strong>
+- It is commonly attributed to Bradley (1978). That attribution is <strong>not</strong> relied on as
+  support (§12).
+- <strong>Neither rejection depended on it:</strong>
+  - Andrews–Kim fails because 2.5 % is unattainable at any critical value (§4).
+  - Wagner–Wied fails on theoretical applicability and lack of power (§5). Its size results
+    are corroborating, not decisive.</p>
+<h2 id="4-why-andrewskim-2006-was-rejected">4. Why Andrews–Kim (2006) was rejected<a class="headerlink" href="#4-why-andrewskim-2006-was-rejected" title="Permanent link">&para;</a></h2>
+<p><strong>Verified.</strong>
+- The P test was transcribed from <em>JBES</em> 24(4), eqs. (3)–(15).
+- The implementation reproduces AK Table 1 (T = 250, m = 10, nominal 5 %, eight models,
+  5,000 replications each). All differences are under 2 MC s.e.:</p>
+<table>
+<thead>
+<tr>
+<th>ρ</th>
+<th>Ours</th>
+<th>AK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>.0554</td>
+<td>.057</td>
+</tr>
+<tr>
+<td>.4</td>
+<td>.0515</td>
+<td>.051</td>
+</tr>
+<tr>
+<td>.8</td>
+<td>.0497</td>
+<td>.048</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The fast implementation equals a direct loop to 1e-14.</li>
+</ul>
+<p><strong>Finite-sample failure.</strong> At nominal 0.025, with T = 492, m = 55 and 4,000 replications:
+- Null rejection was <strong>.047–.107</strong> in every main cell (ρ_u ∈ {0, .8, .95, .98, .99};
+  normal and GARCH; with and without the gap).
+- The only cell below .047 was the deliberate pre-period variance-break violation, at .029.
+- An oracle using the true β distorts just as much (.065 at m = 55, ρ = 0).</p>
+<p>The cause is the subsampling quantile: 438 overlapping window sums carry only about
+T/m ≈ 9 independent pieces of information. AK's fixed-m theory (Theorem 1) and their
+evidence (m ≤ 10, ρ ≤ .8) do not cover m/T = 0.11.</p>
+<p><strong>Structural infeasibility.</strong>
+- The smallest attainable p-value is 1/438.
+- P(p ≤ 1/438) under the null was <strong>.035–.087</strong> in every cell.
+- So no critical value, nominal or size-corrected, gives a 2.5 % test.
+- The R statistic shares the same limitation.</p>
+<p><strong>Joint gate + AK procedure.</strong>
+- Where the gate had power (ρ_u ≤ .95), false "supported" rates were 1.7–2.9 × 0.025.
+- It stayed within budget only where H1b was almost never assessable.</p>
+<h2 id="5-why-wagnerwied-2017-was-rejected">5. Why Wagner–Wied (2017) was rejected<a class="headerlink" href="#5-why-wagnerwied-2017-was-rejected" title="Permanent link">&para;</a></h2>
+<h3 id="51-source-verification">5.1 Source verification<a class="headerlink" href="#51-source-verification" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Two detector forms.</strong> Published eq. (12) has no calibration-period subtraction. The
+  2014 working paper (eq. 37) and the authors' <code>cointmonitoR</code> 0.1.0 subtract it and take
+  <code>abs</code>.</li>
+<li><strong>Only the subtracting form reproduces the critical values</strong> (k = 2, 97.5 %):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>m = 0.5</th>
+<th>m = 0.9</th>
+<th>IM-OLS m = 0.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Package / working paper</td>
+<td>6.99</td>
+<td>0.317</td>
+<td>15.62</td>
+</tr>
+<tr>
+<td>Own simulation, subtracting form</td>
+<td>7.12</td>
+<td>0.311</td>
+<td>15.60</td>
+</tr>
+<tr>
+<td>Own simulation, published eq. (12)</td>
+<td>7.14</td>
+<td>0.033</td>
+<td>15.60</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Unresolved.</strong> The published Supplementary Appendix C was unavailable, so the discrepancy
+  is documented, not adjudicated.</li>
+<li>The interpolated critical value at m = 492/547 is 0.3174.</li>
+<li><strong>Correction:</strong> revision 4's "Table 10" values are from Table 11 (IM-OLS).</li>
+</ul>
+<h3 id="52-theoretical-applicability-decisive-regardless-of-simulation">5.2 Theoretical applicability (decisive regardless of simulation)<a class="headerlink" href="#52-theoretical-applicability-decisive-regardless-of-simulation" title="Permanent link">&para;</a></h3>
+<p>Eq. (2), X_t = X_{t−1} + v_t with Ω_vv &gt; 0 (Assumption 2), makes every regressor a
+<strong>driftless</strong> random walk with a non-singular long-run covariance.</p>
+<ul>
+<li>A <strong>stationary d</strong> violates this. Whether d is I(0) or I(1) was to stay unexamined before
+  the freeze.</li>
+<li>A <strong>drifting x</strong> is outside the theory.</li>
+</ul>
+<p>Simulation measures the consequences of these violations. It cannot restore coverage.</p>
+<h3 id="53-finite-sample-pilot">5.3 Finite-sample pilot<a class="headerlink" href="#53-finite-sample-pilot" title="Permanent link">&para;</a></h3>
+<p>Synthetic data, R = 2,000 null and 1,000 power replications per cell, 95 % CP intervals.</p>
+<p><strong>Validation:</strong>
+- The detector matches a direct loop to 4e-17.
+- D-OLS matches statsmodels to 2.5e-15.
+- The FM-OLS t-size tends to .05 as T grows (.111 → .077 → .050).
+- The Andrews bandwidth matches <code>cointReg</code>. Removing a ρ cap changed sizes only within MC
+  noise.</p>
+<p><strong>Null rejection at nominal .025:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>d I(1)</th>
+<th>d I(0)</th>
+<th>x drifting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FM-OLS, Andrews bandwidth</td>
+<td>.018–.028</td>
+<td>.043–.077</td>
+<td>≈ 0</td>
+</tr>
+<tr>
+<td>FM-OLS, fixed NW bandwidth</td>
+<td>.02–.90</td>
+<td>.04–.94</td>
+<td>—</td>
+</tr>
+<tr>
+<td>FM-OLS, large fixed bandwidth</td>
+<td>.01–.38</td>
+<td>.03–.55</td>
+<td>—</td>
+</tr>
+<tr>
+<td>D-OLS</td>
+<td>.02–.23</td>
+<td>.04–.35</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>With the Andrews bandwidth and d I(0), 7 of 8 cells exceed the screen and 1 is ambiguous.</li>
+<li>Size depends decisively on the bandwidth rule, which the theory does not pin down.</li>
+<li>The missing month had no effect.</li>
+</ul>
+<p><strong>Power.</strong> FM-OLS, Andrews bandwidth, size-corrected:</p>
+<table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>ρ_u</th>
+<th>Power</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2 σ_u level shift, slope shift, random-walk loss of cointegration, variance × 2</td>
+<td>.95–.98</td>
+<td>.02–.08</td>
+</tr>
+<tr>
+<td>4 σ_u shift</td>
+<td>.95–.98</td>
+<td>.38–.45</td>
+</tr>
+<tr>
+<td>6 σ_u shift</td>
+<td>.95–.98</td>
+<td>.75–.88</td>
+</tr>
+<tr>
+<td>4 σ_u shift</td>
+<td>.8</td>
+<td>.92</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict: NO-GO.</strong></p>
+<h2 id="6-why-the-search-for-a-confirmatory-method-ends-here">6. Why the search for a confirmatory method ends here<a class="headerlink" href="#6-why-the-search-for-a-confirmatory-method-ends-here" title="Permanent link">&para;</a></h2>
+<p><strong>Candidates.</strong> Revision 4 screened them, and only WW was verifiable:
+- Kejriwal–Perron (2010) and sieve-bootstrap procedures were not verifiable to §3(4).
+- Nothing else met §3.</p>
+<p><strong>The binding constraints come from the design:</strong>
+- a 55-month end window against 492 months;
+- plausibly very persistent equilibrium errors;
+- an uncertain integration order for d;
+- a drifting x;
+- a 0.025 budget.</p>
+<p>Further searching would amount to a specification search over tests. The project rules
+exclude that (CLAUDE.md principle 8; the standing instruction not to add methods to rescue
+a desired conclusion).</p>
+<h2 id="7-methodological-infeasibility-empirical-rejection">7. Methodological infeasibility ≠ empirical rejection<a class="headerlink" href="#7-methodological-infeasibility-empirical-rejection" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Allowed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"H1b's confirmatory claim is not assessable with the evaluated methods"</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>"The relation did not break down" / "no evidence of decoupling"</td>
+<td><strong>No.</strong> No test was run on real data.</td>
+</tr>
+<tr>
+<td>"The relation broke down" / "evidence of decoupling"</td>
+<td><strong>No.</strong> No confirmatory test exists.</td>
+</tr>
+<tr>
+<td>"The simulations show USD/JPY residuals are too persistent to test"</td>
+<td><strong>No.</strong> The persistence values were design points, not estimates.</td>
+</tr>
+<tr>
+<td>"H1 is unsupported" or "H1 is rejected"</td>
+<td><strong>No.</strong> H1a was inconclusive and H1b was not assessed, so H1 has no confirmatory result either way.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-exploratory-significance-levels-do-not-inherit">7.1 Exploratory significance levels do not inherit α<a class="headerlink" href="#71-exploratory-significance-levels-do-not-inherit" title="Permanent link">&para;</a></h3>
+<p>The unused 0.025 is <strong>not</strong> carried into the exploratory work, in whole or in part.</p>
+<ul>
+<li><strong>No family-wise meaning.</strong> The 5 % reference level in §9.4 is a conventional descriptive
+  benchmark. It has no family-wise or confirmatory interpretation and gives no error-rate
+  guarantee for any claim about §2.</li>
+<li><strong>No confirmatory language.</strong> Exploratory p-values are reported as numbers, never as
+  "significant evidence for H1/H1b".</li>
+<li><strong>No accumulation.</strong> Nothing exploratory can be "promoted" to confirmatory by meeting a
+  stricter level. A future confirmatory claim needs a new hypothesis, a new ADR frozen
+  before data contact, and a new error budget; ADR 0006 §8's H1 family is closed.</li>
+</ul>
+<h3 id="72-model-implied-benchmark-fundamental-fair-value">7.2 Model-implied benchmark ≠ fundamental fair value<a class="headerlink" href="#72-model-implied-benchmark-fundamental-fair-value" title="Permanent link">&para;</a></h3>
+<p><strong>Allowed terms.</strong> If §9.4 classifies a relation as credible or fragile, its fitted long-run
+combination ŝ<em>_t = ĉ + θ̂x_t + γ̂d_t is a <strong>model-implied benchmark</strong>, and s_t − ŝ</em>_t is the
+<strong>deviation from the model-implied benchmark</strong>. Both are conditional on the following
+(and the conditioning must be stated alongside any value):
+- the specification;
+- the estimator;
+- the 1981–2021 estimation sample;
+- the frozen vintage.</p>
+<p><strong>Banned terms, in any table, figure, caption or summary:</strong>
+- "fair value";
+- "fundamental value", "equilibrium exchange rate";
+- "over-" or "undervalued", "misalignment".</p>
+<p><strong>Why.</strong> These terms imply that the model has identified a structural equilibrium. A
+two-variable reduced-form relation estimated on one sample cannot establish that.</p>
+<p><strong>If the classification is "not defensible",</strong> no benchmark is computed at all.</p>
+<h2 id="8-retained-facts">8. Retained facts<a class="headerlink" href="#8-retained-facts" title="Permanent link">&para;</a></h2>
+<h3 id="81-data-design">8.1 Data design<a class="headerlink" href="#81-data-design" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Pre-period 1981-01…2021-12 (T = 492). Window 2022-01…2026-07 (m = 55).</li>
+<li>The window ends where the frozen Japan CPI ends.</li>
+<li>US CPI 2025-10 is missing (BLS shutdown). It is handled as a matched gap and is not imputed
+  in any primary display.</li>
+<li>2022-01 is a reference marker, not an assumed break.</li>
+</ul>
+<h3 id="82-cpi-files-counts-missingness-and-provenance">8.2 CPI files: counts, missingness and provenance<a class="headerlink" href="#82-cpi-files-counts-missingness-and-provenance" title="Permanent link">&para;</a></h3>
+<p>Read-only check, 2026-10-23.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>raw/jp_cpi.csv</code> (BIS)</th>
+<th><code>raw/us_cpi.csv</code> (FRED CPIAUCSL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data rows</td>
+<td><strong>960</strong></td>
+<td>956</td>
+</tr>
+<tr>
+<td>Span</td>
+<td>1946-08…2026-07 (960 months)</td>
+<td>1947-01…2026-08 (956 months)</td>
+</tr>
+<tr>
+<td>Missing months / duplicates</td>
+<td>0 / 0</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>Non-numeric values</td>
+<td>0</td>
+<td><strong>1 (2025-10)</strong></td>
+</tr>
+<tr>
+<td>Usable rows 1981-01…2021-12</td>
+<td>492</td>
+<td>492</td>
+</tr>
+<tr>
+<td>Usable rows 2022-01…2026-07</td>
+<td>55</td>
+<td>54</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>FREQ M, REF_AREA JP, UNIT 628, OBS_STATUS A and OBS_CONF F on all rows; BREAKS empty</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Correction.</strong> The pilot report's "559 months" for 1970-01…2026-07 was an arithmetic error.
+The correct figure is <strong>679</strong>. The provenance check covered all 679.</p>
+<p><strong>Japan CPI provenance.</strong>
+- From 1970-01 to 2026-07, every value equals c·L_t, with c = 1.18052 and L_t on a
+  one-decimal 2025 = 100 grid. The maximum deviation is 4.2e-7, i.e. exact at stored
+  precision.
+- Examples: L(1981-01) = 67.4, L(2024-12) = 98.9, L(2025-01) = 99.3, L(2026-07) = 102.0.
+- The 2025 mean of L is 100.008.
+- The 2025 annual change is 3.19 %, against the official 3.2 %.
+- Values before 1970 are off the grid. That doesn't matter for H1b, which starts in 1981.
+- <strong>A9 is resolved:</strong> one consistently linked official 2025-base index, with no in-window
+  splice.
+- <strong>Limitation:</strong> no official month-by-month table was obtained. Pre-2025 rounding is at
+  most about 0.07 % in levels.</p>
+<p><strong>Checksum inventory</strong> (SHA-256, all re-verified 2026-10-23 against the files in <code>data/</code>):</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA-256</th>
+<th>In <code>vintage.FROZEN_SHA256</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>processed/daily.csv</td>
+<td><code>edfc95cf676d3647b6af3667b3b34fc74b4b6e692d750bf6ab8008de9105cd99</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>processed/monthly.csv</td>
+<td><code>3f19c005d8db1ab1963488b2af748dcb6f956fe3a6a6cf6f4acdafda92a56215</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>raw/manifest.json</td>
+<td><code>c0f5676e888751690cf8a5ad86df63c8727b5a02f63302b33fb535e315bee51c</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>raw/usdjpy.csv</td>
+<td><code>0ea1de1993e69827ccfdddc390af8f8f5abf15c566f4c4cd5a6072495b773965</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>raw/us_2y.csv</td>
+<td><code>1289774410381729569844068b657a7cc11a56a699669509bf6ed26a0db572a4</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>raw/us_10y.csv</td>
+<td><code>94c1e5b98460d7de645be32f3211853c3d749724ecb12cac33bc84623ea759b4</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>raw/jgb.csv</td>
+<td><code>997a8f95dc20c884d506c627ac075b1e93a357410094058ac19f3effead2e353</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>raw/jgb_current.csv</td>
+<td><code>8da8cc83668bf280f1849ce2e6fab752881fc771b87d4691887bdb85e2f9f519</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>raw/jp_cpi.csv</td>
+<td><code>a40f9238981868e66ca40498ff7ee2d54b3e2d2a226d6d8bc1ed30034c3fe1d0</code></td>
+<td><strong>no — added in Stage 1 (§9.7)</strong></td>
+</tr>
+<tr>
+<td>raw/us_cpi.csv</td>
+<td><code>f8ecddf53a9a9a74dda92c2c4204e6039466fcb744bc74171b73b5f6aac48119</code></td>
+<td><strong>no — added in Stage 1 (§9.7)</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-verified-critical-values">8.3 Verified critical values<a class="headerlink" href="#83-verified-critical-values" title="Permanent link">&para;</a></h3>
+<p>PSS (2001) Case III, transcribed from Tables CI(iii) and CII(iii):</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>Level</th>
+<th>F I(0) / I(1)</th>
+<th>t I(0) / I(1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 (s on x, d)</td>
+<td>5 %</td>
+<td>3.79 / 4.85</td>
+<td>−2.86 / −3.53</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.5 %</td>
+<td>4.41 / 5.52</td>
+<td>−3.13 / −3.80</td>
+</tr>
+<tr>
+<td>1 (q on d)</td>
+<td>5 %</td>
+<td>4.94 / 5.73</td>
+<td>−2.86 / −3.22</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Full-procedure 97.5 % quantiles</strong> (BG-filtered AIC lag selection, synthetic): F 5.49–6.04
+and t −3.80 to −3.95. These show that lag selection pushes the effective bounds outward.</p>
+<h2 id="9-exploratory-h1b-plan">9. Exploratory H1b plan<a class="headerlink" href="#9-exploratory-h1b-plan" title="Permanent link">&para;</a></h2>
+<h3 id="90-rules-for-every-step">9.0 Rules for every step<a class="headerlink" href="#90-rules-for-every-step" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Labelling.</strong> Every table, figure and summary is labelled <strong>"exploratory (ADR 0008 §9)"</strong>.
+  Nothing is gated at 0.025, and no result is presented as a test of §2 (§7).</li>
+<li><strong>Data.</strong> The frozen vintage only. Steps needing new series are listed in §9.6 and need a
+  separate data ADR.</li>
+<li><strong>Uncertainty.</strong> Every estimate has an interval:</li>
+<li>HAC (Bartlett kernel, Andrews bandwidth) unless stated otherwise;</li>
+<li>bootstrap where stated.</li>
+<li><strong>Order.</strong> Stage 1 (§9.1–§9.4) uses the <strong>pre-period only</strong>, except the descriptive
+  nominal/real displays in §9.1. Window data enter model-based work only in Stage 2 (§9.5).</li>
+</ul>
+<h3 id="91-nominal-vs-real-usdjpy-stage-1-descriptive-no-models">9.1 Nominal vs real USD/JPY (Stage 1, descriptive, no models)<a class="headerlink" href="#91-nominal-vs-real-usdjpy-stage-1-descriptive-no-models" title="Permanent link">&para;</a></h3>
+<p><strong>Series:</strong>
+- s;
+- the CPI-based real rate q = s − x (rising q = real yen depreciation);
+- x, raw and tax-adjusted;
+- d;
+- the 10Y differential;
+- the real-differential proxy r = d − (12-month π_US − π_JP).</p>
+<p>r uses realised, backward-looking inflation. It is a proxy, because there are no expectations
+data in the vintage.</p>
+<p><strong>Displays:</strong>
+- Levels over the full sample, with the ADR 0004 event markers and the 2022-01 reference
+  line.
+- Summary statistics of q, d and r by ADR 0004 era (§9.6).
+- An arithmetic split of the 2022-01→2026-07 change in s into the change in q and the change
+  in x.</p>
+<p><strong>Question:</strong> how much of the post-2022 nominal move is a real-rate move? This is arithmetic
+on frozen data, with no estimation.</p>
+<h3 id="92-integration-diagnostics-stage-1-pre-period">9.2 Integration diagnostics (Stage 1, pre-period)<a class="headerlink" href="#92-integration-diagnostics-stage-1-pre-period" title="Permanent link">&para;</a></h3>
+<p><strong>Tests.</strong> For s, q, x (raw and tax-adjusted), d, the 10Y differential and r, in levels and
+first differences:
+- ADF: constant (plus trend for x and q in levels), AIC lags up to 12, MacKinnon p-values.
+- KPSS: level, plus trend where relevant.
+- Δx also gets centred seasonal dummies and tax-month impulse dummies.
+- The largest AR root of Δx is reported as a near-I(2) indicator.</p>
+<p><strong>Classification:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I(0)</td>
+<td>ADF rejects and KPSS does not</td>
+</tr>
+<tr>
+<td>I(1)</td>
+<td>Levels: ADF does not reject and KPSS rejects. Differences: classified I(0)</td>
+</tr>
+<tr>
+<td>I(2) risk</td>
+<td>The Δ-series is not classified I(0)</td>
+</tr>
+<tr>
+<td>Ambiguous</td>
+<td>Anything else</td>
+</tr>
+</tbody>
+</table>
+<p>The 5 % reference is descriptive. Low power near a unit root and the confounding of breaks
+with unit roots (ADR 0004) are stated next to the results.</p>
+<p><strong>Sensitivity:</strong>
+- a pre-period starting 1990-01;
+- the full sample through 2026-07, labelled as including window data. It is reported but
+  never feeds §9.3.</p>
+<h3 id="93-estimator-applicability-stage-1-decided-from-92-before-any-levels-estimate">9.3 Estimator applicability (Stage 1; decided from §9.2 before any levels estimate)<a class="headerlink" href="#93-estimator-applicability-stage-1-decided-from-92-before-any-levels-estimate" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>§9.2 outcome</th>
+<th>ARDL / bounds</th>
+<th>FM-OLS, D-OLS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s, x, d all I(1)</td>
+<td>Applicable</td>
+<td>Applicable to s on (x, d)</td>
+</tr>
+<tr>
+<td>d I(0); s, x I(1)</td>
+<td>Applicable (PSS allow I(0)/I(1) mixes)</td>
+<td><strong>Only for the I(1) block:</strong> s on x (θ). d is not used as an I(1) regressor. γ comes from the ARDL only. A D-OLS with d as an added stationary level regressor is shown only as a sensitivity, with no γ interval claimed.</td>
+</tr>
+<tr>
+<td>d ambiguous</td>
+<td>Applicable</td>
+<td>Run under both treatments above. If θ or γ depends on the treatment, the result can be at most "fragile" (§9.4).</td>
+</tr>
+<tr>
+<td>x has I(2) risk</td>
+<td>Not applicable to (a), (c) or (d)</td>
+<td>Not applicable to (a), (c) or (d). PPP-imposed (b) is assessed <strong>only if q's own §9.2 classification is I(0) or I(1)</strong>, and d's is too. Imposing θ = 1 does not remove I(2) behaviour: if x is I(2) and s is I(1), q = s − x is I(2).</td>
+</tr>
+<tr>
+<td>q or s classified I(0)</td>
+<td>The levels-relation question changes. Report descriptively and stop §9.4 for that specification.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Transformed series are assessed on their own.</strong>
+- Every series that enters a specification needs its own §9.2 classification. That
+  includes q, tax-adjusted x and the 10Y differential. No series inherits a classification
+  from its components or from a restriction such as θ = 1.
+- ARDL bounds tests need every variable to be I(0) or I(1).
+- FM-OLS and D-OLS need I(1) regressors that are cointegrated with the dependent variable.
+- No estimator is applied outside these conditions.
+- A series classified "I(2) risk" or "ambiguous between I(1) and I(2)" excludes every
+  specification it enters.
+- If no specification remains applicable, the long-run baseline is classified <strong>not
+  defensible</strong> (§9.4), and Stage 2 is limited to descriptives.</p>
+<p><strong>Drift caveat.</strong> x has a strong drift. The FM-OLS and D-OLS intercept-only limit theory
+assumes driftless regressors, so their intervals are labelled <strong>approximate</strong> whenever x
+enters. D-OLS with a linear trend is a sensitivity check.</p>
+<p><strong>Long-run forcing.</strong> The ARDL conditional model assumes x and d are long-run forcing
+(PSS Assumption 3). The loadings of Δx and Δd on the lagged equilibrium error are reported.
+If either loading is clearly non-zero, the ARDL estimates of θ and γ carry a stated
+warning.</p>
+<h3 id="94-long-run-model-assessment-stage-1-pre-period">9.4 Long-run model assessment (Stage 1, pre-period)<a class="headerlink" href="#94-long-run-model-assessment-stage-1-pre-period" title="Permanent link">&para;</a></h3>
+<p><strong>Specifications:</strong>
+- (a) s on x and d;
+- (b) PPP imposed, q on d;
+- (c) as (a) with the 10Y differential, from 1986-07;
+- (d) as (a) with tax-adjusted x.</p>
+<p>Each runs only where §9.3 makes it applicable.</p>
+<p><strong>Estimators:</strong>
+- ARDL/UECM: Case III, BG-filtered AIC lags, maximum 12.
+- FM-OLS: Andrews bandwidth.
+- D-OLS: leads and lags by BIC, maximum 6.</p>
+<p>All are reported side by side with HAC intervals.</p>
+<p><strong>Assessment layers.</strong> Each layer is reported separately, with reasons. These are
+<strong>screening benchmarks, not validity conditions or hypothesis tests.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What is examined</th>
+<th>Benchmark (descriptive)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Applicability</td>
+<td>The §9.3 outcome</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B. Statistical diagnostics</td>
+<td>Bounds F and t; residual BG(12), ARCH-LM(12) and Jarque–Bera; impulse-response half-life with a 90 % moving-block bootstrap interval (block 24, 999 draws)</td>
+<td>F and t beyond the PSS 5 % I(1) bound (§8.3), and beyond the simulated 95 % full-procedure quantile (§9.7). Half-life interval finite, with its upper end under 10 years.</td>
+</tr>
+<tr>
+<td>C. Economic plausibility</td>
+<td>θ (PPP predicts 1); the sign and size of γ (uncovered-interest-parity / real-interest-differential reasoning predicts γ &gt; 0)</td>
+<td>θ̂ and its 95 % interval inside or overlapping (0, 2). γ̂ positive, of the same sign across applicable estimators.</td>
+</tr>
+<tr>
+<td>D. Stability</td>
+<td>Recursive estimates; 120-month rolling estimates; separate estimates in the four pre-period ADR 0004 eras (1981–89, 1990–98, 1999–2012, 2013–21)</td>
+<td>θ and γ keep their sign in at least 3 of 4 eras, and the era intervals overlap the full-sample interval</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Classification of each specification, with written reasoning:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Credible baseline</strong></td>
+<td>Applicable, and all of B–D within their benchmarks. Applicable estimators agree on θ (and γ where estimable) to within their intervals.</td>
+</tr>
+<tr>
+<td><strong>Fragile baseline</strong></td>
+<td>Applicable, with some support, but at least one of the following: a statistic between the PSS bound and the simulated quantile, or in the inconclusive band; a half-life interval that is unbounded or extends beyond 10 years; estimator disagreement; a sign change across eras; dependence on the treatment of d; support only under PPP-imposed (b).</td>
+</tr>
+<tr>
+<td><strong>Not defensible</strong></td>
+<td>Not applicable, <strong>or</strong> no mean-reversion support (statistics below the I(0) bound, or a non-finite half-life interval), <strong>or</strong> θ or γ implausible with intervals excluding the plausible range.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consequences:</strong>
+- <strong>Credible:</strong> Stage 2 computes the model-implied benchmark (§7.2).
+- <strong>Fragile:</strong> Stage 2 may show the benchmark only as a labelled sensitivity display, with
+  wide bands. It never appears in a headline or summary sentence.
+- <strong>Not defensible:</strong> no benchmark and no gap measure. Stage 2 is limited to the q, d and r
+  descriptives.</p>
+<p>The benchmarks are judgment aids. A credible classification is <strong>not</strong> evidence for or
+against §2.</p>
+<p><strong>Stage 1 ends here.</strong> The §9.4 classification is reported for review before Stage 2.</p>
+<h3 id="95-stage-2-pre-2022-fit-and-post-2022-deviations">9.5 Stage 2: pre-2022 fit and post-2022 deviations<a class="headerlink" href="#95-stage-2-pre-2022-fit-and-post-2022-deviations" title="Permanent link">&para;</a></h3>
+<p>Stage 2 runs only for credible or fragile specifications, and only after review of Stage 1.</p>
+<p><strong>In-sample residuals:</strong>
+- path, ACF, AR(1) ρ̂_u with a bias-corrected interval;
+- historical extremes: 1985, 1998, 2007 and 2011.</p>
+<p><strong>Out-of-sample path:</strong>
+- pre-period coefficients applied to window x and d;
+- the 2025-10 row is shown as missing;
+- the deviation from the model-implied benchmark, never "misvaluation" (§7.2).</p>
+<p><strong>Uncertainty bands, 80 % and 95 %:</strong>
+- parameter uncertainty, by a moving-block bootstrap with re-estimation;
+- residual uncertainty, from pre-period residuals at the same horizon.</p>
+<p><strong>Deviation scale:</strong>
+- the window gap in σ_u units;
+- its percentile against all 55-month pre-period windows. This is descriptive: §4 shows such
+  ranks are not valid p-values here.</p>
+<p><strong>Decomposition:</strong> the gap split into its x, d and residual contributions.</p>
+<h3 id="96-stage-2-regimes-and-omitted-fundamentals-descriptive">9.6 Stage 2: regimes and omitted fundamentals (descriptive)<a class="headerlink" href="#96-stage-2-regimes-and-omitted-fundamentals-descriptive" title="Permanent link">&para;</a></h3>
+<p><strong>Regimes.</strong> Use only the eras and event markers fixed in ADR 0004:
+- eras 1981–1989, 1990–1998, 1999–2012, 2013–2021 and 2022–end;
+- the 13 dated event markers, from the Plaza Accord (1985-09-22) to the BoJ ending
+  negative rates and YCC (2024-03-19).</p>
+<p><strong>No new boundaries</strong> are chosen, and no break dates are estimated. Formal break work belongs
+to the separate structural-break milestone.</p>
+<p><strong>Omitted fundamentals. Each needs a data ADR first; none is part of Stage 1 or 2:</strong>
+- terms of trade or energy prices;
+- net international investment position or current account;
+- survey inflation expectations;
+- central-bank balance sheets.</p>
+<p><strong>Rules for adding them:</strong>
+- They are added one at a time.
+- Every attempt is listed, including null results.
+- Results use association language only.</p>
+<h3 id="97-stage-1-deliverables-and-checks">9.7 Stage 1 deliverables and checks<a class="headerlink" href="#97-stage-1-deliverables-and-checks" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notebooks/03_h1b_exploratory.ipynb</code></td>
+<td>§9.1–§9.4, ending at the classification table</td>
+</tr>
+<tr>
+<td>Helpers in <code>src/kagura/models.py</code></td>
+<td>Unit-root classification; ARDL bounds wrapper (case, k, BG-filtered AIC); FM-OLS and D-OLS (adapted from the archived <code>wwlib.py</code>); impulse-response half-life with block bootstrap</td>
+</tr>
+<tr>
+<td>Tests in <code>tests/test_models.py</code></td>
+<td>One per helper, on synthetic data. Classification recovers a known I(0)/I(1) pair. Bounds wrapper F and t equal a hand-built UECM. FM-OLS and D-OLS recover a known θ. The half-life of a known AR(1) lies inside the bootstrap interval.</td>
+</tr>
+<tr>
+<td>Simulated 95 % bounds quantiles</td>
+<td>The archived bounds pilot code, reused on <strong>synthetic</strong> data at the 95 % level, with seeds fixed in the notebook</td>
+</tr>
+<tr>
+<td><code>vintage.FROZEN_SHA256</code></td>
+<td>The two CPI checksums from §8.2 added</td>
+</tr>
+<tr>
+<td><code>make h1b-explore</code></td>
+<td>Checksum check, then notebook execution, writing <code>reports/figures/h1b_*.png</code></td>
+</tr>
+<tr>
+<td>Verification</td>
+<td><code>make lint</code>, <code>make test</code>, <code>make h1b-explore</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-reconciliation-with-adr-0006-frozen-not-modified">10. Reconciliation with ADR 0006 (frozen; not modified)<a class="headerlink" href="#10-reconciliation-with-adr-0006-frozen-not-modified" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ADR 0006 commitment</th>
+<th>ADR 0008 position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§8: H1b primary test at α = 0.025, no reallocation</td>
+<td>No primary test is run. The 0.025 is unused and not reallocated (§0). This follows the same principle as ADR 0006 for a failed precondition: when the gate fails, H1a's 0.025 is not reallocated.</td>
+</tr>
+<tr>
+<td>§8: family-wise bound 0.05 over H1-supporting claims</td>
+<td>Holds, and is at most 0.025 in practice (§0).</td>
+</tr>
+<tr>
+<td>§10: candidate regime boundary 2022-01, not an assumed break</td>
+<td>Kept, as a reference marker (§8.1, §9.1).</td>
+</tr>
+<tr>
+<td>§10 and §9.2: fixed samples and vintage; no extension</td>
+<td>Kept. The window ends at 2026-07, inside the 2026-08 monthly sample, because the frozen Japan CPI ends there. Nothing was downloaded.</td>
+</tr>
+<tr>
+<td>§10: monthly CPI checksums added in the H1b ADR</td>
+<td>§8.2. Added to the code guard in Stage 1.</td>
+</tr>
+<tr>
+<td>§10: 2Y differential primary</td>
+<td>Kept (specification (a)); 10Y is (c).</td>
+</tr>
+<tr>
+<td>§10: H1b's procedure frozen before any levels model is estimated</td>
+<td>Kept. No levels model has been estimated. Freezing precedes Stage 1.</td>
+</tr>
+<tr>
+<td>§10: disclosure of what H1a revealed</td>
+<td>§1.</td>
+</tr>
+<tr>
+<td>§10 (non-binding): AK-type breakdown test; break interactions are descriptive</td>
+<td>AK evaluated and rejected (§4). Break interactions are not used.</td>
+</tr>
+<tr>
+<td>§3: association language only</td>
+<td>§7.2 and §9.6.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One substantive departure, recorded here:</strong> ADR 0006 assumed that H1b <em>would</em> have a
+primary test. ADR 0008 concludes that none is feasible. ADR 0006 is not amended. Its
+commitments are honoured by leaving H1b's α unspent.</p>
+<h2 id="11-remaining-assumptions-and-limitations">11. Remaining assumptions and limitations<a class="headerlink" href="#11-remaining-assumptions-and-limitations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Simulated bounds quantiles assume the simulated DGP class. They are used descriptively only.</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Long-run forcing of x and d. Checked descriptively (§9.3).</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Pre-period stability over 1981–2021 is doubtful. Checked through layer D of §9.4 and the 1990-01 sensitivity.</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Any change may predate 2022. 2022-01 is a marker, not a break.</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>2023 energy subsidies distort window x. Not adjusted.</td>
+</tr>
+<tr>
+<td>A9</td>
+<td><strong>Resolved</strong> (§8.2).</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>US rent/OER understatement in 2025-11…2026-03. Stage 2 sensitivity: window ending 2025-09.</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>Current-vintage CPI, not real-time.</td>
+</tr>
+<tr>
+<td>A12</td>
+<td>r uses realised, not expected, inflation.</td>
+</tr>
+<tr>
+<td>A13</td>
+<td>The WW published-vs-working-paper discrepancy is unresolved. Recorded for the literature; irrelevant after NO-GO.</td>
+</tr>
+<tr>
+<td>A14</td>
+<td>The §9.4 benchmarks are conventions. Changing them after Stage 1 results are seen requires a new ADR and disclosure.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-companion-material-and-references">12. Companion material and references<a class="headerlink" href="#12-companion-material-and-references" title="Permanent link">&para;</a></h2>
+<p><strong>Companion material (committed with this ADR):</strong>
+- <code>research/methodology/adr0008-h1b-confirmatory-pilots/</code>: the AK and WW pilot code, fixed
+  seeds, package versions, validation fixtures and reference outputs. <code>run_all.sh</code>
+  reproduces every reference output exactly; this was verified on 2026-10-23. See its
+  README.
+- <code>docs/decisions/superseded/0008/</code>: the superseded drafts, with errata.</p>
+<p><strong>Verified (read in sessions on 2026-10-23):</strong>
+- Andrews, D. W. K., and Kim, J.-Y. (2006). Tests for cointegration breakdown over a short
+  time period. <em>JBES</em> 24(4), 379–394. DOI 10.1198/073500106000000297.
+- Pesaran, M. H., Shin, Y., and Smith, R. J. (2001). Bounds testing approaches to the
+  analysis of level relationships. <em>JAE</em> 16(3), 289–326. Tables CI(iii) and CII(iii).
+- Wagner, M., and Wied, D. (2017). Consistent monitoring of cointegrating relationships: The
+  US housing market and the subprime crisis. <em>JTSA</em> 38(6), 960–980. Author PDF:
+  https://wisostat.uni-koeln.de/sites/statistik/Dominik_Wied/Wagner_Wied_2017_JTSA.pdf
+- Wagner, M., and Wied, D. (2014). SFB 823 Discussion Paper 23/2014.
+  https://doi.org/10.17877/DE290R-14599
+- <code>cointmonitoR</code> 0.1.0 and <code>cointReg</code> (CRAN sources, read but not run).
+- Statistics Bureau of Japan:
+  - 2025-base revision: https://www.stat.go.jp/english/data/cpi/2025plan.html
+  - 2025 yearly average: https://www.stat.go.jp/english/data/cpi/158c.html
+- BLS, 2025 shutdown CPI FAQ. BIS long CPI series documentation.
+- statsmodels 0.15.0, <code>tsa/ardl</code> source.</p>
+<p><strong>Bradley (1978), status: bibliographic details verified; content not verified from the
+primary source.</strong>
+- <strong>Verified (Crossref, DOI 10.1111/j.2044-8317.1978.tb00581.x):</strong> Bradley, J. V. (1978).
+  Robustness? <em>British Journal of Mathematical and Statistical Psychology</em> 31(2), 144–152.
+- <strong>Not verified:</strong> the article text was not read.
+- <strong>Secondary sources:</strong> the 0.5α–1.5α "liberal criterion" (p. 146) is attributed to it by
+  several later papers. Examples are the ERIC document ED298155 and Blanca et al. (2018),
+  <em>Behavior Research Methods</em>. These were seen only as search results, not read in full.
+- <strong>Context:</strong> the criterion comes from robustness studies of tests in psychology.
+- <strong>How this ADR cites it:</strong> as the usual attribution of a convention, <strong>not</strong> as established
+  support for the project's tolerance (§3). No conclusion depends on it.</p>
+<p><strong>Cited, not re-read:</strong>
+- Kejriwal and Perron (2010);
+- Pesaran and Shin (1999);
+- Phillips and Hansen (1990);
+- Stock and Watson (1993);
+- Andrews (1991);
+- Dornbusch (1976);
+- Frankel (1979).</p>
+<h2 id="13-order-of-operations">13. Order of operations<a class="headerlink" href="#13-order-of-operations" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Reviewer approval</strong> of this draft.</li>
+<li><strong>Freeze.</strong> Commit, in a single commit, then push:</li>
+<li>this file;</li>
+<li><code>docs/decisions/superseded/0008/</code>;</li>
+<li><code>research/methodology/adr0008-h1b-confirmatory-pilots/</code>;</li>
+<li>the <code>pyproject.toml</code> ruff exclusion.</li>
+<li><strong>Stage 1 code.</strong> Implement the §9.7 helpers and tests on synthetic data, and add the CPI
+   checksums to the guard.</li>
+<li><strong>Stage 1 run.</strong> Run <code>make h1b-explore</code> (§9.1–§9.4). <strong>Stop and report the
+   classification.</strong></li>
+<li><strong>Stage 2,</strong> only on approval (§9.5–§9.6). The omitted-fundamentals work comes later,
+   under data ADRs.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../0007-exploratory-structural-break-dating/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 0007 Exploratory structural-break dating">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                0007 Exploratory structural-break dating
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../0009-official-policy-event-data/" class="md-footer__link md-footer__link--next" aria-label="Next: 0009 Official policy-event data">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                0009 Official policy-event data
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Data: Board of Governors of the Federal Reserve System and U.S. Bureau of Labor Statistics, retrieved from FRED, Federal Reserve Bank of St. Louis; Ministry of Finance Japan (PDL 1.0, edited by KAGURA); Bank for International Settlements. Terms and attribution: Reproducibility, Data provenance.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.path", "toc.follow", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../assets/public.js"></script>
+      
+        <script src="../../assets/mathjax.js"></script>
+      
+        <script src="../../assets/vendor/tex-svg.js"></script>
+      
+        <script src="../../assets/vendor/plotly.min.js"></script>
+      
+        <script src="../../assets/charts.js"></script>
+      
+    
+  </body>
+</html>

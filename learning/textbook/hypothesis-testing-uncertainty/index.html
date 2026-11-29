@@ -1,0 +1,3735 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Has USD/JPY decoupled from US–Japan interest-rate differentials? Findings, methods, data and the preliminary manuscript of Project KAGURA, 1981–2026">
+      
+      
+      
+        <link rel="canonical" href="https://akiblasco.github.io/kagura-site/learning/textbook/hypothesis-testing-uncertainty/">
+      
+      
+        <link rel="prev" href="../stationarity-unit-roots/">
+      
+      
+        <link rel="next" href="../../concepts/economics/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>4 · Hypothesis tests, intervals and uncertainty - KAGURA Research</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../../assets/external/fonts.googleapis.com/css.804a7bde.css">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/external/fonts.googleapis.com/css2.4ffb4530.css">
+    
+      <link rel="stylesheet" href="../../../assets/kagura.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hypothesis-testing-confidence-intervals-and-statistical-uncertainty" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="KAGURA Research" class="md-header__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KAGURA Research
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4 · Hypothesis tests, intervals and uncertainty
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../findings/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Findings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../data/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explore the data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../methods/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../INDEX/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../paper/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Research paper
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reproducibility/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reproducibility
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="KAGURA Research" class="md-nav__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    KAGURA Research
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../findings/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Findings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reports/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full reports
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Full reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/00-research-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research overview (v0.1 foundation)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/01-h1a-short-run-comovement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1a · Short-run sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/02-h1b-long-run-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1b · Long-run fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../findings/phase-a-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase A · Structural breaks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../findings/phase-c-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase C · Policy events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA Research &amp; Learning Companion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Textbook
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Textbook
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exchange-rates-logs-real-depreciation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Exchange rates, logs and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regression-coefficients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Regression and interpreting coefficients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stationarity-unit-roots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Stationarity, unit roots and differencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Hypothesis tests, intervals and uncertainty
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Hypothesis tests, intervals and uncertainty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-intuition-an-estimate-is-one-draw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Intuition: an estimate is one draw
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-normal-distribution-and-standardising" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The normal distribution and standardising
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-sampling-distribution-of-a-slope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The sampling distribution of a slope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-confidence-intervals-derived" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Confidence intervals, derived
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-hypothesis-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Hypothesis tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Hypothesis tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-the-vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 The vocabulary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-two-sided-and-one-sided" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Two-sided and one-sided
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-p-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 p-values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-testing-a-combination-of-coefficients-h1as" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Testing a combination of coefficients: H1a's δ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Testing a combination of coefficients: H1a&#39;s δ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-turning-a-ratio-claim-into-a-linear-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Turning a ratio claim into a linear one
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-the-variance-of-a-linear-combination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 The variance of a linear combination
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-the-numbers-verified-notebook-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 The numbers (verified, notebook 02)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-gate-s-and-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Gate, S and R
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-four-outcomes-fixed-in-advance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Four outcomes, fixed in advance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-how-the-verdict-depends-on-the-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 How the verdict depends on the threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-uncertainty-of-a-ratio-fiellers-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Uncertainty of a ratio: Fieller's method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-testing-several-restrictions-at-once-the-wald-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Testing several restrictions at once: the Wald test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-many-tests-controlling-the-family-wise-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Many tests: controlling the family-wise error
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-does-the-test-do-what-it-says-monte-carlo-size-and-power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Does the test do what it says? Monte Carlo size and power
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-statistical-and-economic-significance-exploratory-p-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Statistical and economic significance; exploratory p-values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-where-kagura-uses-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Where KAGURA uses this
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-defending-it-in-an-interview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Defending it in an interview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-knowledge-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Knowledge checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-practice-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Practice problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solutions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solutions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economics and finance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-series econometrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cheatsheets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheatsheets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheatsheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/fx-inflation-ppp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FX, inflation, PPP and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, intervals and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series, stationarity and cointegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/kagura-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA results, decisions and limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../journal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case study
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journal/h1b-methodological-journey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How H1b became "not assessable"
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research paper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reproducibility/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reproducibility/supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper supplement S1–S6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reproducibility/site-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintaining this site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../RESEARCH_SPEC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HYPOTHESES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hypotheses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions (ADRs)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions (ADRs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0001-sample-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0001 Sample period
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0002-data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0002 Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0003-time-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0003 Time alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0004-h1-exploratory-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0004 H1 exploratory specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0005-carried-share-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0005 Carried-share guard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0006-h1-formal-testing-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0006 H1 formal testing protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0007-exploratory-structural-break-dating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0007 Exploratory structural-break dating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0008-h1b-long-run-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0008 H1b long-run protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0009-official-policy-event-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0009 Official policy-event data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0010-policy-event-collection-clarifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0010 Policy-event collection clarifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0011-validation-resolution-and-scoped-break-reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0011 Validation resolution and scoped break reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0012-bai-interval-correction-and-audit-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0012 Bai interval correction and audit resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0013-phase-c-event-comparison-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0013 Phase C event-comparison protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0014-phase-c-implementation-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0014 Phase C implementation conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-intuition-an-estimate-is-one-draw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Intuition: an estimate is one draw
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-normal-distribution-and-standardising" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The normal distribution and standardising
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-sampling-distribution-of-a-slope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The sampling distribution of a slope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-confidence-intervals-derived" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Confidence intervals, derived
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-hypothesis-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Hypothesis tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Hypothesis tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-the-vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 The vocabulary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-two-sided-and-one-sided" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Two-sided and one-sided
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-p-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 p-values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-testing-a-combination-of-coefficients-h1as" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Testing a combination of coefficients: H1a's δ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Testing a combination of coefficients: H1a&#39;s δ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-turning-a-ratio-claim-into-a-linear-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Turning a ratio claim into a linear one
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-the-variance-of-a-linear-combination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 The variance of a linear combination
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-the-numbers-verified-notebook-02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 The numbers (verified, notebook 02)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-gate-s-and-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Gate, S and R
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-four-outcomes-fixed-in-advance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Four outcomes, fixed in advance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-how-the-verdict-depends-on-the-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 How the verdict depends on the threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-uncertainty-of-a-ratio-fiellers-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Uncertainty of a ratio: Fieller's method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-testing-several-restrictions-at-once-the-wald-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Testing several restrictions at once: the Wald test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-many-tests-controlling-the-family-wise-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Many tests: controlling the family-wise error
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-does-the-test-do-what-it-says-monte-carlo-size-and-power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Does the test do what it says? Monte Carlo size and power
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-statistical-and-economic-significance-exploratory-p-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Statistical and economic significance; exploratory p-values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-where-kagura-uses-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Where KAGURA uses this
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-defending-it-in-an-interview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Defending it in an interview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-knowledge-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Knowledge checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-practice-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Practice problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solutions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solutions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../INDEX/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Learn
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Textbook
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="hypothesis-testing-confidence-intervals-and-statistical-uncertainty">Hypothesis testing, confidence intervals and statistical uncertainty<a class="headerlink" href="#hypothesis-testing-confidence-intervals-and-statistical-uncertainty" title="Permanent link">&para;</a></h1>
+<p class="lead">H1a estimated that the daily rate link fell by 37 %. Yet its verdict is
+"inconclusive", not "it fell by more than a third". This chapter builds, from the normal
+distribution upward, the machinery behind that verdict: standard errors, confidence
+intervals, one-sided tests, p-values, tests of combinations and ratios, multiple testing,
+and simulation-based checks of whether a test does what it claims.</p>
+
+<p><span class="chip">Chapter 4</span>
+<span class="chip">Beginner → intermediate, with advanced boxes</span>
+<span class="chip">Used in H1a; ADR 0008 pilots</span></p>
+<div class="admonition abstract">
+<p class="admonition-title">What you will be able to do</p>
+<ol>
+<li>Standardise a normal variable and use <span class="arithmatex">\(\Phi\)</span> and <span class="arithmatex">\(\Phi^{-1}\)</span>.</li>
+<li>Derive a confidence interval from a sampling distribution, and interpret it correctly.</li>
+<li>Set up one- and two-sided tests; define size, power, type I and type II errors.</li>
+<li>Compute H1a's δ, its standard error, z, <span class="arithmatex">\(p_S\)</span>, <span class="arithmatex">\(p_R\)</span> and bounds from notebook
+   outputs, and explain the four outcome categories.</li>
+<li>Explain why ratios need Fieller sets, and derive one.</li>
+<li>Explain Bonferroni splitting, Wald tests and Monte Carlo size/power checks.</li>
+</ol>
+</div>
+<p><strong>Prerequisites.</strong> <a href="../regression-coefficients/">Chapter 2</a> (OLS, standard errors).</p>
+<hr />
+<h2 id="1-intuition-an-estimate-is-one-draw">1. Intuition: an estimate is one draw<a class="headerlink" href="#1-intuition-an-estimate-is-one-draw" title="Permanent link">&para;</a></h2>
+<p>Had history delivered different daily news, the 2013–2021 slope would not have been
+exactly 6.44. An estimate is one draw from a distribution of possible estimates: its
+<strong>sampling distribution</strong>. Inference asks what that distribution lets us say about the
+unknown true value.</p>
+<p>The chart shows a classroom version: we know the true mean (2), draw 50 samples, and build
+a 95 % interval from each.</p>
+<div class="chart-frame">
+<p class="chart-title">Fifty 95 % confidence intervals for a known mean</p>
+<p class="chart-sub">Each row is one simulated sample of 25 observations. Intervals that miss the true value are marked separately.</p>
+<div class="kchart tall" data-chart="ci-coverage"></div>
+<p class="chart-source">Illustrative: simulated with a fixed seed, not KAGURA data. In the long run, 95 % of
+intervals built this way cover the true mean. In any one set of 50, the count of misses varies around 2.5.</p>
+</div>
+<p>"95 %" describes the <strong>procedure</strong>: across repeated samples, 95 % of intervals cover the
+truth. It is not the probability that one computed interval contains the truth. The
+truth is fixed, so a given interval either does or does not.</p>
+<h2 id="2-the-normal-distribution-and-standardising">2. The normal distribution and standardising<a class="headerlink" href="#2-the-normal-distribution-and-standardising" title="Permanent link">&para;</a></h2>
+<p>A normal random variable <span class="arithmatex">\(X \sim N(\mu, \sigma^2)\)</span> has a bell-shaped density centred at
+<span class="arithmatex">\(\mu\)</span> with spread <span class="arithmatex">\(\sigma\)</span>. <strong>Standardising</strong> maps any normal onto the standard normal:</p>
+<div class="arithmatex">\[
+Z = \frac{X - \mu}{\sigma} \sim N(0, 1).
+\]</div>
+<p>(Using <span class="arithmatex">\(E[a + bX] = a + bE[X]\)</span>: <span class="arithmatex">\(E[Z] = (\mu - \mu)/\sigma = 0\)</span>; and
+<span class="arithmatex">\(\operatorname{Var}(Z) = \operatorname{Var}(X)/\sigma^2 = 1\)</span>.)</p>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+<th>Key values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\Phi(z) = P(Z \le z)\)</span></td>
+<td>cumulative distribution function</td>
+<td><span class="arithmatex">\(\Phi(0) = 0.5\)</span>; <span class="arithmatex">\(\Phi(-z) = 1 - \Phi(z)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\Phi^{-1}(p)\)</span></td>
+<td>quantile: the <span class="arithmatex">\(z\)</span> with <span class="arithmatex">\(\Phi(z) = p\)</span></td>
+<td><span class="arithmatex">\(\Phi^{-1}(0.975) = 1.959964\)</span>; <span class="arithmatex">\(\Phi^{-1}(0.95) = 1.645\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>ADR 0006 writes <span class="arithmatex">\(c = \Phi^{-1}(0.975) = 1.959964\)</span>. So <span class="arithmatex">\(P(-c \le Z \le c) = 0.95\)</span> and
+<span class="arithmatex">\(P(Z \le -c) = 0.025\)</span>.</p>
+<h2 id="3-the-sampling-distribution-of-a-slope">3. The sampling distribution of a slope<a class="headerlink" href="#3-the-sampling-distribution-of-a-slope" title="Permanent link">&para;</a></h2>
+<p>For large samples (and under the HAC conditions of chapter 2), an OLS slope is
+approximately normal around the true <span class="arithmatex">\(\beta\)</span>, with standard deviation equal to its
+standard error:</p>
+<div class="arithmatex">\[
+\hat\beta \;\overset{\text{approx}}{\sim}\; N\big(\beta,\ \operatorname{se}(\hat\beta)^2\big)
+\quad\Longrightarrow\quad
+\frac{\hat\beta - \beta}{\operatorname{se}(\hat\beta)} \;\overset{\text{approx}}{\sim}\; N(0, 1).
+\]</div>
+<p>The approximation comes from the central limit theorem: <span class="arithmatex">\(\hat\beta - \beta\)</span> is a
+weighted average of many error terms (chapter 2 §9.1). ADR 0006 assumption A7 names it,
+with about 2,000 reference and 1,000 new daily rows supporting it.</p>
+<h2 id="4-confidence-intervals-derived">4. Confidence intervals, derived<a class="headerlink" href="#4-confidence-intervals-derived" title="Permanent link">&para;</a></h2>
+<p>Start from the probability statement for the standardised estimate:</p>
+<div class="arithmatex">\[
+P\!\left(-c \le \frac{\hat\beta - \beta}{\operatorname{se}} \le c\right) = 0.95 .
+\]</div>
+<p>Multiply all three parts by <span class="arithmatex">\(\operatorname{se} &gt; 0\)</span>:
+<span class="arithmatex">\(P(-c\,\operatorname{se} \le \hat\beta - \beta \le c\,\operatorname{se}) = 0.95\)</span>.
+Subtract <span class="arithmatex">\(\hat\beta\)</span>: <span class="arithmatex">\(P(-\hat\beta - c\,\operatorname{se} \le -\beta \le -\hat\beta +
+c\,\operatorname{se}) = 0.95\)</span>. Multiply by −1, which <strong>reverses the inequalities</strong>:</p>
+<div class="arithmatex">\[
+P\big(\hat\beta - c\,\operatorname{se} \le \beta \le \hat\beta + c\,\operatorname{se}\big) = 0.95 .
+\]</div>
+<p>The random interval <span class="arithmatex">\(\hat\beta \pm c\,\operatorname{se}\)</span> covers <span class="arithmatex">\(\beta\)</span> with
+probability 0.95.</p>
+<div class="admonition example">
+<p class="admonition-title">H1a reference slope (verified, notebook 02)</p>
+<p><span class="arithmatex">\(\hat\beta_{\text{ref}} = 6.4446\)</span>, <span class="arithmatex">\(\operatorname{se} = 0.5040\)</span>.
+<span class="arithmatex">\(6.4446 \pm 1.96 \times 0.5040 = 6.4446 \pm 0.9879 = [5.457,\ 7.433]\)</span>,
+as reported. For 2022–: <span class="arithmatex">\(4.0546 \pm 1.96 \times 0.3164 = [3.435,\ 4.675]\)</span>.</p>
+</div>
+<p><strong>One-sided bounds.</strong> Using only one tail at 2.5 % gives a one-sided 97.5 % bound:
+<span class="arithmatex">\(L = \hat\beta - c\,\operatorname{se}\)</span> (lower) or <span class="arithmatex">\(U = \hat\beta + c\,\operatorname{se}\)</span>
+(upper). The two-sided 95 % interval is exactly <span class="arithmatex">\([L, U]\)</span>, which is why ADR 0006 §5.2 can
+display two-sided intervals that agree with one-sided decision rules.</p>
+<h2 id="5-hypothesis-tests">5. Hypothesis tests<a class="headerlink" href="#5-hypothesis-tests" title="Permanent link">&para;</a></h2>
+<h3 id="51-the-vocabulary">5.1 The vocabulary<a class="headerlink" href="#51-the-vocabulary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>null hypothesis <span class="arithmatex">\(H_0\)</span></td>
+<td>the claim kept unless the data argue strongly against it</td>
+</tr>
+<tr>
+<td>alternative <span class="arithmatex">\(H_1\)</span></td>
+<td>the claim we want evidence <em>for</em></td>
+</tr>
+<tr>
+<td>test statistic</td>
+<td>a number computed from data whose distribution under <span class="arithmatex">\(H_0\)</span> is known</td>
+</tr>
+<tr>
+<td>rejection region</td>
+<td>values of the statistic that lead to rejecting <span class="arithmatex">\(H_0\)</span></td>
+</tr>
+<tr>
+<td>size / level <span class="arithmatex">\(\alpha\)</span></td>
+<td>P(reject <span class="arithmatex">\(H_0\)</span> when <span class="arithmatex">\(H_0\)</span> is true): the false-positive rate</td>
+</tr>
+<tr>
+<td>type I error</td>
+<td>rejecting a true <span class="arithmatex">\(H_0\)</span></td>
+</tr>
+<tr>
+<td>type II error</td>
+<td>not rejecting a false <span class="arithmatex">\(H_0\)</span></td>
+</tr>
+<tr>
+<td>power</td>
+<td>P(reject <span class="arithmatex">\(H_0\)</span> when <span class="arithmatex">\(H_1\)</span> is true) = 1 − P(type II)</td>
+</tr>
+</tbody>
+</table>
+<p>The asymmetry is deliberate: we control <span class="arithmatex">\(\alpha\)</span> exactly and accept that power may be
+low. That is why <strong>not rejecting is not evidence for <span class="arithmatex">\(H_0\)</span></strong>.</p>
+<h3 id="52-two-sided-and-one-sided">5.2 Two-sided and one-sided<a class="headerlink" href="#52-two-sided-and-one-sided" title="Permanent link">&para;</a></h3>
+<p>To test <span class="arithmatex">\(H_0: \beta = \beta_0\)</span>, use <span class="arithmatex">\(z = (\hat\beta - \beta_0)/\operatorname{se}\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Reject if</th>
+<th>p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\beta \ne \beta_0\)</span> (two-sided)</td>
+<td><span class="arithmatex">\(\lvert z\rvert &gt; 1.96\)</span> at α = 0.05</td>
+<td><span class="arithmatex">\(2(1 - \Phi(\lvert z\rvert))\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\beta &gt; \beta_0\)</span></td>
+<td><span class="arithmatex">\(z &gt; c\)</span> at α = 0.025</td>
+<td><span class="arithmatex">\(1 - \Phi(z)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\beta &lt; \beta_0\)</span></td>
+<td><span class="arithmatex">\(z &lt; -c\)</span> at α = 0.025</td>
+<td><span class="arithmatex">\(\Phi(z)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>A one-sided test puts all of <span class="arithmatex">\(\alpha\)</span> in the direction of interest. H1a uses one-sided
+tests because its claims are directional ("declined by at least a third").</p>
+<h3 id="53-p-values">5.3 p-values<a class="headerlink" href="#53-p-values" title="Permanent link">&para;</a></h3>
+<p>The <strong>p-value</strong> is the probability, computed assuming <span class="arithmatex">\(H_0\)</span> is true (at its boundary), of
+a test statistic at least as extreme as the one observed, in the direction of <span class="arithmatex">\(H_1\)</span>.
+Reject when <span class="arithmatex">\(p &lt; \alpha\)</span>. Equivalent: the observed statistic falls in the rejection region,
+and the one-sided bound excludes the null value.</p>
+<p>A p-value is <strong>not</strong>:</p>
+<ul>
+<li>the probability that <span class="arithmatex">\(H_0\)</span> is true;</li>
+<li>the probability that the result is due to chance;</li>
+<li>a measure of the size or importance of an effect.</li>
+</ul>
+<h2 id="6-testing-a-combination-of-coefficients-h1as">6. Testing a combination of coefficients: H1a's δ<a class="headerlink" href="#6-testing-a-combination-of-coefficients-h1as" title="Permanent link">&para;</a></h2>
+<h3 id="61-turning-a-ratio-claim-into-a-linear-one">6.1 Turning a ratio claim into a linear one<a class="headerlink" href="#61-turning-a-ratio-claim-into-a-linear-one" title="Permanent link">&para;</a></h3>
+<p>H1a's claim is "β fell by at least one third": <span class="arithmatex">\(\beta_{\text{new}} &lt; \tfrac23\beta_{\text{ref}}\)</span>.
+Subtract the right side:</p>
+<div class="arithmatex">\[
+\delta = \beta_{\text{new}} - \tfrac{2}{3}\beta_{\text{ref}} &lt; 0 .
+\]</div>
+<p>Testing <span class="arithmatex">\(\delta\)</span> avoids dividing by an estimated <span class="arithmatex">\(\beta_{\text{ref}}\)</span> (ADR 0006 §5).</p>
+<h3 id="62-the-variance-of-a-linear-combination">6.2 The variance of a linear combination<a class="headerlink" href="#62-the-variance-of-a-linear-combination" title="Permanent link">&para;</a></h3>
+<p>For random variables <span class="arithmatex">\(X, Y\)</span> and constants <span class="arithmatex">\(a, b\)</span>:</p>
+<div class="arithmatex">\[
+\operatorname{Var}(aX + bY) = a^2\operatorname{Var}(X) + b^2\operatorname{Var}(Y) + 2ab\operatorname{Cov}(X,Y).
+\]</div>
+<p><em>Derivation.</em> Write <span class="arithmatex">\(\tilde X = X - E X\)</span>, <span class="arithmatex">\(\tilde Y = Y - EY\)</span>. Then
+<span class="arithmatex">\(\operatorname{Var}(aX+bY) = E[(a\tilde X + b\tilde Y)^2] = a^2E[\tilde X^2] + b^2E[\tilde
+Y^2] + 2abE[\tilde X\tilde Y]\)</span>.</p>
+<p>With <span class="arithmatex">\(a = 1\)</span>, <span class="arithmatex">\(b = -\tfrac23\)</span>:</p>
+<div class="arithmatex">\[
+\operatorname{Var}(\hat\delta) = \operatorname{se}_{\text{new}}^2 + \tfrac49\operatorname{se}_{\text{ref}}^2 - \tfrac43\operatorname{Cov}(\hat\beta_{\text{new}}, \hat\beta_{\text{ref}}).
+\]</div>
+<h3 id="63-the-numbers-verified-notebook-02">6.3 The numbers (verified, notebook 02)<a class="headerlink" href="#63-the-numbers-verified-notebook-02" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\hat\beta_{\text{new}}\)</span>, se</td>
+<td>4.054640, 0.316400</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\hat\beta_{\text{ref}}\)</span>, se</td>
+<td>6.444615, 0.504048</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\hat\delta = 4.054640 - \tfrac23(6.444615)\)</span></td>
+<td>4.054640 − 4.296410 = <strong>−0.241770</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\operatorname{se}(\hat\delta)\)</span> reported</td>
+<td><strong>0.461512</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Check by hand: <span class="arithmatex">\(0.3164^2 + \tfrac49(0.504048)^2 = 0.100109 + 0.112918 = 0.213027\)</span>, and
+<span class="arithmatex">\(\sqrt{0.213027} = 0.461548\)</span>. This matches the reported 0.461512 to four decimals, so the
+HAC covariance between the two era slopes is essentially zero. That makes sense: the eras
+use different days.</p>
+<h3 id="64-gate-s-and-r">6.4 Gate, S and R<a class="headerlink" href="#64-gate-s-and-r" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[
+z = \frac{\hat\delta}{\operatorname{se}(\hat\delta)} = \frac{-0.241770}{0.461512} = -0.524 .
+\]</div>
+<p><strong>G, the gate.</strong> <span class="arithmatex">\(H_0: \beta_{\text{ref}} \le 0\)</span>. Lower bound
+<span class="arithmatex">\(L_{\text{ref}} = 6.4446 - 1.96(0.5040) = 5.457 &gt; 0\)</span>; <span class="arithmatex">\(z = 12.8\)</span>, <span class="arithmatex">\(p \approx 10^{-38}\)</span>.
+<strong>Passes.</strong></p>
+<p><strong>S, material decline.</strong> <span class="arithmatex">\(H_0: \delta \ge 0\)</span> against <span class="arithmatex">\(H_1: \delta &lt; 0\)</span>.
+<span class="arithmatex">\(p_S = \Phi(-0.524) = 0.300\)</span>. Upper bound <span class="arithmatex">\(U = -0.2418 + 1.96(0.4615) = 0.663\)</span>.
+<span class="arithmatex">\(U &gt; 0\)</span>: <strong>not rejected.</strong></p>
+<p><strong>R, material decline ruled out.</strong> <span class="arithmatex">\(H_0: \delta \le 0\)</span> against <span class="arithmatex">\(H_1: \delta &gt; 0\)</span>.
+<span class="arithmatex">\(p_R = 1 - 0.300 = 0.700\)</span>. Lower bound <span class="arithmatex">\(L = -0.2418 - 1.96(0.4615) = -1.146\)</span>.
+<span class="arithmatex">\(L &lt; 0\)</span>: <strong>not rejected.</strong></p>
+<div class="chart-frame">
+<p class="chart-title">Test S on the z scale</p>
+<p class="chart-sub">If δ were exactly 0, z would follow the standard normal. S rejects only if z falls in the
+orange 2.5 % tail. The observed z = −0.52 leaves 30 % of the distribution to its left.</p>
+<div class="kchart short" data-chart="z-test"></div>
+<p class="chart-source">Source: δ̂ = −0.241770 and se(δ̂) = 0.461512, notebook 02 (ADR 0006 §5.1). Curve is the
+theoretical N(0, 1).</p>
+</div>
+<h3 id="65-four-outcomes-fixed-in-advance">6.5 Four outcomes, fixed in advance<a class="headerlink" href="#65-four-outcomes-fixed-in-advance" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart LR
+  G{"Gate G: L_ref &gt; 0?"} --&gt;|no| NA["Not assessable"]
+  G --&gt;|yes| S{"S: U &lt; 0?"}
+  S --&gt;|yes| SUP["H1a supported: decline of at least one third"]
+  S --&gt;|no| R{"R: L &gt; 0?"}
+  R --&gt;|yes| RO["Material decline ruled out"]
+  R --&gt;|no| INC["Inconclusive"]</code></pre>
+<p>S and R cannot both reject, since <span class="arithmatex">\(U &lt; 0\)</span> and <span class="arithmatex">\(L &gt; 0\)</span> are incompatible. With
+<span class="arithmatex">\(U = 0.66\)</span> and <span class="arithmatex">\(L = -1.15\)</span> the interval contains zero: the data are compatible both with
+a decline of more than a third and with a smaller one. <strong>Inconclusive is not stability.</strong>
+"No evidence of a material decline" is not "evidence of no material decline" (ADR 0006 §5.1).</p>
+<h3 id="66-how-the-verdict-depends-on-the-threshold">6.6 How the verdict depends on the threshold<a class="headerlink" href="#66-how-the-verdict-depends-on-the-threshold" title="Permanent link">&para;</a></h3>
+<p>ADR 0006 §5.2 also reports δ at the ¼ and ½ thresholds, as sensitivity analyses that never
+enter the decision.</p>
+<div class="chart-frame">
+<p class="chart-title">95 % intervals for δ at three materiality thresholds</p>
+<p class="chart-sub">An interval entirely left of zero would support a decline at that threshold; entirely
+right of zero rules it out.</p>
+<div class="kchart short" data-chart="delta-intervals"></div>
+<p class="chart-source">Source: notebook 02 output. ¼: δ̂ = −0.78 [−1.74, 0.19]; ⅓: −0.24 [−1.15, 0.66];
+½: 0.83 [0.04, 1.63]. Only the ⅓ row is the pre-registered test.</p>
+</div>
+<p>Read together: a decline of half or more is ruled out at the sensitivity level, while the
+data can't decide between a decline of more than a quarter, more than a third, or less.
+This is descriptive. Choosing the threshold after seeing this chart would be tuning, which
+is why ADR 0006 fixed ⅓ in advance.</p>
+<details class="info">
+<summary>Advanced: the gate is a pretest</summary>
+<p>A false "supported" requires both G to pass and S to reject, so the unconditional error
+rate stays ≤ 0.025. The error rate <em>conditional on</em> G having passed is not controlled and
+can exceed 0.025 when G passes narrowly. Here G passed with <span class="arithmatex">\(z \approx 12.8\)</span>, so this
+is minor (ADR 0006 §5.1).</p>
+</details>
+<h2 id="7-uncertainty-of-a-ratio-fiellers-method">7. Uncertainty of a ratio: Fieller's method<a class="headerlink" href="#7-uncertainty-of-a-ratio-fiellers-method" title="Permanent link">&para;</a></h2>
+<p>The relative change <span class="arithmatex">\(\beta_{\text{new}}/\beta_{\text{ref}} - 1 = 4.0546/6.4446 - 1 = -0.371\)</span>
+is easy to communicate. But a ratio of two estimates is not normally distributed, and if the
+denominator could be near zero its distribution has extremely heavy tails.</p>
+<p><strong>Fieller's idea.</strong> Instead of the distribution of the ratio, ask, for each candidate ratio
+<span class="arithmatex">\(\rho\)</span>, whether <span class="arithmatex">\(\beta_{\text{new}} - \rho\,\beta_{\text{ref}} = 0\)</span> is rejected. That
+combination <em>is</em> linear and approximately normal. Collect every <span class="arithmatex">\(\rho\)</span> not rejected:</p>
+<div class="arithmatex">\[
+\frac{(\hat\beta_{\text{new}} - \rho\hat\beta_{\text{ref}})^2}{\operatorname{se}_{\text{new}}^2 + \rho^2\operatorname{se}_{\text{ref}}^2 - 2\rho\operatorname{Cov}} \le c^2 .
+\]</div>
+<p>Multiplying out gives a quadratic inequality <span class="arithmatex">\(A\rho^2 + B\rho + C \le 0\)</span> with (taking
+Cov ≈ 0, as found in §6.3)</p>
+<div class="arithmatex">\[
+A = \hat\beta_{\text{ref}}^2 - c^2\operatorname{se}_{\text{ref}}^2,\quad
+B = -2\hat\beta_{\text{new}}\hat\beta_{\text{ref}},\quad
+C = \hat\beta_{\text{new}}^2 - c^2\operatorname{se}_{\text{new}}^2 .
+\]</div>
+<p>Numbers: <span class="arithmatex">\(A = 41.533 - 0.976 = 40.557\)</span>; <span class="arithmatex">\(B = -52.261\)</span>; <span class="arithmatex">\(C = 16.440 - 0.385 = 16.055\)</span>.
+The roots <span class="arithmatex">\(\rho = (-B \pm \sqrt{B^2 - 4AC})/(2A)\)</span> are <span class="arithmatex">\(0.5056\)</span> and <span class="arithmatex">\(0.7830\)</span>. As relative
+changes: <strong>[−49.4 %, −21.7 %]</strong>, matching notebook 02's [−0.4944, −0.2170].</p>
+<p>If <span class="arithmatex">\(A &lt; 0\)</span> (the denominator is not significantly different from zero), the set becomes
+unbounded or a union of two intervals. ADR 0006 requires reporting it as such, "never
+truncated or replaced by the delta method".</p>
+<div class="admonition tip">
+<p class="admonition-title">Two views, one answer</p>
+<p>A one-third decline (−33 %) lies inside the Fieller set [−49 %, −22 %], just as 0 lies
+inside δ's interval [−1.15, 0.66]. Both say the same thing: the data cannot tell a
+decline of a third apart from the estimate of −37 %. (The two procedures are closely
+related but not numerically identical, so their endpoints don't map one to one.)</p>
+</div>
+<h2 id="8-testing-several-restrictions-at-once-the-wald-test">8. Testing several restrictions at once: the Wald test<a class="headerlink" href="#8-testing-several-restrictions-at-once-the-wald-test" title="Permanent link">&para;</a></h2>
+<p>To test "β is equal in all five eras", there are four restrictions
+(<span class="arithmatex">\(\beta_1 = \beta_2,\ \dots,\ \beta_4 = \beta_5\)</span>). Stack them as <span class="arithmatex">\(R\beta = 0\)</span>. The
+<strong>Wald statistic</strong> measures how far <span class="arithmatex">\(R\hat\beta\)</span> is from zero, scaled by its covariance:</p>
+<div class="arithmatex">\[
+W = (R\hat\beta)'\,\big[R\,\hat V\,R'\big]^{-1}(R\hat\beta) \;\overset{\text{approx}}{\sim}\; \chi^2(q),
+\]</div>
+<p>with <span class="arithmatex">\(q\)</span> the number of restrictions. For a single restriction it is just <span class="arithmatex">\(z^2\)</span>. In H1a
+(ADR 0006 §6.1, secondary, unadjusted): <span class="arithmatex">\(W = 239\)</span> with <span class="arithmatex">\(q = 4\)</span>, <span class="arithmatex">\(p \approx 10^{-50}\)</span>.
+The slopes differ strongly across eras.</p>
+<h2 id="9-many-tests-controlling-the-family-wise-error">9. Many tests: controlling the family-wise error<a class="headerlink" href="#9-many-tests-controlling-the-family-wise-error" title="Permanent link">&para;</a></h2>
+<p>If you run two tests each at 5 %, the chance of at least one false positive can approach
+10 %. <strong>Boole's inequality</strong> bounds it: <span class="arithmatex">\(P(A \cup B) \le P(A) + P(B)\)</span>. So splitting a
+budget <span class="arithmatex">\(\alpha_{\text{FW}}\)</span> as <span class="arithmatex">\(\alpha_1 + \alpha_2 = \alpha_{\text{FW}}\)</span> guarantees
+family-wise error ≤ <span class="arithmatex">\(\alpha_{\text{FW}}\)</span>, under any dependence. This is <strong>Bonferroni</strong>.</p>
+<p>KAGURA (ADR 0006 §8): the H1 family {H1a, H1b} has α = 0.05, split 0.025 each. Bonferroni
+was chosen over Holm because Holm would make H1a's final status depend on H1b's p-value,
+so H1a could not be finalised first. H1b then spent nothing (ADR 0008 §0), and the unused
+0.025 was <strong>not</strong> reallocated.</p>
+<h2 id="10-does-the-test-do-what-it-says-monte-carlo-size-and-power">10. Does the test do what it says? Monte Carlo size and power<a class="headerlink" href="#10-does-the-test-do-what-it-says-monte-carlo-size-and-power" title="Permanent link">&para;</a></h2>
+<p>A test's nominal α is a promise derived from theory. Whether it holds at your sample size,
+with your data's features, is an empirical question you can answer by <strong>simulation</strong>:</p>
+<ol>
+<li>Generate many synthetic datasets in which <span class="arithmatex">\(H_0\)</span> is true (a chosen data-generating
+   process, DGP).</li>
+<li>Run the full procedure, including lag selection and every tuning step, on each.</li>
+<li>The share of rejections estimates the true size.</li>
+<li>Repeat with <span class="arithmatex">\(H_0\)</span> false to estimate power.</li>
+</ol>
+<p>With <span class="arithmatex">\(R\)</span> replications, the simulated rejection rate <span class="arithmatex">\(\hat p\)</span> has standard error
+<span class="arithmatex">\(\sqrt{\hat p(1-\hat p)/R}\)</span>. At <span class="arithmatex">\(p = 0.025\)</span> and <span class="arithmatex">\(R = 4{,}000\)</span>: <span class="arithmatex">\(\sqrt{0.025 \times
+0.975/4000} = 0.0025\)</span>.</p>
+<div class="admonition example">
+<p class="admonition-title">KAGURA: Andrews–Kim fails its size check (verified, ADR 0008 §4)</p>
+<p>At nominal 0.025, with T = 492 and m = 55 and 4,000 replications per cell, the
+end-of-sample test rejected a true null <strong>4.7 % to 10.7 %</strong> of the time. That is about 9
+to 33 Monte Carlo standard errors above 2.5 %, far beyond simulation noise. Worse, the smallest attainable p-value
+was 1/438, and even that was reached under the null 3.5–8.7 % of the time, so no critical
+value could deliver a 2.5 % test. This is a finding about the method on <strong>synthetic</strong>
+data, not about USD/JPY. See the <a href="../../journal/h1b-methodological-journey/">case study</a>.</p>
+</div>
+<h2 id="11-statistical-and-economic-significance-exploratory-p-values">11. Statistical and economic significance; exploratory p-values<a class="headerlink" href="#11-statistical-and-economic-significance-exploratory-p-values" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Statistical ≠ economic significance.</strong> H1a's gate p ≈ 10⁻³⁸ says β_ref is surely
+  positive. It says nothing about whether 6.44 % per pp is large. The ⅓ threshold is
+  KAGURA's explicit, pre-chosen definition of "material".</li>
+<li><strong>Exploratory p-values do not inherit α.</strong> In H1b's exploratory work, 5 % is a
+  descriptive reference with no error-rate guarantee (ADR 0008 §7.1). A p-value from a
+  specification chosen after looking at data does not mean what a pre-registered one does.</li>
+</ul>
+<h2 id="12-where-kagura-uses-this">12. Where KAGURA uses this<a class="headerlink" href="#12-where-kagura-uses-this" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Where</th>
+<th>Read more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CIs, one-sided bounds</td>
+<td>H1a §5.1 decision rules</td>
+<td><a href="../../concepts/inference/#one-sided-tests-bounds-and-p-values">Concept: one-sided tests</a></td>
+</tr>
+<tr>
+<td>Linear combination δ</td>
+<td>H1a test quantity</td>
+<td><code>kagura.models.delta</code>, <code>rejects_below</code>, <code>rejects_above</code></td>
+</tr>
+<tr>
+<td>Outcome categories</td>
+<td>ADR 0006 §5.1</td>
+<td><a href="../../concepts/inference/#pre-registration-gates-and-outcome-categories">Concept: pre-registration</a></td>
+</tr>
+<tr>
+<td>Fieller</td>
+<td>H1a relative change</td>
+<td><code>kagura.models.fieller</code>; <a href="../../concepts/inference/#fieller-confidence-sets">concept</a></td>
+</tr>
+<tr>
+<td>Wald</td>
+<td>era equality χ²(4) = 239</td>
+<td><code>kagura.models.wald</code>, <code>era_equality</code></td>
+</tr>
+<tr>
+<td>Bonferroni</td>
+<td>H1 family</td>
+<td><a href="../../concepts/inference/#multiple-testing-and-bonferroni">Concept: multiple testing</a></td>
+</tr>
+<tr>
+<td>Monte Carlo size/power</td>
+<td>ADR 0008 pilots</td>
+<td><a href="../../concepts/inference/#monte-carlo-size-and-power">Concept: Monte Carlo</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-common-mistakes">13. Common mistakes<a class="headerlink" href="#13-common-mistakes" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>"p = 0.30, so there is a 30 % chance H0 is true."</strong> No: p is computed assuming H0.</li>
+<li><strong>"Not significant, so no effect."</strong> Low power; and H1a's inconclusive verdict is
+   precisely the case where that inference fails.</li>
+<li><strong>"There is a 95 % probability β lies in this interval."</strong> The procedure has 95 %
+   coverage; a computed interval either covers or not.</li>
+<li><strong>Ignoring covariance when testing a combination.</strong> Here it happened to be ≈ 0; with
+   overlapping samples it is not.</li>
+<li><strong>Delta-method intervals for ratios with imprecise denominators.</strong></li>
+<li><strong>Picking the threshold, test direction or sample after seeing results.</strong></li>
+<li><strong>Trusting nominal α without checking size at your T</strong> (the Andrews–Kim lesson).</li>
+</ol>
+<h2 id="14-defending-it-in-an-interview">14. Defending it in an interview<a class="headerlink" href="#14-defending-it-in-an-interview" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><em>"Your point estimate is a 37 % decline, above your one-third threshold. Why not call it
+supported?"</em>
+Because the estimate is uncertain: the one-sided 97.5 % upper bound on δ is +0.66, above
+zero, so we cannot exclude a decline smaller than a third. We also cannot exclude a
+larger one. The pre-registered verdict for that case is inconclusive.</p>
+<p><em>"Isn't inconclusive just a failure?"</em>
+It is an informative result. A material decline at the monthly horizon and with 10Y yields
+is ruled out, and a decline of half or more is ruled out in sensitivity. What remains open
+is narrow: whether the daily 2Y link fell by more or less than a third.</p>
+</blockquote>
+<h2 id="15-knowledge-checks">15. Knowledge checks<a class="headerlink" href="#15-knowledge-checks" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>1. What is P(Z ≤ −1.645)?</summary>
+<p>0.05. So −1.645 is the 5 % one-sided critical value, and 1.96 the 2.5 % one.</p>
+</details>
+<details class="question">
+<summary>2. If U &lt; 0, what is p_S relative to 0.025?</summary>
+<p>Smaller: <span class="arithmatex">\(U &lt; 0 \Leftrightarrow z &lt; -c \Leftrightarrow \Phi(z) &lt; 0.025\)</span>.</p>
+</details>
+<details class="question">
+<summary>3. Two independent tests at α = 0.05 each, both nulls true. P(at least one false rejection)?</summary>
+<p><span class="arithmatex">\(1 - 0.95^2 = 0.0975\)</span>. Bonferroni's bound is 0.10.</p>
+</details>
+<h2 id="16-practice-problems">16. Practice problems<a class="headerlink" href="#16-practice-problems" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Compute the 95 % interval for the absolute change β_new − β_ref, given estimate
+   −2.389975 and se 0.595083. Verify that se ≈ <span class="arithmatex">\(\sqrt{\operatorname{se}_{\text{new}}^2 +
+   \operatorname{se}_{\text{ref}}^2}\)</span>.</li>
+<li>Recompute δ, its se (assuming zero covariance), z and <span class="arithmatex">\(p_S\)</span> for the ½ threshold
+   (<span class="arithmatex">\(\delta = \beta_{\text{new}} - \tfrac12\beta_{\text{ref}}\)</span>). Which test rejects?</li>
+<li>Show that <span class="arithmatex">\(p_S &lt; 0.025 \Leftrightarrow U &lt; 0\)</span>.</li>
+<li>A simulated size of 0.034 from R = 2,000 replications. Is it consistent with a true size
+   of 0.025? Use ±2 Monte Carlo standard errors.</li>
+<li>Why would replacing the Fieller set with a delta-method interval be dangerous if
+   β_ref had a standard error of 3?</li>
+<li>Explain why H1b's unused α cannot be "given back" to an exploratory analysis.</li>
+</ol>
+<hr />
+<h2 id="solutions">Solutions<a class="headerlink" href="#solutions" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Solutions (try the problems first)</summary>
+<ol>
+<li><span class="arithmatex">\(-2.390 \pm 1.96 \times 0.5951 = -2.390 \pm 1.166 = [-3.556,\ -1.224]\)</span>. And
+   <span class="arithmatex">\(\sqrt{0.3164^2 + 0.5040^2} = \sqrt{0.1001 + 0.2541} = 0.5951\)</span>. ✓</li>
+<li><span class="arithmatex">\(\hat\delta = 4.0546 - 3.2223 = 0.8323\)</span> (notebook: 0.832333).
+   <span class="arithmatex">\(\operatorname{se} = \sqrt{0.1001 + 0.25 \times 0.2541} = \sqrt{0.1636} = 0.4045\)</span>
+   (notebook: 0.404475). <span class="arithmatex">\(z = 2.058\)</span>; <span class="arithmatex">\(p_R = 1 - \Phi(2.058) = 0.020 &lt; 0.025\)</span>, so R
+   rejects: a decline of half or more is ruled out (sensitivity only).
+   <span class="arithmatex">\(L = 0.832 - 1.96 \times 0.4045 = 0.040 &gt; 0\)</span>. ✓</li>
+<li><span class="arithmatex">\(p_S = \Phi(z) &lt; 0.025 \Leftrightarrow z &lt; \Phi^{-1}(0.025) = -c \Leftrightarrow
+   \hat\delta &lt; -c\,\operatorname{se} \Leftrightarrow \hat\delta + c\,\operatorname{se} &lt; 0
+   \Leftrightarrow U &lt; 0\)</span>.</li>
+<li>MC se <span class="arithmatex">\(= \sqrt{0.025 \times 0.975/2000} = 0.0035\)</span>. The band <span class="arithmatex">\(0.025 \pm 0.007 =
+   [0.018, 0.032]\)</span> excludes 0.034: likely over-sized. (ADR 0008 used exact
+   Clopper–Pearson intervals and a 0.0375 screen for this judgement.)</li>
+<li><span class="arithmatex">\(A = 6.44^2 - 1.96^2 \times 9 = 41.5 - 34.6 &gt; 0\)</span> only barely; with a slightly larger
+   se, <span class="arithmatex">\(A &lt; 0\)</span> and the true confidence set is unbounded. A delta-method interval would
+   still report a finite, symmetric interval, overstating precision.</li>
+<li>α is an error budget for pre-specified confirmatory claims. Exploratory analyses are
+   chosen with data in view, so no error-rate guarantee attaches to them; transferring α
+   would give them a confirmatory meaning they cannot have (ADR 0008 §7.1).</li>
+</ol>
+</details>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../../decisions/0006-h1-formal-testing-protocol/">ADR 0006</a> §5, §5.1, §5.2, §6.1, §7, §8;
+  <a href="../../../decisions/0008-h1b-long-run-protocol/">ADR 0008</a> §0, §3, §4, §7.1.</li>
+<li><code>notebooks/02_h1a_formal.ipynb</code> outputs (estimates, se, δ at ¼, ⅓, ½; Fieller; Wald).</li>
+<li>Code: <code>kagura.models</code> (<code>delta</code>, <code>rejects_below</code>, <code>rejects_above</code>, <code>fieller</code>, <code>wald</code>,
+  <code>era_equality</code>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../stationarity-unit-roots/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 3 · Stationarity, unit roots and differencing">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                3 · Stationarity, unit roots and differencing
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../concepts/economics/" class="md-footer__link md-footer__link--next" aria-label="Next: Economics and finance">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Economics and finance
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Data: Board of Governors of the Federal Reserve System and U.S. Bureau of Labor Statistics, retrieved from FRED, Federal Reserve Bank of St. Louis; Ministry of Finance Japan (PDL 1.0, edited by KAGURA); Bank for International Settlements. Terms and attribution: Reproducibility, Data provenance.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.path", "toc.follow", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../../assets/public.js"></script>
+      
+        <script src="../../../assets/mathjax.js"></script>
+      
+        <script src="../../../assets/vendor/tex-svg.js"></script>
+      
+        <script src="../../../assets/vendor/plotly.min.js"></script>
+      
+        <script src="../../../assets/charts.js"></script>
+      
+    
+  </body>
+</html>

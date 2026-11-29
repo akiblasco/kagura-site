@@ -1,0 +1,3952 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Has USD/JPY decoupled from US–Japan interest-rate differentials? Findings, methods, data and the preliminary manuscript of Project KAGURA, 1981–2026">
+      
+      
+      
+        <link rel="canonical" href="https://akiblasco.github.io/kagura-site/decisions/0009-official-policy-event-data/">
+      
+      
+        <link rel="prev" href="../0008-h1b-long-run-protocol/">
+      
+      
+        <link rel="next" href="../0010-policy-event-collection-clarifications/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>0009 Official policy-event data - KAGURA Research</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../assets/external/fonts.googleapis.com/css.804a7bde.css">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/external/fonts.googleapis.com/css2.4ffb4530.css">
+    
+      <link rel="stylesheet" href="../../assets/kagura.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#adr-0009-official-policy-event-dataset-boj-federal-reserve-mof-intervention" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KAGURA Research" class="md-header__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KAGURA Research
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              0009 Official policy-event data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../findings/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Findings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../data/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explore the data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../methods/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../learning/INDEX/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../paper/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Research paper
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../reproducibility/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reproducibility
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KAGURA Research" class="md-nav__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    KAGURA Research
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../findings/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Findings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/reports/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full reports
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Full reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/reports/00-research-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research overview (v0.1 foundation)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/reports/01-h1a-short-run-comovement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1a · Short-run sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/reports/02-h1b-long-run-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1b · Long-run fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/phase-a-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase A · Structural breaks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../findings/phase-c-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase C · Policy events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA Research &amp; Learning Companion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/textbook/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Textbook
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Textbook
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/exchange-rates-logs-real-depreciation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Exchange rates, logs and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/regression-coefficients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Regression and interpreting coefficients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/stationarity-unit-roots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Stationarity, unit roots and differencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/hypothesis-testing-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Hypothesis tests, intervals and uncertainty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economics and finance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-series econometrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/cheatsheets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheatsheets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheatsheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/fx-inflation-ppp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FX, inflation, PPP and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, intervals and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series, stationarity and cointegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/kagura-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA results, decisions and limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/journal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case study
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/journal/h1b-methodological-journey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How H1b became "not assessable"
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research paper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reproducibility/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproducibility/supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper supplement S1–S6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproducibility/site-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintaining this site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RESEARCH_SPEC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../HYPOTHESES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hypotheses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions (ADRs)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions (ADRs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0001-sample-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0001 Sample period
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0002-data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0002 Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0003-time-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0003 Time alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0004-h1-exploratory-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0004 H1 exploratory specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0005-carried-share-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0005 Carried-share guard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0006-h1-formal-testing-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0006 H1 formal testing protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0007-exploratory-structural-break-dating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0007 Exploratory structural-break dating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0008-h1b-long-run-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0008 H1b long-run protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0009 Official policy-event data
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0009 Official policy-event data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-decision-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Decision summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-purpose-and-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Purpose and scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-primary-sources-to-be-confirmed-at-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Primary sources (to be confirmed at collection)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-inclusion-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Inclusion rules
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Inclusion rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-record-structure-and-stable-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Record structure and stable IDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-boj-1998-04-onward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 BOJ, 1998-04 onward
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-boj-1981-to-1998-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 BOJ, 1981 to 1998-03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-fomc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 FOMC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-federal-reserve-board-discount-rate-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Federal Reserve Board discount-rate actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-mof-intervention-1991-04-01-onward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 MOF intervention, 1991-04-01 onward
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-independence-from-break-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Independence from break results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-fixed-comparison-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Fixed comparison classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-coverage-gaps-known-before-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Coverage gaps (known before collection)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-three-dates-per-release-and-alignment-with-usdjpy-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Three dates per release, and alignment with USD/JPY rows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Three dates per release, and alignment with USD/JPY rows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-mapping-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Mapping rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-provenance-storage-licensing-and-checksums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Provenance, storage, licensing and checksums
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Provenance, storage, licensing and checksums">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-licensing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Manifest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-building-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Building the table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-comparing-events-with-estimated-break-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Comparing events with estimated break dates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Comparing events with estimated break dates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-coverage-aware-statistics-per-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Coverage-aware statistics, per class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Reporting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Language
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-remaining-blockers-to-freezing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Remaining blockers to freezing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-order-of-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Order of operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0010-policy-event-collection-clarifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0010 Policy-event collection clarifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0011-validation-resolution-and-scoped-break-reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0011 Validation resolution and scoped break reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0012-bai-interval-correction-and-audit-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0012 Bai interval correction and audit resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0013-phase-c-event-comparison-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0013 Phase C event-comparison protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0014-phase-c-implementation-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0014 Phase C implementation conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-decision-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Decision summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-purpose-and-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Purpose and scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-primary-sources-to-be-confirmed-at-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Primary sources (to be confirmed at collection)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-inclusion-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Inclusion rules
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Inclusion rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-record-structure-and-stable-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Record structure and stable IDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-boj-1998-04-onward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 BOJ, 1998-04 onward
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-boj-1981-to-1998-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 BOJ, 1981 to 1998-03
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-fomc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 FOMC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-federal-reserve-board-discount-rate-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Federal Reserve Board discount-rate actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-mof-intervention-1991-04-01-onward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 MOF intervention, 1991-04-01 onward
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-independence-from-break-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Independence from break results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-fixed-comparison-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Fixed comparison classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-coverage-gaps-known-before-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Coverage gaps (known before collection)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-three-dates-per-release-and-alignment-with-usdjpy-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Three dates per release, and alignment with USD/JPY rows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Three dates per release, and alignment with USD/JPY rows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-mapping-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Mapping rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-provenance-storage-licensing-and-checksums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Provenance, storage, licensing and checksums
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Provenance, storage, licensing and checksums">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-licensing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Licensing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Manifest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-building-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Building the table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-comparing-events-with-estimated-break-dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Comparing events with estimated break dates
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Comparing events with estimated break dates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-coverage-aware-statistics-per-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Coverage-aware statistics, per class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Reporting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Language
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-remaining-blockers-to-freezing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Remaining blockers to freezing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-order-of-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Order of operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../reproducibility/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Reproducibility
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../0001-sample-period/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Decisions (ADRs)
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="adr-0009-official-policy-event-dataset-boj-federal-reserve-mof-intervention">ADR 0009 — Official Policy-Event Dataset (BOJ, Federal Reserve, MOF Intervention)<a class="headerlink" href="#adr-0009-official-policy-event-dataset-boj-federal-reserve-mof-intervention" title="Permanent link">&para;</a></h1>
+<p>Date: 2026-11-04. Revision 3 final: 2026-11-06.</p>
+<p><strong>Status: FROZEN 2026-11-06 (revision 3 final: reviewer approval; BOJ material restricted
+to private storage, §6.1). No event data had been downloaded at freezing.</strong></p>
+<ul>
+<li><strong>Freezing</strong> means committing this file with ADR 0007, then pushing, before any event is
+  collected and before any break statistic is computed.</li>
+<li><strong>After freezing,</strong> any change needs a new ADR. Checksums of collected files are recorded
+  in code and in the collection report (§6.4), not by editing this file.</li>
+</ul>
+<h2 id="0-decision-summary">0. Decision summary<a class="headerlink" href="#0-decision-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Approved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Scope: BOJ policy decisions, FOMC decisions, Federal Reserve Board discount-rate actions, MOF intervention from 1991-04</td>
+<td>2026-11-04 (FRB split added in revision 2)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOJ before 1998-04: official discount-rate changes only, with incomplete policy coverage disclosed (Q-1)</td>
+<td>2026-11-06</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Keep the all-meetings class C0 as a baseline (Q-2)</td>
+<td>2026-11-06</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MOF: individual intervention days and episodes by the 5-Tokyo-business-day rule (Q-3)</td>
+<td>2026-11-06</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Commit raw source files where the terms permit, with manifests and checksums; check terms for derived records too (Q-4)</td>
+<td>2026-11-06</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>All inclusion rules are fixed here, independently of any estimated break date</strong> (§3.7)</td>
+<td>2026-11-06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-purpose-and-scope">1. Purpose and scope<a class="headerlink" href="#1-purpose-and-scope" title="Permanent link">&para;</a></h2>
+<p>The dataset's one v0.1 job is the descriptive comparison of ADR 0007's break dates with
+official policy events (§7). It is not the v0.4 intervention-effects database; H4 work
+extends it under its own ADR.</p>
+<table>
+<thead>
+<tr>
+<th>In scope</th>
+<th>Out of scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOJ monetary-policy decisions and the statements announcing them</td>
+<td>Speeches, press conferences, Outlook Reports, minutes, summaries of opinions</td>
+</tr>
+<tr>
+<td>FOMC policy decisions and statements</td>
+<td>Minutes, SEP, speeches, testimony</td>
+</tr>
+<tr>
+<td>Federal Reserve Board discount-rate actions</td>
+<td>Reserve Bank board votes not approved by the Board</td>
+</tr>
+<tr>
+<td>MOF intervention records, from 1991-04-01</td>
+<td>Verbal intervention, "rate checks", unconfirmed operations, other countries' operations</td>
+</tr>
+<tr>
+<td>1981-01-01 to 2026-09-11 (ADR 0006 §9.2), subject to §4</td>
+<td>Anything later</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why the exclusions.</strong> Each excluded category lacks either a complete official record or a
+bounded census. Including it would make the list depend on judgment about which items
+mattered, which knowing where the yen moved can bias.</p>
+<h2 id="2-primary-sources-to-be-confirmed-at-collection">2. Primary sources (to be confirmed at collection)<a class="headerlink" href="#2-primary-sources-to-be-confirmed-at-collection" title="Permanent link">&para;</a></h2>
+<p>URLs, formats and terms are confirmed and recorded in the manifest (§6). Nothing listed here
+has been downloaded.</p>
+<table>
+<thead>
+<tr>
+<th>Institution</th>
+<th>Source</th>
+<th>Content</th>
+<th>Expected coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOJ</td>
+<td>Monetary Policy Meeting decisions and statements (boj.or.jp, <code>mopo/mpmdeci</code>); MPM schedule archive</td>
+<td>Decisions, statements, meeting dates</td>
+<td>From the first MPM under the 1998 BOJ Act</td>
+</tr>
+<tr>
+<td>BOJ</td>
+<td>Time-Series Data Search: official discount rate / basic loan rate</td>
+<td>Change dates</td>
+<td>Whole sample</td>
+</tr>
+<tr>
+<td>FOMC</td>
+<td>federalreserve.gov FOMC calendars and statements; historical materials (Record of Policy Actions, minutes)</td>
+<td>Meetings, conference calls, decisions, statements</td>
+<td>Statements from 1994-02-04; decisions whole sample</td>
+</tr>
+<tr>
+<td>FOMC</td>
+<td>FRED <code>DFEDTAR</code> (to 2008-12-15), <code>DFEDTARU</code>/<code>DFEDTARL</code> (from 2008-12-16)</td>
+<td>Target levels; change dates are derived and cross-checked</td>
+<td>From 1982-09-27</td>
+</tr>
+<tr>
+<td>Federal Reserve Board</td>
+<td>(a) frbdiscountwindow.org "Historical Discount Rates": <code>adjustment.xls</code> (adjustment credit, discontinued 2003-01-09) and <code>primarysecondary.xlsx</code> (primary/secondary credit). (b) Board discount-rate meeting minutes: federalreserve.gov <code>discount-rate-minutes.htm</code> (2016 onward) and <code>discountrate-archive.htm</code> (2001–2016). (c) Board press releases.</td>
+<td>Rate levels and effective dates by credit program (a). Board approvals and dates (b, c).</td>
+<td><strong>Documented:</strong> minutes from 2001-05 onward (pages read 2026-11-06). <strong>Not documented:</strong> the start date and per-district detail of the (a) files. These pages state no coverage, so it is established from the files at collection. Before 2001, no Board primary record has been identified yet. C5 is "not covered" there until one is found (§4).</td>
+</tr>
+<tr>
+<td>MOF</td>
+<td>"Foreign Exchange Intervention Operations" (mof.go.jp <code>english/policy/international_policy/reference/feio/</code>): monthly releases (index <code>feio/monthly/</code>), quarterly releases, and the "Historical Data" CSV <code>foreign_exchange_intervention_operations.csv</code></td>
+<td>Daily date, amount, currencies, direction</td>
+<td>The page states no coverage. "From 1991-04-01" is an expectation to be confirmed from the CSV, not a documented fact. Whether dates are trade or settlement dates is also not stated on the page, and is confirmed at collection.</td>
+</tr>
+</tbody>
+</table>
+<p>Secondary sources (news, academic event lists, Wikipedia) never add or date events. They may
+only flag a possible error, which is then resolved against another primary record or logged
+as an unresolved discrepancy.</p>
+<h2 id="3-inclusion-rules">3. Inclusion rules<a class="headerlink" href="#3-inclusion-rules" title="Permanent link">&para;</a></h2>
+<h3 id="31-record-structure-and-stable-ids">3.1 Record structure and stable IDs<a class="headerlink" href="#31-record-structure-and-stable-ids" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>One row per action.</strong> A release that announces several distinct actions has one row per
+  action. An action is one item in the decision section of the statement (or, for MOF, one
+  intervention day and currency pair).</li>
+<li><strong><code>release_id</code></strong> = <code>{INST}-{YYYYMMDD}-{n}</code>, with INST ∈ {BOJ, FOMC, FRB, MOF}, the
+  decision (or trade) date in the institution's local calendar, and n = 1, 2, … for
+  successive releases on that date, ordered by announcement time, then by the source's own
+  order.</li>
+<li><strong><code>event_id</code></strong> = <code>{release_id}-{k}</code>, k = 1, 2, … in the order the actions appear in the
+  release.</li>
+<li>IDs are assigned by script and <strong>never reused or renumbered</strong> after the first collection
+  is checksummed. A correction adds a row with a new ID and marks the old row <code>superseded_by</code>.</li>
+<li><strong>Density counts in §7 use releases, not actions,</strong> so a statement with four actions counts
+  once.</li>
+</ul>
+<h3 id="32-boj-1998-04-onward">3.2 BOJ, 1998-04 onward<a class="headerlink" href="#32-boj-1998-04-onward" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Every</strong> MPM with a published decision, scheduled or unscheduled, is a release, including
+  "no change" decisions (recorded as a single action with <code>policy_change = false</code>).</li>
+<li><code>policy_change = true</code> for an action if, and only if, the statement announces a change to:</li>
+<li>the guideline for money-market operations (operating target or level);</li>
+<li>the target or guideline for asset purchases, or a yield-curve-control target or band;</li>
+<li>the introduction or end of a negative rate or of yield-curve control;</li>
+<li>forward guidance stated in the statement itself.</li>
+<li>Anything else is <code>policy_change = false</code> with a note. The rule is applied to the statement
+  text, never to market reaction.</li>
+</ul>
+<h3 id="33-boj-1981-to-1998-03">3.3 BOJ, 1981 to 1998-03<a class="headerlink" href="#33-boj-1981-to-1998-03" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Official discount-rate changes only, <code>policy_change = true</code>.</li>
+<li><strong>Disclosure carried by every output:</strong> before 1998-04 the dataset covers BOJ discount-rate
+  changes, not BOJ monetary policy. Changes in market operations, guidance or other
+  instruments in that period are absent from the record, <strong>not</strong> absent from history.</li>
+</ul>
+<h3 id="34-fomc">3.4 FOMC<a class="headerlink" href="#34-fomc" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Every</strong> scheduled meeting and every unscheduled meeting or conference call with a policy
+  decision, 1981 to 2026-09-11, including "no change".</li>
+<li><code>policy_change = true</code> if the federal-funds target or target range, or the size or pace of
+  an asset-purchase programme, is changed, as stated in the statement or, before 1994, the
+  Record of Policy Actions.</li>
+<li>Intermeeting decisions are separate releases.</li>
+<li><strong>The discount rate is not an FOMC decision</strong> (§3.5).</li>
+</ul>
+<h3 id="35-federal-reserve-board-discount-rate-actions">3.5 Federal Reserve Board discount-rate actions<a class="headerlink" href="#35-federal-reserve-board-discount-rate-actions" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Discount-rate changes are established by Reserve Bank boards of directors, subject to
+  review and determination by the Board of Governors. The dataset records the <strong>Board's</strong>
+  approval as the event, with institution FRB.</li>
+<li><strong>Coordinated actions stay distinguishable.</strong> When FOMC and Board actions are announced
+  together (for example a joint press release), each is its own row, and both carry
+  <code>linked_ids</code> naming the other.</li>
+<li>Actions coordinated with other central banks are flagged <code>coordinated = true</code> only if the
+  official release says so. The other central banks' actions are not added.</li>
+</ul>
+<h3 id="36-mof-intervention-1991-04-01-onward">3.6 MOF intervention, 1991-04-01 onward<a class="headerlink" href="#36-mof-intervention-1991-04-01-onward" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Every</strong> day in the MOF daily record is one release, with one action per currency pair:
+  amount (100 million yen), currency pair, direction.</li>
+<li><strong>Episodes:</strong> runs of intervention days whose consecutive days are at most 5 Tokyo
+  business days apart (Japanese public holidays from the official cabinet calendar). Derived
+  by script; the rule is not tuned.</li>
+<li>Joint operations are flagged only if the MOF record says so.</li>
+</ul>
+<h3 id="37-independence-from-break-results">3.7 Independence from break results<a class="headerlink" href="#37-independence-from-break-results" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Every rule in §3 and every class in §3.8 is fixed in this ADR, before any break date is
+  estimated, and is not revised after.</li>
+<li>Data errors found after break results are seen may be corrected only against a primary
+  source, logged with the date found, and never limited to events near estimated breaks.
+  Every correction is reported.</li>
+</ul>
+<h3 id="38-fixed-comparison-classes">3.8 Fixed comparison classes<a class="headerlink" href="#38-fixed-comparison-classes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Members (releases)</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0 All meetings</td>
+<td>All BOJ and FOMC releases, including no change</td>
+<td>BOJ from 1998-04; FOMC per §4</td>
+</tr>
+<tr>
+<td>C1 BOJ change</td>
+<td>BOJ releases with a <code>policy_change = true</code> action</td>
+<td>Discount rate only before 1998-04 (§3.3)</td>
+</tr>
+<tr>
+<td>C2 FOMC change</td>
+<td>FOMC releases with a <code>policy_change = true</code> action</td>
+<td>From 1982-09-27 (§4)</td>
+</tr>
+<tr>
+<td>C3 MOF episode start</td>
+<td>First day of each §3.6 episode</td>
+<td>From 1991-04-01</td>
+</tr>
+<tr>
+<td>C4 ADR 0004 markers</td>
+<td>The 13 fixed markers, unchanged</td>
+<td>Whole sample</td>
+</tr>
+<tr>
+<td>C5 FRB discount rate</td>
+<td>FRB discount-rate change releases</td>
+<td>Per §2, confirmed at collection</td>
+</tr>
+</tbody>
+</table>
+<p>Classes are not added, merged or split after break estimation.</p>
+<h2 id="4-coverage-gaps-known-before-collection">4. Coverage gaps (known before collection)<a class="headerlink" href="#4-coverage-gaps-known-before-collection" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOJ before 1998-04: discount-rate changes only</td>
+<td>C1 changes definition at 1998-04. §7 reports the two periods separately. C0 has no BOJ members before 1998-04.</td>
+</tr>
+<tr>
+<td>FOMC schedule varies over time: number of scheduled meetings per year, unscheduled meetings, conference calls</td>
+<td>Count checks use the Fed's own historical calendar per year, never an assumed number (§6.5).</td>
+</tr>
+<tr>
+<td>FOMC archive: older conference calls and intermeeting actions may be recorded only in minutes or transcripts</td>
+<td>Each such action is recorded with its source document. Years where the calendar and the records disagree are listed.</td>
+</tr>
+<tr>
+<td>FOMC before 1994-02: decisions not announced</td>
+<td>Decision dates are known; same-day observability is not (§5).</td>
+</tr>
+<tr>
+<td>FOMC 1981 to 1982-09: reserve-targeting regime; <code>DFEDTAR</code> starts 1982-09-27</td>
+<td>No C2 target-change coverage before 1982-09-27.</td>
+</tr>
+<tr>
+<td>BOJ MPM frequency changed over time</td>
+<td>Count checks use the BOJ schedule archive per year.</td>
+</tr>
+<tr>
+<td>MOF before 1991-04: no official daily record</td>
+<td>C3 covers 1991-04-01 onward only. Plaza and Louvre remain C4 markers.</td>
+</tr>
+<tr>
+<td>Institutional archives may have missing documents</td>
+<td>Logged per release; never filled from secondary sources.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Missing coverage is not an absence of events.</strong> No statistic treats a period outside a
+class's coverage as having zero events of that class (§7.2).</p>
+<h2 id="5-three-dates-per-release-and-alignment-with-usdjpy-rows">5. Three dates per release, and alignment with USD/JPY rows<a class="headerlink" href="#5-three-dates-per-release-and-alignment-with-usdjpy-rows" title="Permanent link">&para;</a></h2>
+<h3 id="51-fields">5.1 Fields<a class="headerlink" href="#51-fields" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>decision_date</code></td>
+<td>Date the institution took the decision (BOJ/FOMC/FRB) or traded (MOF), local calendar</td>
+</tr>
+<tr>
+<td><code>announce_ts</code></td>
+<td>Time the decision was <strong>first made public by the institution</strong>, with time zone. Null if it was not announced.</td>
+</tr>
+<tr>
+<td><code>announce_ts_source</code></td>
+<td>The primary document that states this time (the release itself, or an official release-time schedule), or <code>none</code></td>
+</tr>
+<tr>
+<td><code>ts_precision</code></td>
+<td><code>minute</code> (time stated in a primary document), <code>day</code> (date known, time not), or <code>not_announced</code></td>
+</tr>
+<tr>
+<td><code>record_publication_date</code></td>
+<td>Date the official record of the decision became public, where later than <code>announce_ts</code> (pre-1994 FOMC minutes or Record of Policy Actions; MOF daily details)</td>
+</tr>
+<tr>
+<td><code>observable</code></td>
+<td><code>same_day</code> if <code>announce_ts</code> exists; <code>delayed</code> if the decision became public only through a later record; <code>unknown</code> otherwise</td>
+</tr>
+<tr>
+<td><code>fx_row_date</code></td>
+<td>USD/JPY row whose change window contains <code>announce_ts</code> (§5.2); null if <code>observable ≠ same_day</code></td>
+</tr>
+<tr>
+<td><code>fx_row_decision</code></td>
+<td>USD/JPY row containing the end of <code>decision_date</code>, always filled</td>
+</tr>
+<tr>
+<td><code>fx_row_uncertain</code></td>
+<td>True if the release could fall in either of two adjacent rows</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-mapping-rule">5.2 Mapping rule<a class="headerlink" href="#52-mapping-rule" title="Permanent link">&para;</a></h3>
+<p>USD/JPY row t covers the change from the New York noon fix on the previous row to the noon
+fix on t (ADR 0003, ADR 0006 §4.5). A release belongs to the first row whose noon fix is at
+or after <code>announce_ts</code>. Conversion uses Python <code>zoneinfo</code> (IANA database), so daylight-saving
+rules are applied by code, not by hand.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ts_precision = minute</code></td>
+<td>Mapped exactly. Flagged uncertain only if within 15 minutes of the noon fix.</td>
+</tr>
+<tr>
+<td><code>ts_precision = day</code></td>
+<td>Mapped to the row of the announcement date; <code>fx_row_uncertain = true</code> if any time that day would change the row.</td>
+</tr>
+<tr>
+<td>BOJ statement</td>
+<td>Time taken from the release when stated. Tokyo midday is the late evening of the previous New York day, so it maps to the same-Tokyo-date row.</td>
+</tr>
+<tr>
+<td>FOMC statement, 1994 onward</td>
+<td>Release time from the statement or the Fed's published release schedule. ADR 0006 §4.5's 14:15/14:00 ET were checked only against secondary sources and are <strong>not</strong> used unless confirmed in a primary document. Without one, <code>ts_precision = day</code> and the release is flagged. <strong>Checked 2026-11-06:</strong> current press releases carry a primary time line (2024-09-18: "For release at 2:00 p.m. EDT"). The 1994-02-04 statement says only "For immediate release", with no clock time, so that release gets <code>ts_precision = day</code>. The year from which time lines appear is established per release at collection, and none is inferred.</td>
+</tr>
+<tr>
+<td>BOJ statement (checked 2026-11-06)</td>
+<td>The 2024-03-19 statement PDF shows the date and "Bank of Japan" only, with no clock time. BOJ statements therefore get <code>ts_precision = day</code> unless a primary BOJ document states the time. <code>fx_row_uncertain</code> is decided by the day rule above.</td>
+</tr>
+<tr>
+<td>FOMC, pre-1994</td>
+<td><code>announce_ts</code> null, <code>observable = delayed</code>, <code>record_publication_date</code> from the minutes or Record of Policy Actions. <strong>Not treated as a same-day announcement anywhere.</strong></td>
+</tr>
+<tr>
+<td>MOF</td>
+<td><code>announce_ts</code> null (the operation is confirmed only in later official releases); <code>ts_precision = day</code>; <code>observable = unknown</code>; <code>fx_row_decision</code> uses the trade date; <code>fx_row_uncertain = true</code></td>
+</tr>
+</tbody>
+</table>
+<p>ADR 0007's break dates are row dates on the same calendar, so comparisons are in <strong>USD/JPY
+business rows</strong>.</p>
+<h2 id="6-provenance-storage-licensing-and-checksums">6. Provenance, storage, licensing and checksums<a class="headerlink" href="#6-provenance-storage-licensing-and-checksums" title="Permanent link">&para;</a></h2>
+<h3 id="61-storage">6.1 Storage<a class="headerlink" href="#61-storage" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Raw source files: <code>data/events/raw/&lt;institution&gt;/</code>. Derived table:
+  <code>data/events/policy_events.csv</code>.</li>
+<li><strong>Restricted materials</strong> are kept in <code>data/events/restricted/</code>, which is git-ignored by the
+  existing <code>data/*</code> rule. They are never committed, pushed, or included in a website build.
+  This covers BOJ source documents, every coded BOJ row, and any source whose terms are
+  unread or unclear (frbdiscountwindow.org, FRED). The rule was approved by the reviewer on
+  2026-11-06.</li>
+<li>The public <code>policy_events.csv</code> therefore excludes BOJ rows. The complete table
+    (<code>data/events/restricted/policy_events_full.csv</code>) is built locally by the same code.</li>
+<li>Restricted files keep their source URL, retrieval timestamp and SHA-256 in a committed
+    manifest. Only these metadata are committed, never the content.</li>
+<li>BOJ material moves out of <code>restricted/</code> only after its reuse permission or legal basis
+    has been clarified and recorded here.</li>
+<li>The public research site may show independently written findings and properly sourced
+  figures, once their publication rights have been checked.</li>
+<li><code>data/raw</code> and <code>data/processed</code> are frozen by path (<code>kagura.vintage</code>), so nothing goes
+  there. Event data are not part of the ADR 0006 vintage.</li>
+</ul>
+<h3 id="62-licensing">6.2 Licensing<a class="headerlink" href="#62-licensing" title="Permanent link">&para;</a></h3>
+<p>Checked per source before committing anything, and recorded in the manifest. The README
+already states that source data are not relicensed under the repository's MIT licence.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Status (2026-11-06)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOJ</td>
+<td><strong>Read.</strong> Site content may be copied or reproduced with the Bank credited. Prior permission is needed for commercial use, for graphics and images, and for items marked as such. Contents "may not be altered or erased" without permission. <strong>Open:</strong> whether a coded derived table (dates, times, <code>policy_change</code>) counts as alteration. Until resolved, unaltered raw files are committed with attribution, and the derived table's status is decided by the reviewer (§10).</td>
+</tr>
+<tr>
+<td>MOF</td>
+<td><strong>Read</strong> (mof.go.jp <code>english/about_mof/notice/</code>). The Public Data License 1.0 (PDL 1.0) applies unless other rights are indicated. PDL 1.0 (Digital Agency, read): content may be "freely used, copied, publicly transmitted, translated or otherwise modified", including commercially. Edited content must state that it was edited and by whom, and must not be presented as the government's own. PDL 1.0 is compatible with CC BY 4.0. <strong>Consequence:</strong> the raw CSV and monthly releases may be committed with a source citation. The derived table is permitted, labelled "Created by editing … (Ministry of Finance)". MOF's site-specific citation examples were not visible in the fetched copy and are checked at collection.</td>
+</tr>
+<tr>
+<td>Federal Reserve Board</td>
+<td><strong>Read</strong> (federalreserve.gov <code>disclaimer.htm</code>). Board website information is public domain unless noted otherwise, "may be copied and distributed without permission", with the Board cited as the source. Third-party copyrighted material and seals/logos are excluded. Press releases, minutes and statements may therefore be committed, and the derived table is permitted.</td>
+</tr>
+<tr>
+<td>frbdiscountwindow.org</td>
+<td>Run by the Reserve Banks, not the Board. Its terms have <strong>not</strong> been read. The files are not committed until they are; only their URL and checksum go in the manifest.</td>
+</tr>
+<tr>
+<td>FRED</td>
+<td><strong>Read</strong> (fred.stlouisfed.org <code>legal/</code>). FRED content may not be redistributed or "incorporated in any other database or compilation" without written permission. Series-level copyright notes override this. <strong>Consequence:</strong> FRED files are <strong>not</strong> committed. <code>DFEDTAR</code>/<code>DFEDTARU</code>/<code>DFEDTARL</code> serve only as a cross-check of FOMC target dates taken from Fed primary releases (public domain). The manifest records the series ID, retrieval date and checksum. Before use, each series' copyright note is checked, and the result recorded.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-manifest">6.3 Manifest<a class="headerlink" href="#63-manifest" title="Permanent link">&para;</a></h3>
+<p><code>data/events/manifest.json</code>, per raw file: URL, download time (UTC), HTTP status, size,
+SHA-256, licence note, and whether the file is committed.</p>
+<h3 id="64-building-the-table">6.4 Building the table<a class="headerlink" href="#64-building-the-table" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Built by script (<code>kagura.events</code>) from the raw files. No hand editing.</li>
+<li>If a source is available only as HTML or PDF and parsing is unreliable, rows may be
+  transcribed by hand <strong>only</strong> with a second, independent pass and a scripted diff. Every
+  hand-entered row is flagged.</li>
+<li><strong>Checksums:</strong> the SHA-256 of every raw file and of the derived table go into a new
+  <code>EVENTS_SHA256</code> dictionary in <code>kagura.vintage</code>, separate from the frozen ADR 0006/0008
+  tables. ADR 0007's run verifies them first.</li>
+<li>The collection is reported for review, with per-source counts, coverage and every flag,
+  before any break statistic is computed.</li>
+</ul>
+<h3 id="65-validation">6.5 Validation<a class="headerlink" href="#65-validation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meeting counts</td>
+<td>Per year, against the Fed's historical FOMC calendar and the BOJ MPM schedule archive. Every mismatch is listed.</td>
+</tr>
+<tr>
+<td>Known anchors</td>
+<td>1999-02-12, 2001-03-19, 2013-04-04, 2016-01-29, 2016-09-21 and 2024-03-19 are BOJ releases with a <code>policy_change = true</code> action; 2022-09-22 is an MOF intervention day. A mismatch is investigated against the primary source, not corrected to ADR 0004.</td>
+</tr>
+<tr>
+<td>Target series</td>
+<td>Every <code>DFEDTAR</code>/<code>DFEDTARU</code> change date matches an FOMC decision. Pre-1994 differences between decision and implementation dates are logged.</td>
+</tr>
+<tr>
+<td>IDs</td>
+<td>Unique, and matching the §3.1 pattern.</td>
+</tr>
+<tr>
+<td>Dates</td>
+<td><code>decision_date</code> ≤ <code>announce_ts</code> date ≤ <code>record_publication_date</code> where present; all within 1981-01-01 to 2026-09-11.</td>
+</tr>
+<tr>
+<td>Time zones</td>
+<td>A test covers each daylight-saving transition affecting a minute-precision release.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-comparing-events-with-estimated-break-dates">7. Comparing events with estimated break dates<a class="headerlink" href="#7-comparing-events-with-estimated-break-dates" title="Permanent link">&para;</a></h2>
+<p>Fixed now, before any break is estimated.</p>
+<h3 id="71-inputs">7.1 Inputs<a class="headerlink" href="#71-inputs" title="Permanent link">&para;</a></h3>
+<p>For every ADR 0007 break estimate τ̂ (each sample × ε × specification × grid × m): its 95 %
+interval [a, b], its eligible candidate set G (ADR 0007 §3.3), and its §2.1 label.</p>
+<h3 id="72-coverage-aware-statistics-per-class">7.2 Coverage-aware statistics, per class<a class="headerlink" href="#72-coverage-aware-statistics-per-class" title="Permanent link">&para;</a></h3>
+<p>Each class has a coverage period (§3.8, §4). Let G_c be the candidates in G that lie inside
+class c's coverage, with the interval of the same widths around them also inside coverage.</p>
+<ol>
+<li><strong>Events in the interval.</strong> Every release of the class with <code>fx_row_date</code> (or, where null,
+   <code>fx_row_decision</code>, marked) in [a, b]. If part of [a, b] lies outside coverage, the result
+   is reported as <strong>"partially uncovered"</strong>, never as a count of zero for that part.</li>
+<li><strong>Nearest event.</strong> Signed distance in rows from τ̂ to the nearest release of the class
+   (negative = before τ̂), searched only inside coverage. If the nearer side is uncovered, the
+   distance is reported as a lower bound.</li>
+<li><strong>Chance baseline for the interval.</strong> The share of candidates in G_c at which an interval
+   of the same left and right widths contains at least one release of the class.</li>
+<li><strong>Chance baseline for the distance.</strong> The distribution of nearest-release distances over
+   G_c, and the percentile of τ̂'s distance in it.</li>
+<li>If τ̂ is outside coverage, statistics 2–4 are <strong>not computed</strong> for that class ("not
+  covered").</li>
+<li>Baselines use the <strong>same grid</strong> as the estimate: month-start candidates for multi-break
+  estimates, daily rows for the daily single-break sensitivity.</li>
+<li><strong>Unobservable releases.</strong> Pre-1994 FOMC releases and MOF days enter by <code>fx_row_decision</code>.
+  Every statistic is reported twice: all releases, and <code>observable = same_day</code> releases only.</li>
+</ol>
+<p>Statistics 3 and 4 are descriptive. They answer how often a date placed anywhere in the
+covered eligible range would look this close to an event of the class. They are not p-values
+and do not account for the date being estimated rather than random.</p>
+<h3 id="73-reporting">7.3 Reporting<a class="headerlink" href="#73-reporting" title="Permanent link">&para;</a></h3>
+<ul>
+<li>All statistics, for every class and every break, including breaks with no nearby event and
+  events with no nearby break.</li>
+<li>BOJ results split at 1998-04 (§3.3).</li>
+<li>No class, window width or event is chosen after seeing break dates (§3.7).</li>
+</ul>
+<h3 id="74-language">7.4 Language<a class="headerlink" href="#74-language" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Allowed</th>
+<th>Not allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The estimated break lies 12 rows after the 2013-04-04 BOJ release"</td>
+<td>"QQE caused the break"</td>
+</tr>
+<tr>
+<td>"Its 95 % interval contains 3 C1 releases; in the covered eligible range, an interval of the same width contains at least one in 64 % of positions"</td>
+<td>"The break coincides with, and is explained by, …"</td>
+</tr>
+<tr>
+<td>"No C3 episode starts within the interval"</td>
+<td>"Intervention had no effect"</td>
+</tr>
+<tr>
+<td>"C3 does not cover this interval (before 1991-04)"</td>
+<td>"No intervention occurred"</td>
+</tr>
+</tbody>
+</table>
+<p>Banned for any event–break pair, in any table, figure or summary: "caused", "triggered",
+"led to", "drove", "because of", "explained by", "effect of".</p>
+<p><strong>Why.</strong> Policy events respond to market conditions, cluster in turbulent periods, and are
+dense (C0 has roughly 16–22 releases a year since 1998). Proximity is expected by chance and
+is confounded with the conditions that prompted the event.</p>
+<h2 id="8-limitations">8. Limitations<a class="headerlink" href="#8-limitations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td><code>policy_change</code> codes statement text; borderline cases are logged, not resolved by market reaction.</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Coverage differs by institution and period (§4); comparisons across periods are not like for like.</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>MOF time of day and same-day observability are unknown.</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Pre-1994 FOMC decisions were not public on the decision date.</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Official records can be revised; the collected vintage is what is checksummed.</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Excluded categories may matter economically; their absence is a scope choice, not a finding.</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Pre-1998 BOJ coverage is discount-rate changes only (§3.3).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-remaining-blockers-to-freezing">9. Remaining blockers to freezing<a class="headerlink" href="#9-remaining-blockers-to-freezing" title="Permanent link">&para;</a></h2>
+<p>Status 2026-11-06 (third pass):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MOF, Board and FRED terms (§6.2)</td>
+<td><strong>Resolved.</strong> Read and applied: commit MOF and Board files; do not commit FRED.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOJ derived-table question</td>
+<td><strong>Decided by the reviewer (2026-11-06).</strong> Collect and code privately in <code>data/events/restricted/</code> (§6.1). No public redistribution of BOJ documents or coded BOJ rows until reuse permission or a legal basis is clarified.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Board discount-rate source (§2)</td>
+<td><strong>Acceptable with disclosure.</strong> Sources are identified. Coverage is documented from 2001-05 (minutes). Before that, coverage is unknown and C5 is "not covered" until a primary record is found. The start of the frbdiscountwindow.org files is established at collection, and their terms must be read before they are committed.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Release times (§5.2)</td>
+<td><strong>Acceptable with disclosure.</strong> Current FOMC releases state a time. The 1994 FOMC and 2024 BOJ statements do not, so <code>ts_precision = day</code> and <code>unknown</code> are used there. Nothing is inferred.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-order-of-operations">10. Order of operations<a class="headerlink" href="#10-order-of-operations" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Reviewer approval of this revision and ADR 0007; decisions on §9.</li>
+<li>Freeze with ADR 0007 (one commit), push.</li>
+<li>Download into <code>data/events/raw/</code>; build the manifest.</li>
+<li>Build and validate the table (§6.4–§6.5); add <code>EVENTS_SHA256</code>.</li>
+<li>Report the collection for review. Only then run ADR 0007.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../0008-h1b-long-run-protocol/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 0008 H1b long-run protocol">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                0008 H1b long-run protocol
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../0010-policy-event-collection-clarifications/" class="md-footer__link md-footer__link--next" aria-label="Next: 0010 Policy-event collection clarifications">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                0010 Policy-event collection clarifications
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Data: Board of Governors of the Federal Reserve System and U.S. Bureau of Labor Statistics, retrieved from FRED, Federal Reserve Bank of St. Louis; Ministry of Finance Japan (PDL 1.0, edited by KAGURA); Bank for International Settlements. Terms and attribution: Reproducibility, Data provenance.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.path", "toc.follow", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../assets/public.js"></script>
+      
+        <script src="../../assets/mathjax.js"></script>
+      
+        <script src="../../assets/vendor/tex-svg.js"></script>
+      
+        <script src="../../assets/vendor/plotly.min.js"></script>
+      
+        <script src="../../assets/charts.js"></script>
+      
+    
+  </body>
+</html>

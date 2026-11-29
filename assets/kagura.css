@@ -1,0 +1,795 @@
+/* KAGURA research site — editorial design system on top of MkDocs Material.
+ *
+ * Type: Source Serif 4 for reading text, IBM Plex Sans for headings, interface and figures,
+ * IBM Plex Mono for code. Colour: indigo ink, one vermilion accent for emphasis and warnings,
+ * a slate teal for secondary series. Figures sit on the page, separated by rules, not cards.
+ * Every class used by existing pages (kpi, lead, chip, timeline, finding, card-grid, status,
+ * chart-frame …) is kept and restyled here. Source Serif 4 is loaded in mkdocs.yml (extra_css).
+ */
+:root,
+[data-md-color-scheme="default"] {
+  --k-paper: #fbfaf7;
+  --k-surface: #f3f1ec;
+  --k-border: #dcd8cf;
+  --k-rule: #1c2333;
+  --k-ink: #1c2333;
+  --k-text: #2a2f3a;
+  --k-muted: #646a75;
+  --k-accent: #2f4b8f;
+  --k-red: #b03f28;
+  --k-good: #2f7d6d;
+  --k-warn: #9a5b00;
+  --k-figure-bg: #ffffff;
+  --md-default-bg-color: var(--k-paper);
+  --md-default-fg-color: var(--k-text);
+  --md-primary-fg-color: var(--k-paper);
+  --md-primary-fg-color--light: var(--k-paper);
+  --md-primary-fg-color--dark: var(--k-paper);
+  --md-primary-bg-color: var(--k-ink);
+  --md-primary-bg-color--light: var(--k-muted);
+  --md-accent-fg-color: var(--k-red);
+  --md-typeset-a-color: var(--k-accent);
+  --md-code-bg-color: #f1efe9;
+  --md-footer-bg-color: #1c2333;
+  --md-footer-bg-color--dark: #151a27;
+}
+
+[data-md-color-scheme="slate"] {
+  --k-paper: #12151c;
+  --k-surface: #1a1e27;
+  --k-border: #2c3240;
+  --k-rule: #d9dde6;
+  --k-ink: #eceef3;
+  --k-text: #d4d8e0;
+  --k-muted: #9aa1ae;
+  --k-accent: #9fb5ee;
+  --k-red: #ee8b6e;
+  --k-good: #6cc2ad;
+  --k-warn: #e7b25f;
+  --k-figure-bg: #ffffff;
+  --md-default-bg-color: var(--k-paper);
+  --md-default-fg-color: var(--k-text);
+  --md-default-fg-color--light: var(--k-muted);
+  --md-primary-fg-color: var(--k-paper);
+  --md-primary-fg-color--light: var(--k-paper);
+  --md-primary-fg-color--dark: var(--k-paper);
+  --md-primary-bg-color: var(--k-ink);
+  --md-primary-bg-color--light: var(--k-muted);
+  --md-accent-fg-color: var(--k-red);
+  --md-typeset-a-color: var(--k-accent);
+  --md-code-bg-color: #1d222c;
+  --md-footer-bg-color: #0c0e13;
+  --md-footer-bg-color--dark: #08090d;
+}
+
+/* ---------- Chrome: a quiet masthead instead of a coloured app bar ---------- */
+.md-header {
+  border-bottom: 1px solid var(--k-border);
+  box-shadow: none !important;
+}
+.md-header__title {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.md-tabs {
+  border-bottom: 1px solid var(--k-border);
+}
+.md-tabs__link {
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+.md-tabs__item--active .md-tabs__link {
+  opacity: 1;
+  font-weight: 600;
+}
+.md-search__form {
+  background-color: var(--k-surface);
+}
+.md-nav {
+  font-size: 0.68rem;
+}
+
+/* ---------- Reading text ---------- */
+.md-typeset {
+  font-family: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  font-size: 0.86rem;
+  line-height: 1.68;
+  color: var(--k-text);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+.md-content__inner {
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset table,
+.md-typeset figcaption,
+.md-typeset .admonition,
+.md-typeset details,
+.md-typeset .chart-frame,
+.md-typeset .kpi-grid,
+.md-typeset .chip,
+.md-typeset .status,
+.md-typeset .card-grid,
+.md-typeset .timeline {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.md-typeset h1 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--k-ink);
+  margin-bottom: 0.6em;
+}
+.md-typeset h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--k-ink);
+  border-top: 1px solid var(--k-rule);
+  padding-top: 0.7em;
+  margin-top: 2.2em;
+}
+.md-typeset h3 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--k-ink);
+  margin-top: 1.7em;
+}
+.md-typeset h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--k-ink);
+}
+.md-typeset strong {
+  color: var(--k-ink);
+}
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.15em;
+}
+.md-typeset a:hover {
+  text-decoration-color: currentColor;
+}
+.md-typeset .headerlink,
+.md-typeset .md-button {
+  text-decoration: none;
+}
+.md-typeset code {
+  font-size: 0.8em;
+}
+.md-typeset hr {
+  border-bottom: 1px solid var(--k-border);
+}
+
+/* Standfirst under the title */
+.md-typeset .lead {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--k-text);
+  margin: 0.2rem 0 1.2rem;
+  border: 0;
+  padding: 0;
+}
+
+/* Small labels: status chips and eyebrow */
+.md-typeset .chip {
+  display: inline-block;
+  font-size: 0.56rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--k-border);
+  border-radius: 2px;
+  padding: 0.12rem 0.5rem;
+  color: var(--k-muted);
+  margin: 0 0.3rem 0.3rem 0;
+}
+.md-typeset .eyebrow {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--k-red);
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+}
+
+/* ---------- Verdict and evidence-status labels ---------- */
+.md-typeset .v {
+  display: inline-block;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+.md-typeset .v.inconclusive,
+.md-typeset .v.na {
+  color: var(--k-red);
+}
+.md-typeset .v.confirmatory {
+  color: var(--k-accent);
+}
+.md-typeset .v.exploratory,
+.md-typeset .v.posthoc,
+.md-typeset .v.descriptive {
+  color: var(--k-muted);
+  border-style: dashed;
+}
+.md-typeset .v.established {
+  color: var(--k-good);
+}
+
+/* ---------- Tables: booktabs rules, no zebra, tabular numbers ---------- */
+.md-typeset table:not([class]) {
+  font-size: 0.7rem;
+  border: 0;
+  border-top: 1.5px solid var(--k-rule);
+  border-bottom: 1.5px solid var(--k-rule);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.md-typeset table:not([class]) th {
+  background: transparent;
+  color: var(--k-ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--k-rule);
+  vertical-align: bottom;
+}
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--k-border);
+  vertical-align: top;
+  white-space: nowrap;
+}
+.md-typeset table:not([class]) td:first-child,
+.md-typeset table:not([class]) td:last-child {
+  white-space: normal;
+}
+.md-typeset table:not([class]) tr:hover {
+  background: transparent;
+  box-shadow: none;
+}
+.md-typeset .md-typeset__table {
+  display: block;
+}
+.md-typeset .md-typeset__table table {
+  display: table;
+  width: 100%;
+}
+.md-typeset .wrap td {
+  white-space: normal !important;
+}
+
+/* ---------- Equations ---------- */
+.md-typeset div.arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 1.1em 0;
+  padding: 0.2em 0;
+}
+.md-typeset .arithmatex {
+  font-size: 1.02em;
+}
+
+/* ---------- Admonitions: thin rule, no coloured boxes ---------- */
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.74rem;
+  border: 0;
+  border-left: 2px solid var(--k-accent);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--k-surface);
+}
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary {
+  background: transparent;
+  font-weight: 600;
+}
+.md-typeset .admonition.warning,
+.md-typeset details.warning,
+.md-typeset .admonition.danger {
+  border-left-color: var(--k-red);
+}
+.md-typeset .admonition.warning > .admonition-title::before,
+.md-typeset details.warning > summary::before,
+.md-typeset .admonition.danger > .admonition-title::before {
+  background-color: var(--k-red);
+}
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary::before {
+  background-color: var(--k-accent);
+}
+.md-typeset .admonition.tip,
+.md-typeset details.tip,
+.md-typeset .admonition.example,
+.md-typeset details.example,
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  border-left-color: var(--k-muted);
+}
+.md-typeset .admonition.tip > .admonition-title::before,
+.md-typeset details.tip > summary::before,
+.md-typeset .admonition.example > .admonition-title::before,
+.md-typeset details.example > summary::before,
+.md-typeset .admonition.note > .admonition-title::before,
+.md-typeset details.note > summary::before {
+  background-color: var(--k-muted);
+}
+
+/* ---------- Key statement: the one thing to take from a section ---------- */
+.md-typeset .keypoint {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--k-ink);
+  border-left: 3px solid var(--k-red);
+  padding: 0.1rem 0 0.1rem 1rem;
+  margin: 1.4rem 0;
+}
+.md-typeset .keypoint p {
+  margin: 0.3em 0;
+}
+
+/* Can / cannot infer, under each figure */
+.md-typeset .infer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0.4rem 1.4rem;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--k-text);
+  margin: 0.5rem 0 0;
+}
+.md-typeset .infer p {
+  margin: 0;
+}
+.md-typeset .infer p strong {
+  display: block;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-muted);
+  margin-bottom: 0.1rem;
+}
+.md-typeset .infer p.cannot strong {
+  color: var(--k-red);
+}
+
+/* ---------- Figures ---------- */
+.md-typeset figure img,
+.md-typeset p > img {
+  background: var(--k-figure-bg);
+  border: 1px solid var(--k-border);
+  border-radius: 0;
+  padding: 0.4rem;
+}
+.md-typeset figcaption {
+  font-size: 0.66rem;
+  color: var(--k-muted);
+  max-width: 44rem;
+}
+.md-typeset .chart-frame {
+  border-top: 1.5px solid var(--k-rule);
+  border-bottom: 1px solid var(--k-border);
+  padding: 0.7rem 0 0.8rem;
+  margin: 1.6rem 0 1.8rem;
+  background: transparent;
+}
+@media screen and (min-width: 76.25em) {
+  /* Let figures breathe a little wider than the text column on large screens */
+  .md-typeset .chart-frame.wide {
+    margin-left: -3rem;
+    margin-right: -3rem;
+  }
+}
+.md-typeset .chart-frame .chart-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--k-ink);
+  margin: 0 0 0.15rem;
+}
+.md-typeset .chart-frame .chart-title .fig {
+  color: var(--k-red);
+  margin-right: 0.35rem;
+}
+.md-typeset .chart-frame .chart-sub {
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--k-muted);
+  margin: 0 0 0.5rem;
+}
+.md-typeset .chart-frame .chart-source {
+  font-size: 0.6rem;
+  line-height: 1.5;
+  color: var(--k-muted);
+  margin: 0.4rem 0 0;
+}
+.md-typeset .chart-frame .chart-source code {
+  font-size: 0.95em;
+}
+.kchart {
+  width: 100%;
+  height: 22rem;
+}
+.kchart.tall {
+  height: 26rem;
+}
+.kchart.short {
+  height: 15rem;
+}
+@media screen and (max-width: 44.9375em) {
+  .kchart {
+    height: 20rem;
+  }
+  .kchart.tall {
+    height: 22rem;
+  }
+}
+.kchart-error {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--k-muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  border: 1px dashed var(--k-border);
+  padding: 0.8rem 1rem;
+  margin: 0;
+}
+.kchart:has(.kchart-error) {
+  height: auto;
+}
+.kchart-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--k-border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+.kchart-toggle button {
+  font: inherit;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 0.64rem;
+  padding: 0.28rem 0.7rem;
+  background: transparent;
+  color: var(--k-muted);
+  border: 0;
+  cursor: pointer;
+}
+.kchart-toggle button + button {
+  border-left: 1px solid var(--k-border);
+}
+.kchart-toggle button[aria-pressed="true"] {
+  background: var(--k-ink);
+  color: var(--k-paper);
+}
+.kchart-toggle button:focus-visible {
+  outline: 2px solid var(--k-red);
+  outline-offset: -2px;
+}
+
+/* ---------- Summary strips (formerly KPI cards): ruled, not boxed ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0 1.2rem;
+  margin: 1.2rem 0 1.6rem;
+  border-top: 1.5px solid var(--k-rule);
+  border-bottom: 1px solid var(--k-border);
+  padding: 0.6rem 0 0.7rem;
+}
+.kpi {
+  padding: 0.2rem 0;
+}
+.kpi .label {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--k-muted);
+}
+.kpi .value {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--k-ink);
+  margin: 0.15rem 0;
+}
+.kpi .value small {
+  font-size: 0.66rem;
+  font-weight: 400;
+  color: var(--k-muted);
+}
+.kpi .note {
+  font-size: 0.64rem;
+  line-height: 1.45;
+  color: var(--k-muted);
+}
+.kpi.verdict .value {
+  color: var(--k-red);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---------- Link lists (formerly cards) ---------- */
+.md-typeset .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 0 1.4rem;
+  margin: 1rem 0 1.4rem;
+}
+.md-typeset .card-grid > a {
+  display: block;
+  border-top: 1px solid var(--k-border);
+  padding: 0.7rem 0 0.8rem;
+  color: var(--k-ink);
+  text-decoration: none;
+}
+.md-typeset .card-grid > a:hover strong {
+  color: var(--k-red);
+}
+.md-typeset .card-grid strong {
+  display: block;
+  font-size: 0.76rem;
+  margin-bottom: 0.2rem;
+}
+.md-typeset .card-grid span {
+  display: block;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--k-muted);
+}
+
+/* ---------- Two-column findings ---------- */
+.md-typeset .two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.2rem 1.6rem;
+  margin: 0.8rem 0 1.2rem;
+}
+.md-typeset .finding {
+  border-top: 1.5px solid var(--k-rule);
+  padding: 0.6rem 0 0;
+}
+.md-typeset .finding h3 {
+  margin: 0 0 0.3rem !important;
+  font-size: 0.84rem;
+}
+.md-typeset .finding p,
+.md-typeset .finding ul {
+  font-size: 0.76rem;
+  margin: 0.3rem 0;
+}
+.md-typeset .finding ul li {
+  margin-bottom: 0.15rem;
+}
+
+/* ---------- Overview ---------- */
+.md-typeset .masthead {
+  margin: 0.4rem 0 1.4rem;
+}
+.md-typeset .masthead h1 {
+  font-size: 2.3rem;
+  line-height: 1.1;
+  max-width: 34rem;
+  margin: 0 0 0.7rem;
+}
+.md-typeset .masthead .byline {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 0.64rem;
+  color: var(--k-muted);
+  margin: 0.6rem 0 0;
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .masthead h1 {
+    font-size: 1.7rem;
+  }
+  .md-typeset h1 {
+    font-size: 1.5rem;
+  }
+}
+.md-typeset ol.findings-list {
+  counter-reset: f;
+  list-style: none;
+  padding: 0;
+  margin-left: 0;
+}
+.md-typeset ol.findings-list > li {
+  counter-increment: f;
+  position: relative;
+  padding: 0.55rem 0 0.6rem 2rem;
+  margin: 0;
+  border-top: 1px solid var(--k-border);
+}
+.md-typeset ol.findings-list > li::before {
+  content: counter(f);
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--k-red);
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  list-style: none;
+  margin: 0.8rem 0 1.2rem !important;
+  padding: 0 !important;
+  position: relative;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6.2rem;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  width: 1px;
+  background: var(--k-border);
+}
+.md-typeset .timeline > li {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  gap: 1.2rem;
+  margin: 0 0 0.7rem !important;
+  position: relative;
+}
+.timeline .when {
+  font-size: 0.64rem;
+  color: var(--k-muted);
+  text-align: right;
+  padding-top: 0.1rem;
+}
+.timeline .what {
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+.timeline .what strong {
+  color: var(--k-ink);
+}
+.timeline > li::after {
+  content: "";
+  position: absolute;
+  left: 5.98rem;
+  top: 0.38rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--k-ink);
+  box-shadow: 0 0 0 3px var(--md-default-bg-color);
+}
+.timeline > li.planned::after {
+  background: var(--md-default-bg-color);
+  border: 1.5px solid var(--k-muted);
+}
+.timeline > li.fail::after {
+  background: var(--k-red);
+}
+.timeline > li.planned .what {
+  color: var(--k-muted);
+}
+.timeline .tag {
+  display: inline-block;
+  font-size: 0.56rem;
+  border: 1px solid var(--k-border);
+  border-radius: 2px;
+  padding: 0 0.4rem;
+  margin-left: 0.3rem;
+  color: var(--k-muted);
+  vertical-align: 1px;
+}
+@media screen and (max-width: 44.9375em) {
+  .timeline::before {
+    left: 0.25rem;
+  }
+  .md-typeset .timeline > li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+    padding-left: 1.3rem;
+  }
+  .timeline .when {
+    text-align: left;
+  }
+  .timeline > li::after {
+    left: 0.02rem;
+  }
+}
+
+/* ---------- Manuscript ---------- */
+.md-typeset .draft-banner {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  border: 1.5px solid var(--k-red);
+  padding: 0.6rem 0.9rem;
+  margin: 0 0 1.6rem;
+  color: var(--k-text);
+}
+.md-typeset .draft-banner strong {
+  color: var(--k-red);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+/* ---------- Textbook and concepts ---------- */
+.symbols td:first-child {
+  white-space: nowrap;
+}
+.md-typeset .status {
+  display: inline-block;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.02rem 0.4rem;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+  margin-right: 0.3rem;
+}
+.status.implemented {
+  color: var(--k-good);
+}
+.status.exploratory {
+  color: var(--k-muted);
+}
+.status.rejected {
+  color: var(--k-warn);
+}
+.status.planned,
+.status.background {
+  color: var(--k-muted);
+  border-style: dashed;
+}
+.md-typeset .concept-meta {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--k-muted);
+  font-size: 0.66rem;
+  margin: -0.4rem 0 0.8rem;
+}
+.md-typeset .mermaid {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+@media print {
+  .md-typeset .chart-frame {
+    break-inside: avoid;
+  }
+}
+
+/* Material tints admonition titles per type; keep them neutral */
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary,
+.md-typeset .admonition.example > .admonition-title,
+.md-typeset details.example > summary,
+.md-typeset .admonition.note > .admonition-title,
+.md-typeset details.note > summary,
+.md-typeset .admonition.warning > .admonition-title,
+.md-typeset details.warning > summary,
+.md-typeset .admonition.tip > .admonition-title,
+.md-typeset details.tip > summary {
+  background-color: transparent;
+}
+.md-typeset details > summary::after {
+  background-color: var(--k-muted);
+}

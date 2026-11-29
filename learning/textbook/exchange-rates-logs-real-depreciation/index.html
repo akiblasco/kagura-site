@@ -1,0 +1,3415 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Has USD/JPY decoupled from US–Japan interest-rate differentials? Findings, methods, data and the preliminary manuscript of Project KAGURA, 1981–2026">
+      
+      
+      
+        <link rel="canonical" href="https://akiblasco.github.io/kagura-site/learning/textbook/exchange-rates-logs-real-depreciation/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../regression-coefficients/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>1 · Exchange rates, logs and real depreciation - KAGURA Research</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../../assets/external/fonts.googleapis.com/css.804a7bde.css">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/external/fonts.googleapis.com/css2.4ffb4530.css">
+    
+      <link rel="stylesheet" href="../../../assets/kagura.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#exchange-rates-logarithms-and-real-depreciation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="KAGURA Research" class="md-header__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KAGURA Research
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1 · Exchange rates, logs and real depreciation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../findings/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Findings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../data/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explore the data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../methods/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../INDEX/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../paper/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Research paper
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reproducibility/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reproducibility
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="KAGURA Research" class="md-nav__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    KAGURA Research
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../findings/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Findings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reports/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full reports
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Full reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/00-research-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research overview (v0.1 foundation)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/01-h1a-short-run-comovement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1a · Short-run sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/02-h1b-long-run-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1b · Long-run fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../findings/phase-a-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase A · Structural breaks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../findings/phase-c-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase C · Policy events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA Research &amp; Learning Companion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Textbook
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Textbook
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Exchange rates, logs and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Exchange rates, logs and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-intuition-what-an-exchange-rate-measures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Intuition: what an exchange rate measures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-percentages-misbehave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Why percentages misbehave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-logarithms-and-log-points-from-first-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Logarithms and log-points from first principles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Logarithms and log-points from first principles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-natural-logarithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The natural logarithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-log-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Log-points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-why-log-points-approximate-percentages-for-small-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Why log-points approximate percentages for small changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-converting-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Converting back
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-real-exchange-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The real exchange rate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The real exchange rate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-worked-example-2021-12-2026-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Worked example: 2021-12 → 2026-07
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-forty-five-years-of-s-x-and-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Forty-five years of s, x and q
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-connections-to-kaguras-hypotheses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Connections to KAGURA's hypotheses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-interpretation-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Interpretation limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-defending-it-in-an-interview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Defending it in an interview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-practice-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Practice problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regression-coefficients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Regression and interpreting coefficients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stationarity-unit-roots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Stationarity, unit roots and differencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hypothesis-testing-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Hypothesis tests, intervals and uncertainty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economics and finance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-series econometrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cheatsheets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheatsheets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheatsheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/fx-inflation-ppp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FX, inflation, PPP and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, intervals and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series, stationarity and cointegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/kagura-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA results, decisions and limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../journal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case study
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journal/h1b-methodological-journey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How H1b became "not assessable"
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research paper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reproducibility/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reproducibility/supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper supplement S1–S6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reproducibility/site-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintaining this site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../RESEARCH_SPEC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HYPOTHESES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hypotheses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions (ADRs)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions (ADRs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0001-sample-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0001 Sample period
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0002-data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0002 Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0003-time-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0003 Time alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0004-h1-exploratory-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0004 H1 exploratory specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0005-carried-share-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0005 Carried-share guard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0006-h1-formal-testing-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0006 H1 formal testing protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0007-exploratory-structural-break-dating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0007 Exploratory structural-break dating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0008-h1b-long-run-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0008 H1b long-run protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0009-official-policy-event-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0009 Official policy-event data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0010-policy-event-collection-clarifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0010 Policy-event collection clarifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0011-validation-resolution-and-scoped-break-reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0011 Validation resolution and scoped break reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0012-bai-interval-correction-and-audit-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0012 Bai interval correction and audit resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0013-phase-c-event-comparison-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0013 Phase C event-comparison protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0014-phase-c-implementation-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0014 Phase C implementation conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-intuition-what-an-exchange-rate-measures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Intuition: what an exchange rate measures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-percentages-misbehave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Why percentages misbehave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-logarithms-and-log-points-from-first-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Logarithms and log-points from first principles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Logarithms and log-points from first principles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-natural-logarithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The natural logarithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-log-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Log-points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-why-log-points-approximate-percentages-for-small-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Why log-points approximate percentages for small changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-converting-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Converting back
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-real-exchange-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The real exchange rate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The real exchange rate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-worked-example-2021-12-2026-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Worked example: 2021-12 → 2026-07
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-forty-five-years-of-s-x-and-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Forty-five years of s, x and q
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-connections-to-kaguras-hypotheses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Connections to KAGURA's hypotheses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-interpretation-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Interpretation limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-defending-it-in-an-interview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Defending it in an interview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-practice-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Practice problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../INDEX/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Learn
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Textbook
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="exchange-rates-logarithms-and-real-depreciation">Exchange rates, logarithms and real depreciation<a class="headerlink" href="#exchange-rates-logarithms-and-real-depreciation" title="Permanent link">&para;</a></h1>
+<p class="lead">Between December 2021 and July 2026 USD/JPY rose from 115.17 to 159.16. Was that
+a 38 % move, a 28 % move or a 32-point move? And how did it become a 36-point
+<em>real</em> depreciation? This chapter builds the tools KAGURA uses to answer such
+questions precisely, starting from scratch.</p>
+
+<p><span class="chip">Chapter 1</span>
+<span class="chip">Beginner → intermediate</span>
+<span class="chip">Used in H1a and H1b</span></p>
+<div class="admonition abstract">
+<p class="admonition-title">What you will be able to do</p>
+<ol>
+<li>Read an exchange-rate quote and say which currency got stronger.</li>
+<li>Explain why KAGURA measures changes in <strong>log-points</strong>, and convert between log-points
+   and percentages.</li>
+<li>Define the <strong>real exchange rate</strong>, and split a nominal move into a real part and a
+   relative-price part.</li>
+<li>Reproduce the H1b headline numbers (+32.4 nominal, −3.8 relative prices, +36.1 real)
+   from four price indices.</li>
+</ol>
+</div>
+<hr />
+<h2 id="1-intuition-what-an-exchange-rate-measures">1. Intuition: what an exchange rate measures<a class="headerlink" href="#1-intuition-what-an-exchange-rate-measures" title="Permanent link">&para;</a></h2>
+<p>An exchange rate is the price of one currency in units of another. <strong>USD/JPY = 159.16</strong>
+means one US dollar costs 159.16 yen. Write it as</p>
+<div class="arithmatex">\[
+S_t = \frac{\text{yen}}{\text{dollar}} \quad\text{at time } t .
+\]</div>
+<p>Because <span class="arithmatex">\(S\)</span> is the price <em>of the dollar</em>, a <strong>higher</strong> USD/JPY means a <strong>stronger dollar
+and a weaker yen</strong>. When <span class="arithmatex">\(S\)</span> rises from 115 to 159, a Japanese buyer needs more yen for
+the same dollar: the yen has <em>depreciated</em>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Quote convention</p>
+<p>Markets write USD/JPY as "base/quote": the price of 1 unit of the base (USD) in the
+quote currency (JPY). KAGURA uses this convention throughout, so "USD/JPY rose" always
+means "the yen weakened".</p>
+</div>
+<p>That price alone says nothing about whether Japanese goods became cheap. If Japanese
+prices had also doubled, a doubling of <span class="arithmatex">\(S\)</span> would leave a US tourist's purchasing power
+in Japan unchanged. To ask whether the yen is <em>cheap</em>, we need prices — that is the real
+exchange rate (§4). First, though, we need a good way to measure <em>change</em>.</p>
+<h2 id="2-why-percentages-misbehave">2. Why percentages misbehave<a class="headerlink" href="#2-why-percentages-misbehave" title="Permanent link">&para;</a></h2>
+<p>Take the move from 115.17 to 159.16 and measure it two ways:</p>
+<table>
+<thead>
+<tr>
+<th>Viewpoint</th>
+<th>Calculation</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price of a dollar, in yen</td>
+<td>159.16 / 115.17 − 1</td>
+<td><strong>+38.2 %</strong></td>
+</tr>
+<tr>
+<td>Price of a yen, in dollars</td>
+<td>(1/159.16) / (1/115.17) − 1</td>
+<td><strong>−27.6 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The same event is a 38 % rise from one side and a 28 % fall from the other. Percentages
+have two more defects:</p>
+<ul>
+<li><strong>They do not add over time.</strong> +50 % followed by −50 % leaves you at 75 % of where you
+  started, not 100 %.</li>
+<li><strong>They do not add across factors.</strong> Below, a +38.2 % nominal move will be built from a
+  −3.7 % relative-price move and a +43.5 % real move, and 43.5 − 3.7 ≠ 38.2.</li>
+</ul>
+<p>Logarithms fix all three problems at once.</p>
+<h2 id="3-logarithms-and-log-points-from-first-principles">3. Logarithms and log-points from first principles<a class="headerlink" href="#3-logarithms-and-log-points-from-first-principles" title="Permanent link">&para;</a></h2>
+<h3 id="31-the-natural-logarithm">3.1 The natural logarithm<a class="headerlink" href="#31-the-natural-logarithm" title="Permanent link">&para;</a></h3>
+<p>The natural logarithm <span class="arithmatex">\(\ln y\)</span> is the power to which <span class="arithmatex">\(e \approx 2.71828\)</span> must be
+raised to give <span class="arithmatex">\(y\)</span>: <span class="arithmatex">\(e^{\ln y} = y\)</span>. Its key property turns multiplication into
+addition:</p>
+<div class="arithmatex">\[
+\ln(a \cdot b) = \ln a + \ln b, \qquad \ln\!\left(\frac{a}{b}\right) = \ln a - \ln b, \qquad \ln(a^{k}) = k \ln a .
+\]</div>
+<h3 id="32-log-points">3.2 Log-points<a class="headerlink" href="#32-log-points" title="Permanent link">&para;</a></h3>
+<p>KAGURA defines the <strong>log level</strong> of the exchange rate as</p>
+<div class="arithmatex">\[
+s_t = 100 \cdot \ln S_t ,
+\]</div>
+<p>and a change between two dates as the <strong>log-point change</strong></p>
+<div class="arithmatex">\[
+\Delta s = s_1 - s_0 = 100 \cdot \ln\!\left(\frac{S_1}{S_0}\right).
+\]</div>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(S_t\)</span></td>
+<td>USD/JPY at month-end <span class="arithmatex">\(t\)</span></td>
+<td>yen per dollar</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_t\)</span></td>
+<td><span class="arithmatex">\(100 \ln S_t\)</span>, the log level</td>
+<td>log-points (level has no direct meaning)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\Delta s\)</span></td>
+<td>difference of log levels</td>
+<td>log-points</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example (verified KAGURA data).</strong> From the frozen vintage, <span class="arithmatex">\(S_{2021\text{-}12} =
+115.17\)</span> and <span class="arithmatex">\(S_{2026\text{-}07} = 159.16\)</span>, so <span class="arithmatex">\(s\)</span> moves from 474.64 to 506.99:</p>
+<div class="arithmatex">\[
+\Delta s = 100 \ln\!\left(\frac{159.16}{115.17}\right) = 100 \ln(1.38196) = 32.35 \text{ log-points}.
+\]</div>
+<p>From the yen's side, the price of a yen in dollars changes by
+<span class="arithmatex">\(100 \ln(115.17/159.16) = -32.35\)</span>. <strong>Same size, opposite sign</strong> — the symmetry
+percentages lack.</p>
+<h3 id="33-why-log-points-approximate-percentages-for-small-changes">3.3 Why log-points approximate percentages for small changes<a class="headerlink" href="#33-why-log-points-approximate-percentages-for-small-changes" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(r\)</span> be the proportional change, so <span class="arithmatex">\(S_1 = S_0(1+r)\)</span>. Then
+<span class="arithmatex">\(\Delta s = 100\ln(1+r)\)</span>. The Taylor expansion of <span class="arithmatex">\(\ln(1+r)\)</span> around <span class="arithmatex">\(r = 0\)</span> is</p>
+<div class="arithmatex">\[
+\ln(1+r) = r - \frac{r^2}{2} + \frac{r^3}{3} - \cdots
+\]</div>
+<p>For small <span class="arithmatex">\(r\)</span> the squared and higher terms are negligible, so <span class="arithmatex">\(\Delta s \approx 100r\)</span>,
+the percentage change. The gap grows with the move:</p>
+<table>
+<thead>
+<tr>
+<th>Percentage change <span class="arithmatex">\(r\)</span></th>
+<th style="text-align: right;">1 %</th>
+<th style="text-align: right;">5 %</th>
+<th style="text-align: right;">10 %</th>
+<th style="text-align: right;">38.2 %</th>
+<th style="text-align: right;">100 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log-points <span class="arithmatex">\(100\ln(1+r)\)</span></td>
+<td style="text-align: right;">0.995</td>
+<td style="text-align: right;">4.88</td>
+<td style="text-align: right;">9.53</td>
+<td style="text-align: right;">32.35</td>
+<td style="text-align: right;">69.31</td>
+</tr>
+</tbody>
+</table>
+<div class="chart-frame">
+<p class="chart-title">Log-points against percentage change</p>
+<p class="chart-sub">The curve bends below the dotted 45° line: large rises shrink, large falls grow.</p>
+<div class="kchart short" data-chart="log-vs-pct"></div>
+<p class="chart-source">Illustrative: computed from the formula, not from data.</p>
+</div>
+<p>This is why H1a can describe its daily slope "in % per percentage point": daily USD/JPY
+moves are a fraction of a percent, where log-points and percentages agree to two decimals.</p>
+<h3 id="34-converting-back">3.4 Converting back<a class="headerlink" href="#34-converting-back" title="Permanent link">&para;</a></h3>
+<p>To turn log-points into a percentage, invert the logarithm:</p>
+<div class="arithmatex">\[
+r = e^{\Delta s / 100} - 1 .
+\]</div>
+<p>For <span class="arithmatex">\(\Delta s = 32.35\)</span>: <span class="arithmatex">\(e^{0.3235} - 1 = 0.382\)</span>, the +38.2 % from §2.</p>
+<details class="question">
+<summary>Knowledge check: a round trip</summary>
+<p>USD/JPY rises 50 % and then falls 50 %. What is the total change in log-points, and
+where does the rate end up?</p>
+<p><strong>Answer.</strong> <span class="arithmatex">\(100\ln 1.5 + 100\ln 0.5 = 40.55 - 69.31 = -28.77\)</span> log-points. The rate
+ends at <span class="arithmatex">\(e^{-0.2877} = 0.75\)</span> of where it started. Log-points add; percentages do
+not.</p>
+</details>
+<h2 id="4-the-real-exchange-rate">4. The real exchange rate<a class="headerlink" href="#4-the-real-exchange-rate" title="Permanent link">&para;</a></h2>
+<h3 id="41-definition">4.1 Definition<a class="headerlink" href="#41-definition" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(P^{US}_t\)</span> and <span class="arithmatex">\(P^{JP}_t\)</span> be consumer price indices. The <strong>real exchange rate</strong> is</p>
+<div class="arithmatex">\[
+Q_t = \frac{S_t \cdot P^{US}_t}{P^{JP}_t} .
+\]</div>
+<p>Read it as: take a US consumption basket, priced <span class="arithmatex">\(P^{US}\)</span> dollars; convert it to yen at
+<span class="arithmatex">\(S\)</span>; divide by what the Japanese basket costs in yen. <span class="arithmatex">\(Q\)</span> is the price of the US basket
+<strong>in Japanese baskets</strong>. A rise in <span class="arithmatex">\(Q\)</span> is a <strong>real depreciation of the yen</strong>: Japanese
+goods got cheaper for someone holding dollars.</p>
+<p>Take logs (×100) and the ratio becomes a sum:</p>
+<div class="arithmatex">\[
+q_t = s_t + p^{US}_t - p^{JP}_t = s_t - x_t,
+\qquad x_t = 100\ln\!\left(\frac{P^{JP}_t}{P^{US}_t}\right).
+\]</div>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning (as defined in ADR 0008 §2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(q_t\)</span></td>
+<td>real exchange rate, log level</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_t\)</span></td>
+<td>relative price level, Japan vs US, log</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(p^{US}_t, p^{JP}_t\)</span></td>
+<td><span class="arithmatex">\(100\ln\)</span> of each CPI</td>
+</tr>
+</tbody>
+</table>
+<p>Rearranged, <span class="arithmatex">\(s_t = q_t + x_t\)</span>. Taking differences gives <strong>the decomposition KAGURA uses
+in H1b</strong>:</p>
+<div class="arithmatex">\[
+\boxed{\;\Delta s = \Delta q + \Delta x\;}
+\]</div>
+<p><em>A nominal move is a real move plus a relative-price move — exactly, because logs add.</em></p>
+<div class="admonition warning">
+<p class="admonition-title">Index levels are arbitrary</p>
+<p>CPIs are indices with arbitrary base years, so the <em>level</em> of <span class="arithmatex">\(x\)</span> or <span class="arithmatex">\(q\)</span> has no
+meaning — only changes do. KAGURA's <span class="arithmatex">\(x\)</span> is −9.2 in January 1981 purely because of
+index bases.</p>
+</div>
+<h3 id="42-worked-example-2021-12-2026-07">4.2 Worked example: 2021-12 → 2026-07<a class="headerlink" href="#42-worked-example-2021-12-2026-07" title="Permanent link">&para;</a></h3>
+<p>From the frozen vintage (CPI by reference month):</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th style="text-align: right;">Dec 2021</th>
+<th style="text-align: right;">Jul 2026</th>
+<th style="text-align: right;">% change</th>
+<th style="text-align: right;">Log-points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Japan CPI (BIS)</td>
+<td style="text-align: right;">105.539</td>
+<td style="text-align: right;">120.413</td>
+<td style="text-align: right;">+14.09 %</td>
+<td style="text-align: right;">+13.19</td>
+</tr>
+<tr>
+<td>US CPI (BLS)</td>
+<td style="text-align: right;">280.845</td>
+<td style="text-align: right;">332.813</td>
+<td style="text-align: right;">+18.50 %</td>
+<td style="text-align: right;">+16.98</td>
+</tr>
+<tr>
+<td>USD/JPY</td>
+<td style="text-align: right;">115.17</td>
+<td style="text-align: right;">159.16</td>
+<td style="text-align: right;">+38.20 %</td>
+<td style="text-align: right;">+32.35</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1, relative prices.</strong>
+<span class="arithmatex">\(\Delta x = 13.19 - 16.98 = -3.79\)</span>. Japanese prices rose <em>less</em> than US prices.</p>
+<p><strong>Step 2, real exchange rate.</strong>
+<span class="arithmatex">\(\Delta q = \Delta s - \Delta x = 32.35 - (-3.79) = 36.14\)</span> log-points.</p>
+<p><strong>Step 3, interpret.</strong> <span class="arithmatex">\(e^{0.3614} - 1 = 43.5\,\%\)</span>: a US basket buys 43.5 % more Japanese
+baskets than in December 2021. The yen fell <em>more</em> in real terms than in nominal terms,
+because lower Japanese inflation made Japan cheaper still.</p>
+<div class="chart-frame">
+<p class="chart-title">Decomposing the 2021-12 → 2026-07 move</p>
+<p class="chart-sub">Δs = Δq + Δx, in log-points. Hover for values.</p>
+<div class="kchart short" data-chart="decomp" data-from="2021-12" data-to="2026-07"></div>
+<p class="chart-source">Source: KAGURA frozen vintage, computed live from s, x and q (kagura.longrun.load_monthly).
+Matches notebook 03: Δs +32.35, Δx −3.79, Δq +36.14.</p>
+</div>
+<p>Now try percentages instead: relative prices moved <span class="arithmatex">\(1.1409/1.1850 - 1 = -3.72\,\%\)</span> and
+the real rate <span class="arithmatex">\(+43.54\,\%\)</span>. But <span class="arithmatex">\(43.54 - 3.72 = 39.82 \ne 38.20\)</span>. Percentages only
+compound: <span class="arithmatex">\(1.4354 \times 0.9628 = 1.3820\)</span>. Logs give a decomposition that adds.</p>
+<details class="question">
+<summary>Knowledge check: which way did the yen move in real terms since 1981?</summary>
+<p>Nominally, USD/JPY fell from 206.70 (Jan 1981) to 159.16 (Jul 2026): <span class="arithmatex">\(\Delta s =
+-26.1\)</span>. Over the same period <span class="arithmatex">\(\Delta x = -92.5\)</span>. Did the yen strengthen or weaken
+in real terms?</p>
+<p><strong>Answer.</strong> <span class="arithmatex">\(\Delta q = -26.1 - (-92.5) = +66.4\)</span> log-points: a large <strong>real
+depreciation</strong>, a factor of <span class="arithmatex">\(e^{0.664} = 1.94\)</span>. The yen buys fewer dollars' worth of
+<em>goods</em> than in 1981, even though it buys more <em>dollars</em>. Japan's much lower inflation
+did the work.</p>
+</details>
+<h3 id="43-forty-five-years-of-s-x-and-q">4.3 Forty-five years of s, x and q<a class="headerlink" href="#43-forty-five-years-of-s-x-and-q" title="Permanent link">&para;</a></h3>
+<div class="chart-frame">
+<p class="chart-title">Nominal, relative-price and real components since 1981</p>
+<p class="chart-sub">Log-points relative to January 1981. At every date, the blue line equals
+orange plus green. Dotted line: January 2022.</p>
+<div class="kchart" data-chart="sxq"></div>
+<p class="chart-source">Source: KAGURA frozen vintage, 1981-01 to 2026-07, month-end USD/JPY and CPI by
+reference month; US CPI for 2025-10 is missing.</p>
+</div>
+<p>Three things stand out:</p>
+<ol>
+<li><strong>Relative prices fell steadily</strong> (green): Japanese inflation ran below US inflation for
+   most of 45 years, so <span class="arithmatex">\(x\)</span> declined by about 92 log-points.</li>
+<li><strong>Nominal and real paths diverge.</strong> The nominal yen strengthened on balance; the real
+   yen weakened.</li>
+<li><strong>The real rate is not mean-reverting in this sample.</strong> Purchasing-power parity (PPP)
+   predicts that <span class="arithmatex">\(q\)</span> fluctuates around a constant. Instead <span class="arithmatex">\(q\)</span> ends near its highest
+   value (the weakest real yen, June 2026). Consistently, H1b's ADF/KPSS tests classify
+   <span class="arithmatex">\(q\)</span> as I(1) over 1981–2021 — no mean reversion detected.</li>
+</ol>
+<h2 id="5-connections-to-kaguras-hypotheses">5. Connections to KAGURA's hypotheses<a class="headerlink" href="#5-connections-to-kaguras-hypotheses" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>How these tools are used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H1a</strong></td>
+<td>Daily change <span class="arithmatex">\(\Delta s_t = 100(\ln S_t - \ln S_{t-1})\)</span> is regressed on the change in the 2Y yield gap. Its slope β is "% per pp" because daily log changes ≈ % changes.</td>
+</tr>
+<tr>
+<td><strong>H1b, specs (a), (c), (d)</strong></td>
+<td>Regress <span class="arithmatex">\(s\)</span> on <span class="arithmatex">\(x\)</span> and the rate gap; PPP would imply a coefficient of 1 on <span class="arithmatex">\(x\)</span>.</td>
+</tr>
+<tr>
+<td><strong>H1b, spec (b)</strong></td>
+<td>Uses <span class="arithmatex">\(q = s - x\)</span> directly, i.e. imposes that coefficient of 1 ("PPP imposed").</td>
+</tr>
+<tr>
+<td><strong>H1b Stage 1</strong></td>
+<td>The headline "+36.1 real vs +32.4 nominal" is exactly §4.2.</td>
+</tr>
+<tr>
+<td><strong>ADR 0008 §7.2</strong></td>
+<td>Bans "fair value": a real exchange rate is a measurement, not a benchmark.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-common-mistakes">6. Common mistakes<a class="headerlink" href="#6-common-mistakes" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Reading the quote backwards.</strong> USD/JPY up = yen <em>weaker</em>.</li>
+<li><strong>Adding percentages</strong> across time or across components. Add log-points, or multiply
+   gross returns.</li>
+<li><strong>Interpreting the level of <span class="arithmatex">\(q\)</span> or <span class="arithmatex">\(x\)</span>.</strong> Index bases are arbitrary; only changes
+   and comparisons over time mean anything.</li>
+<li><strong>Treating log-points as percentages for large moves.</strong> 32.35 log-points is 38.2 %,
+   not 32 %.</li>
+<li><strong>Ignoring the consumption-tax steps in Japan's CPI</strong> (1989, 1997, 2014, 2019). They
+   shift <span class="arithmatex">\(x\)</span> by up to about 4.8 log-points in total; H1b uses a tax-adjusted <span class="arithmatex">\(x\)</span> as a
+   robustness check.</li>
+<li><strong>Mixing timing.</strong> KAGURA aligns CPI by <em>reference month</em> and uses month-end USD/JPY.
+   Monthly averages or release-date alignment give slightly different numbers.</li>
+<li><strong>Calling the real rate "undervaluation".</strong> A high <span class="arithmatex">\(q\)</span> says Japan is cheap relative to
+   its own past, given these indices. Whether that is a misalignment needs a model of
+   equilibrium — and H1b found none that is defensible.</li>
+</ol>
+<h2 id="7-interpretation-limits">7. Interpretation limits<a class="headerlink" href="#7-interpretation-limits" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>CPI baskets differ</strong> between countries; <span class="arithmatex">\(Q\)</span> compares baskets, not identical goods.</li>
+<li><strong>Bilateral, not effective.</strong> This is the yen against the dollar only, not against a
+  trade-weighted basket.</li>
+<li><strong>Current-vintage CPI.</strong> Revised data are used, not what was known in real time.</li>
+<li><strong>One missing month.</strong> US CPI for 2025-10 is absent in the frozen vintage.</li>
+</ul>
+<h2 id="8-defending-it-in-an-interview">8. Defending it in an interview<a class="headerlink" href="#8-defending-it-in-an-interview" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><em>"Why log-points rather than percentage changes?"</em>
+Log changes are symmetric — the yen's fall equals the dollar's rise in size — they add
+over time, and they turn the real-exchange-rate identity into a sum, so a nominal move
+splits exactly into real and relative-price parts. For daily moves they are numerically
+identical to percentages to two decimals.</p>
+<p><em>"The yen is at its weakest real level since 1981. Is it undervalued?"</em>
+That is a statement about the real exchange rate's level relative to its history, which
+depends on index choice and assumes the history is a valid anchor. Undervaluation needs
+an equilibrium model; our pre-2022 long-run models did not provide a defensible one, so
+we don't make that claim.</p>
+</blockquote>
+<h2 id="9-practice-problems">9. Practice problems<a class="headerlink" href="#9-practice-problems" title="Permanent link">&para;</a></h2>
+<ol>
+<li>USD/JPY moves from 140.00 to 147.00. Compute the percentage and log-point change.</li>
+<li>Over a year, Japanese CPI rises 3 % and US CPI 2 %, while USD/JPY is unchanged. What
+   happens to <span class="arithmatex">\(q\)</span>, in log-points, and is that a real appreciation or depreciation of the
+   yen?</li>
+<li>Using the table in §4.2, compute the real <em>percentage</em> change of the yen against the
+   dollar from the yen's point of view.</li>
+<li>Show that <span class="arithmatex">\(\Delta q = \Delta s - \Delta x\)</span> follows from <span class="arithmatex">\(Q = S P^{US}/P^{JP}\)</span>.</li>
+<li>A colleague says: "USD/JPY rose 38 % while Japan's relative price fell 4 %, so the real
+   depreciation was 42 %." What is wrong, and what is the correct figure?</li>
+</ol>
+<details class="success">
+<summary>Solutions</summary>
+<ol>
+<li><span class="arithmatex">\(147/140 - 1 = 5.00\,\%\)</span>; <span class="arithmatex">\(100\ln(1.05) = 4.88\)</span> log-points.</li>
+<li><span class="arithmatex">\(\Delta x = 100\ln 1.03 - 100\ln 1.02 = 2.96 - 1.98 = 0.98\)</span>, so
+   <span class="arithmatex">\(\Delta q = 0 - 0.98 = -0.98\)</span>. <span class="arithmatex">\(q\)</span> falls: a <strong>real appreciation</strong> of the yen —
+   Japanese goods became relatively dearer.</li>
+<li>From the yen's side the real rate is <span class="arithmatex">\(1/Q\)</span>, so the log change is <span class="arithmatex">\(-36.14\)</span>;
+   as a percentage, <span class="arithmatex">\(e^{-0.3614} - 1 = -30.3\,\%\)</span>.</li>
+<li><span class="arithmatex">\(\ln Q = \ln S + \ln P^{US} - \ln P^{JP}\)</span>. Multiply by 100 and difference between
+   two dates: <span class="arithmatex">\(\Delta q = \Delta s - (\Delta p^{JP} - \Delta p^{US}) = \Delta s - \Delta x\)</span>.</li>
+<li>Percentages don't add. In log-points, <span class="arithmatex">\(\Delta q = 32.35 - (-3.79) = 36.14\)</span>, i.e.
+   +43.5 % (because <span class="arithmatex">\(1.382 / 0.963 = 1.435\)</span>), not 42 %.</li>
+</ol>
+</details>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Data: KAGURA frozen vintage 2026-09-15 and the two CPI files checksummed for H1b
+  (<code>src/kagura/vintage.py</code>); series built by <code>kagura.longrun.load_monthly</code>.</li>
+<li>Definitions: <a href="../../../decisions/0008-h1b-long-run-protocol/">ADR 0008 §2</a>; H1a change
+  definitions: <a href="../../../decisions/0006-h1-formal-testing-protocol/">ADR 0006 §4.1</a>.</li>
+<li>Results quoted: <a href="../../reports/02-h1b-long-run-fundamentals/">H1b report</a> and
+  <code>notebooks/03_h1b_exploratory.ipynb</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Textbook">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Textbook
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../regression-coefficients/" class="md-footer__link md-footer__link--next" aria-label="Next: 2 · Regression and interpreting coefficients">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                2 · Regression and interpreting coefficients
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Data: Board of Governors of the Federal Reserve System and U.S. Bureau of Labor Statistics, retrieved from FRED, Federal Reserve Bank of St. Louis; Ministry of Finance Japan (PDL 1.0, edited by KAGURA); Bank for International Settlements. Terms and attribution: Reproducibility, Data provenance.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.path", "toc.follow", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../../assets/public.js"></script>
+      
+        <script src="../../../assets/mathjax.js"></script>
+      
+        <script src="../../../assets/vendor/tex-svg.js"></script>
+      
+        <script src="../../../assets/vendor/plotly.min.js"></script>
+      
+        <script src="../../../assets/charts.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3790 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Has USD/JPY decoupled from US–Japan interest-rate differentials? Findings, methods, data and the preliminary manuscript of Project KAGURA, 1981–2026">
+      
+      
+      
+        <link rel="canonical" href="https://akiblasco.github.io/kagura-site/learning/textbook/regression-coefficients/">
+      
+      
+        <link rel="prev" href="../exchange-rates-logs-real-depreciation/">
+      
+      
+        <link rel="next" href="../stationarity-unit-roots/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>2 · Regression and interpreting coefficients - KAGURA Research</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../../assets/external/fonts.googleapis.com/css.804a7bde.css">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/external/fonts.googleapis.com/css2.4ffb4530.css">
+    
+      <link rel="stylesheet" href="../../../assets/kagura.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#regression-and-interpreting-coefficients" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="KAGURA Research" class="md-header__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KAGURA Research
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2 · Regression and interpreting coefficients
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../findings/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Findings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../data/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explore the data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../methods/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../INDEX/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../paper/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Research paper
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reproducibility/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reproducibility
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="KAGURA Research" class="md-nav__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    KAGURA Research
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../findings/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Findings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reports/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full reports
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Full reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/00-research-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research overview (v0.1 foundation)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/01-h1a-short-run-comovement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1a · Short-run sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/02-h1b-long-run-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1b · Long-run fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../findings/phase-a-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase A · Structural breaks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../findings/phase-c-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase C · Policy events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA Research &amp; Learning Companion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Textbook
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Textbook
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exchange-rates-logs-real-depreciation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Exchange rates, logs and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Regression and interpreting coefficients
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Regression and interpreting coefficients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-intuition-one-number-for-how-much-does-it-move-with" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Intuition: one number for "how much does it move with?"
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-notation-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Notation you need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-least-squares-derived-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Least squares, derived step by step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Least squares, derived step by step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-first-order-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 First-order conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-solving-for-the-intercept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Solving for the intercept
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-solving-for-the-slope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Solving for the slope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-a-hand-sized-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 A hand-sized example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-slope-as-covariance-over-variance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The slope as covariance over variance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-reading-a-coefficient-units-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Reading a coefficient: units first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-one-regression-five-eras-interaction-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. One regression, five eras: interaction terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-r2-share-of-variance-not-strength-of-a-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. R²: share of variance, not strength of a link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-association-not-causation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Association, not causation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-how-precise-is-a-slope-standard-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. How precise is a slope? Standard errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. How precise is a slope? Standard errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 The idea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-the-classical-formula-and-its-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 The classical formula and its assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-why-kagura-uses-hac-standard-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Why KAGURA uses HAC standard errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-where-kagura-uses-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Where KAGURA uses this
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-defending-it-in-an-interview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Defending it in an interview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-practice-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Practice problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solutions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solutions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stationarity-unit-roots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Stationarity, unit roots and differencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hypothesis-testing-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Hypothesis tests, intervals and uncertainty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economics and finance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-series econometrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cheatsheets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheatsheets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheatsheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/fx-inflation-ppp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FX, inflation, PPP and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, intervals and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series, stationarity and cointegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/kagura-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA results, decisions and limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../journal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case study
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journal/h1b-methodological-journey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How H1b became "not assessable"
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research paper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reproducibility/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reproducibility/supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper supplement S1–S6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reproducibility/site-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintaining this site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../RESEARCH_SPEC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../HYPOTHESES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hypotheses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions (ADRs)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions (ADRs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0001-sample-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0001 Sample period
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0002-data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0002 Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0003-time-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0003 Time alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0004-h1-exploratory-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0004 H1 exploratory specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0005-carried-share-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0005 Carried-share guard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0006-h1-formal-testing-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0006 H1 formal testing protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0007-exploratory-structural-break-dating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0007 Exploratory structural-break dating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0008-h1b-long-run-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0008 H1b long-run protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0009-official-policy-event-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0009 Official policy-event data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0010-policy-event-collection-clarifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0010 Policy-event collection clarifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0011-validation-resolution-and-scoped-break-reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0011 Validation resolution and scoped break reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0012-bai-interval-correction-and-audit-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0012 Bai interval correction and audit resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0013-phase-c-event-comparison-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0013 Phase C event-comparison protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../decisions/0014-phase-c-implementation-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0014 Phase C implementation conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-intuition-one-number-for-how-much-does-it-move-with" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Intuition: one number for "how much does it move with?"
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-notation-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Notation you need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-least-squares-derived-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Least squares, derived step by step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Least squares, derived step by step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-first-order-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 First-order conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-solving-for-the-intercept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Solving for the intercept
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-solving-for-the-slope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Solving for the slope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-a-hand-sized-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 A hand-sized example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-slope-as-covariance-over-variance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The slope as covariance over variance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-reading-a-coefficient-units-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Reading a coefficient: units first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-one-regression-five-eras-interaction-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. One regression, five eras: interaction terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-r2-share-of-variance-not-strength-of-a-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. R²: share of variance, not strength of a link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-association-not-causation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Association, not causation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-how-precise-is-a-slope-standard-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. How precise is a slope? Standard errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. How precise is a slope? Standard errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 The idea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-the-classical-formula-and-its-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 The classical formula and its assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-why-kagura-uses-hac-standard-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Why KAGURA uses HAC standard errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-where-kagura-uses-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Where KAGURA uses this
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-defending-it-in-an-interview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Defending it in an interview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-practice-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Practice problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solutions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solutions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../INDEX/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Learn
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Textbook
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="regression-and-interpreting-coefficients">Regression and interpreting coefficients<a class="headerlink" href="#regression-and-interpreting-coefficients" title="Permanent link">&para;</a></h1>
+<p class="lead">H1a's headline is one number per era: when the 2-year US–Japan yield gap rose by one
+percentage point, USD/JPY rose on average by 6.44 % in 2013–2021 and by 4.05 % after 2022.
+This chapter derives where such a number comes from, what it measures, what it does
+<em>not</em> measure, and how its uncertainty is computed, starting from a line through a
+cloud of points.</p>
+
+<p><span class="chip">Chapter 2</span>
+<span class="chip">Beginner → intermediate</span>
+<span class="chip">Used in H1a; foundations for H1b</span></p>
+<div class="admonition abstract">
+<p class="admonition-title">What you will be able to do</p>
+<ol>
+<li>Derive the ordinary least squares (OLS) intercept and slope from scratch.</li>
+<li>Show that the slope equals covariance over variance, and equals correlation times
+   a ratio of standard deviations.</li>
+<li>Read a coefficient in its units ("% per pp") and convert it (per 10 bp, per 100 bp).</li>
+<li>Explain why H1a's R² <em>rose</em> after 2022 while its slope <em>fell</em>.</li>
+<li>Say precisely why a regression slope is an <em>association</em>, not a causal effect.</li>
+<li>Explain what a standard error is, and why H1a uses Newey–West (HAC) standard errors.</li>
+</ol>
+</div>
+<p><strong>Prerequisites.</strong> <a href="../exchange-rates-logs-real-depreciation/">Chapter 1</a> (log-points). Summation
+notation is introduced below.</p>
+<hr />
+<h2 id="1-intuition-one-number-for-how-much-does-it-move-with">1. Intuition: one number for "how much does it move with?"<a class="headerlink" href="#1-intuition-one-number-for-how-much-does-it-move-with" title="Permanent link">&para;</a></h2>
+<p>Every trading day, USD/JPY changes and so does the gap between US and Japanese 2-year
+yields. Plot each day as a point: horizontal position the change in the gap, vertical
+position the change in USD/JPY. If the cloud slopes upward, days on which the gap widened
+tended to be days on which the dollar gained against the yen.</p>
+<p>A <strong>regression line</strong> summarises that tendency with a single slope: "on average, a
+one-unit move in <span class="arithmatex">\(x\)</span> comes with a <span class="arithmatex">\(b\)</span>-unit move in <span class="arithmatex">\(y\)</span>". The rest of this chapter
+makes "on average" precise.</p>
+<div class="chart-frame">
+<p class="chart-title">Monthly USD/JPY changes against monthly 2Y-differential changes</p>
+<p class="chart-sub">Each dot is one month. Lines are each era's least-squares fit. Hover a dot
+for its month.</p>
+<div class="kchart" data-chart="monthly-scatter"></div>
+<p class="chart-source">Source: KAGURA frozen vintage, month-end s = 100·ln(USD/JPY) and 2Y
+differential d (kagura.longrun.load_monthly); fits computed in the browser. The 2013–2021 slope
+(108 months) reproduces H1a robustness variant R2 in notebook 02 (4.38). The 2022– line uses the
+55 months to 2026-07 available to this chart and gives 7.50. R2 used 56 months to 2026-08 and
+reports 7.45. These are monthly figures; H1a's primary result uses <em>daily</em> data (§9).</p>
+</div>
+<h2 id="2-notation-you-need">2. Notation you need<a class="headerlink" href="#2-notation-you-need" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Read as</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x_i,\ y_i\)</span></td>
+<td>"x sub i"</td>
+<td>the <span class="arithmatex">\(i\)</span>-th observation, <span class="arithmatex">\(i = 1, \dots, n\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum_{i=1}^{n} x_i\)</span></td>
+<td>"sum of <span class="arithmatex">\(x_i\)</span> from 1 to <span class="arithmatex">\(n\)</span>"</td>
+<td><span class="arithmatex">\(x_1 + x_2 + \dots + x_n\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\bar x = \frac{1}{n}\sum_i x_i\)</span></td>
+<td>"x bar"</td>
+<td>sample mean</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\hat b\)</span></td>
+<td>"b hat"</td>
+<td>an <em>estimate</em> of an unknown quantity <span class="arithmatex">\(b\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\operatorname{Var}(x),\ \operatorname{Cov}(x,y)\)</span></td>
+<td>variance, covariance</td>
+<td>defined in §4</td>
+</tr>
+</tbody>
+</table>
+<p>Two facts about sums are used repeatedly. Constants come out of sums, and sums split:</p>
+<div class="arithmatex">\[
+\sum_i (c\,x_i) = c \sum_i x_i, \qquad \sum_i (x_i + y_i) = \sum_i x_i + \sum_i y_i, \qquad \sum_i c = n\,c .
+\]</div>
+<p>A consequence: deviations from the mean sum to zero,</p>
+<div class="arithmatex">\[
+\sum_i (x_i - \bar x) = \sum_i x_i - n\bar x = n\bar x - n\bar x = 0 .
+\]</div>
+<h2 id="3-least-squares-derived-step-by-step">3. Least squares, derived step by step<a class="headerlink" href="#3-least-squares-derived-step-by-step" title="Permanent link">&para;</a></h2>
+<h3 id="31-the-model">3.1 The model<a class="headerlink" href="#31-the-model" title="Permanent link">&para;</a></h3>
+<p>We describe each <span class="arithmatex">\(y_i\)</span> as a line plus a remainder:</p>
+<div class="arithmatex">\[
+y_i = a + b\,x_i + e_i .
+\]</div>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a\)</span></td>
+<td>intercept: the fitted <span class="arithmatex">\(y\)</span> when <span class="arithmatex">\(x = 0\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b\)</span></td>
+<td>slope: the change in fitted <span class="arithmatex">\(y\)</span> per unit of <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(e_i\)</span></td>
+<td>residual: what the line misses for observation <span class="arithmatex">\(i\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>For any candidate line <span class="arithmatex">\((a, b)\)</span>, the residual is <span class="arithmatex">\(e_i = y_i - a - b x_i\)</span>. <strong>Least
+squares</strong> picks the line that makes the sum of squared residuals as small as possible:</p>
+<div class="arithmatex">\[
+S(a, b) = \sum_{i=1}^{n} (y_i - a - b x_i)^2 .
+\]</div>
+<p>Why squares? They treat misses above and below the line alike, penalise large misses more
+than small ones, and, crucially, give a smooth function whose minimum we can find with
+calculus.</p>
+<h3 id="32-first-order-conditions">3.2 First-order conditions<a class="headerlink" href="#32-first-order-conditions" title="Permanent link">&para;</a></h3>
+<p>At a minimum, the slope of <span class="arithmatex">\(S\)</span> in every direction is zero. Differentiate with respect to
+<span class="arithmatex">\(a\)</span>, using the chain rule <span class="arithmatex">\(\frac{d}{da}(u^2) = 2u\frac{du}{da}\)</span> with <span class="arithmatex">\(u = y_i - a - b x_i\)</span>
+and <span class="arithmatex">\(\frac{du}{da} = -1\)</span>:</p>
+<div class="arithmatex">\[
+\frac{\partial S}{\partial a} = \sum_i 2(y_i - a - b x_i)(-1) = -2\sum_i (y_i - a - b x_i) = 0 .
+\]</div>
+<p>Now with respect to <span class="arithmatex">\(b\)</span>, where <span class="arithmatex">\(\frac{du}{db} = -x_i\)</span>:</p>
+<div class="arithmatex">\[
+\frac{\partial S}{\partial b} = \sum_i 2(y_i - a - b x_i)(-x_i) = -2\sum_i x_i(y_i - a - b x_i) = 0 .
+\]</div>
+<p>These are the <strong>normal equations</strong>. Divide each by <span class="arithmatex">\(-2\)</span>.</p>
+<h3 id="33-solving-for-the-intercept">3.3 Solving for the intercept<a class="headerlink" href="#33-solving-for-the-intercept" title="Permanent link">&para;</a></h3>
+<p>From the first equation, split the sum:</p>
+<div class="arithmatex">\[
+\sum_i y_i - n a - b \sum_i x_i = 0 .
+\]</div>
+<p>Divide by <span class="arithmatex">\(n\)</span> and rearrange:</p>
+<div class="arithmatex">\[
+\bar y - a - b\bar x = 0 \quad\Longrightarrow\quad \boxed{\hat a = \bar y - \hat b\,\bar x} .
+\]</div>
+<p>So the fitted line always passes through the point of means <span class="arithmatex">\((\bar x, \bar y)\)</span>. The
+equation also says the residuals sum to zero.</p>
+<h3 id="34-solving-for-the-slope">3.4 Solving for the slope<a class="headerlink" href="#34-solving-for-the-slope" title="Permanent link">&para;</a></h3>
+<p>Substitute <span class="arithmatex">\(a = \bar y - b\bar x\)</span> into the second normal equation:</p>
+<div class="arithmatex">\[
+\sum_i x_i\big(y_i - \bar y + b\bar x - b x_i\big) = 0
+\quad\Longrightarrow\quad
+\sum_i x_i (y_i - \bar y) = b \sum_i x_i (x_i - \bar x).
+\]</div>
+<p>One more step makes the result symmetric. Because <span class="arithmatex">\(\sum_i (y_i - \bar y) = 0\)</span>, we may
+subtract <span class="arithmatex">\(\bar x \sum_i (y_i - \bar y) = 0\)</span> from the left side without changing it, and
+likewise <span class="arithmatex">\(\bar x\sum_i (x_i - \bar x) = 0\)</span> from the right:</p>
+<div class="arithmatex">\[
+\sum_i (x_i - \bar x)(y_i - \bar y) = b \sum_i (x_i - \bar x)^2 .
+\]</div>
+<p>Hence</p>
+<div class="arithmatex">\[
+\boxed{\hat b = \frac{\sum_i (x_i - \bar x)(y_i - \bar y)}{\sum_i (x_i - \bar x)^2}} .
+\]</div>
+<p>This needs <span class="arithmatex">\(\sum_i (x_i - \bar x)^2 &gt; 0\)</span>: <span class="arithmatex">\(x\)</span> must vary. If <span class="arithmatex">\(x\)</span> never moves, no slope
+can be learned. (This matters for H1a's two-leg decomposition: the JGB 2Y yield barely moved
+in 1999–2022, so its own coefficient is imprecise there <em>by construction</em>, ADR 0006 §6.3.)</p>
+<details class="info">
+<summary>Is it really a minimum?</summary>
+<p>The second derivatives are <span class="arithmatex">\(\partial^2 S/\partial a^2 = 2n &gt; 0\)</span> and
+<span class="arithmatex">\(\partial^2 S/\partial b^2 = 2\sum x_i^2\)</span>, with cross-derivative <span class="arithmatex">\(2\sum x_i\)</span>. The
+determinant of this matrix is <span class="arithmatex">\(4\big(n\sum x_i^2 - (\sum x_i)^2\big) = 4n\sum(x_i -
+\bar x)^2 &gt; 0\)</span> when <span class="arithmatex">\(x\)</span> varies, so <span class="arithmatex">\(S\)</span> is a bowl with a single lowest point.</p>
+</details>
+<h3 id="35-a-hand-sized-example">3.5 A hand-sized example<a class="headerlink" href="#35-a-hand-sized-example" title="Permanent link">&para;</a></h3>
+<p><em>Illustrative numbers, not KAGURA data.</em> Five days of changes in the yield gap <span class="arithmatex">\(x\)</span> (pp)
+and in USD/JPY <span class="arithmatex">\(y\)</span> (%):</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(i\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(x_i\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(y_i\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(x_i - \bar x\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(y_i - \bar y\)</span></th>
+<th style="text-align: right;">product</th>
+<th style="text-align: right;"><span class="arithmatex">\((x_i-\bar x)^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">−0.10</td>
+<td style="text-align: right;">−0.5</td>
+<td style="text-align: right;">−0.10</td>
+<td style="text-align: right;">−0.6</td>
+<td style="text-align: right;">0.060</td>
+<td style="text-align: right;">0.0100</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">−0.05</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">−0.05</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.0025</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">−0.2</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">−0.3</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.0025</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.060</td>
+<td style="text-align: right;">0.0100</td>
+</tr>
+<tr>
+<td><strong>sum</strong></td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>0.135</strong></td>
+<td style="text-align: right;"><strong>0.0250</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Means: <span class="arithmatex">\(\bar x = 0\)</span>, <span class="arithmatex">\(\bar y = 0.1\)</span>. Slope <span class="arithmatex">\(\hat b = 0.135/0.025 = 5.4\)</span> % per pp.
+Intercept <span class="arithmatex">\(\hat a = 0.1 - 5.4 \times 0 = 0.1\)</span>.</p>
+<h2 id="4-the-slope-as-covariance-over-variance">4. The slope as covariance over variance<a class="headerlink" href="#4-the-slope-as-covariance-over-variance" title="Permanent link">&para;</a></h2>
+<p>Define the sample variance and covariance (dividing by <span class="arithmatex">\(n\)</span>; dividing by <span class="arithmatex">\(n-1\)</span> instead
+changes nothing below, because it cancels):</p>
+<div class="arithmatex">\[
+\operatorname{Var}(x) = \frac{1}{n}\sum_i (x_i - \bar x)^2, \qquad
+\operatorname{Cov}(x, y) = \frac{1}{n}\sum_i (x_i - \bar x)(y_i - \bar y).
+\]</div>
+<p>Divide the numerator and the denominator of <span class="arithmatex">\(\hat b\)</span> by <span class="arithmatex">\(n\)</span>:</p>
+<div class="arithmatex">\[
+\hat b = \frac{\operatorname{Cov}(x,y)}{\operatorname{Var}(x)} .
+\]</div>
+<p>The <strong>correlation</strong> rescales covariance to lie between −1 and 1:
+<span class="arithmatex">\(\rho = \operatorname{Cov}(x,y)/(\operatorname{sd}(x)\operatorname{sd}(y))\)</span>, where
+<span class="arithmatex">\(\operatorname{sd} = \sqrt{\operatorname{Var}}\)</span>. Substituting
+<span class="arithmatex">\(\operatorname{Cov} = \rho\,\operatorname{sd}(x)\operatorname{sd}(y)\)</span> and
+<span class="arithmatex">\(\operatorname{Var}(x) = \operatorname{sd}(x)^2\)</span>:</p>
+<div class="arithmatex">\[
+\boxed{\hat b = \rho \cdot \frac{\operatorname{sd}(y)}{\operatorname{sd}(x)}} .
+\]</div>
+<p><strong>Slope is not correlation.</strong> Correlation measures how tightly points hug a line; the
+slope measures how steep the line is. A weak correlation with a very quiet <span class="arithmatex">\(x\)</span> can still
+give a steep slope.</p>
+<div class="admonition example">
+<p class="admonition-title">KAGURA example: the H1a slopes were visible before the test (verified record)</p>
+<p>ADR 0006 §1.1 discloses that the exploratory notebook had already published era
+correlations and standard deviations from which the slopes could be approximated.
+The table separates these <strong>exploratory approximations</strong> (computed before the test,
+not estimates) from the <strong>formal estimates</strong> of notebook 02:</p>
+<table>
+<thead>
+<tr>
+<th>Era</th>
+<th style="text-align: right;"><span class="arithmatex">\(\rho\)</span></th>
+<th style="text-align: right;">sd(Δs), %</th>
+<th style="text-align: right;">sd(Δd), pp</th>
+<th style="text-align: right;">Exploratory approximation <span class="arithmatex">\(\rho\cdot\)</span>sd(Δs)/sd(Δd)</th>
+<th style="text-align: right;">Formal OLS estimate (notebook 02)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013–2021</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.549</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">≈ 6.3</td>
+<td style="text-align: right;"><strong>6.44</strong> (se 0.50)</td>
+</tr>
+<tr>
+<td>2022–</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.666</td>
+<td style="text-align: right;">0.073</td>
+<td style="text-align: right;">≈ 4.0</td>
+<td style="text-align: right;"><strong>4.05</strong> (se 0.32)</td>
+</tr>
+</tbody>
+</table>
+<p>Only the formal estimates enter the H1a test. The approximation is crude (an era mean of
+rolling correlations is not the era correlation), but it shows why ADR 0006 states
+that the formal test "does not add surprise": its value is exact estimation, valid
+uncertainty and a decision rule fixed in advance. Note also that the correlation <em>rose</em>
+(0.37 → 0.44) while the slope <em>fell</em>, because sd(Δd) more than doubled.</p>
+</div>
+<h2 id="5-reading-a-coefficient-units-first">5. Reading a coefficient: units first<a class="headerlink" href="#5-reading-a-coefficient-units-first" title="Permanent link">&para;</a></h2>
+<p>A slope has units of "<span class="arithmatex">\(y\)</span>-units per <span class="arithmatex">\(x\)</span>-unit". In H1a (ADR 0006 §4.1):</p>
+<ul>
+<li><span class="arithmatex">\(\Delta s_t = 100(\ln S_t - \ln S_{t-1})\)</span>: daily log change of USD/JPY, in % (log-points,
+  equal to % at daily sizes, <a href="../exchange-rates-logs-real-depreciation/#33-why-log-points-approximate-percentages-for-small-changes">chapter 1 §3.3</a>);</li>
+<li><span class="arithmatex">\(\Delta d_t\)</span>: daily change in the 2Y differential, in percentage points (pp).</li>
+</ul>
+<p>So <span class="arithmatex">\(\beta\)</span> is in <strong>% per pp</strong>. Conversions:</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Calculation with <span class="arithmatex">\(\beta = 4.05\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>per 1 pp (100 bp) widening</td>
+<td>+4.05 %</td>
+</tr>
+<tr>
+<td>per 10 bp widening</td>
+<td><span class="arithmatex">\(4.05/10 = +0.405\)</span> %</td>
+</tr>
+<tr>
+<td>per 100 bp <em>narrowing</em></td>
+<td>−4.05 % (sign reverses)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Functional forms.</strong> What a coefficient means depends on whether each side is in logs:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(y\)</span></th>
+<th><span class="arithmatex">\(x\)</span></th>
+<th><span class="arithmatex">\(b\)</span> means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>level</td>
+<td>level</td>
+<td>units of <span class="arithmatex">\(y\)</span> per unit of <span class="arithmatex">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(100\ln y\)</span></td>
+<td>level</td>
+<td>% change in <span class="arithmatex">\(y\)</span> per unit of <span class="arithmatex">\(x\)</span> (approximately, for small changes)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(100\ln y\)</span></td>
+<td><span class="arithmatex">\(100\ln x\)</span></td>
+<td>% change in <span class="arithmatex">\(y\)</span> per 1 % change in <span class="arithmatex">\(x\)</span>: an elasticity</td>
+</tr>
+</tbody>
+</table>
+<p>H1b's specification (a) regresses <span class="arithmatex">\(s = 100\ln S\)</span> on <span class="arithmatex">\(x = 100\ln(P^{JP}/P^{US})\)</span>, a
+log-on-log form. That is why purchasing-power parity predicts a coefficient of <strong>1</strong> on
+<span class="arithmatex">\(x\)</span>: a 1 % rise in relative prices should come with a 1 % rise in the exchange rate.</p>
+<p><strong>The intercept</strong> in H1a (<span class="arithmatex">\(\alpha_e\)</span>) is a daily drift and "is not interpreted" (ADR 0006
+§4.3). Its value depends on where <span class="arithmatex">\(x = 0\)</span> lies, which is often not an interesting place.</p>
+<h2 id="6-one-regression-five-eras-interaction-terms">6. One regression, five eras: interaction terms<a class="headerlink" href="#6-one-regression-five-eras-interaction-terms" title="Permanent link">&para;</a></h2>
+<p>H1a does not run five separate regressions. It runs one pooled regression with an
+<strong>indicator</strong> (dummy) per era (ADR 0006 §4.3):</p>
+<div class="arithmatex">\[
+\Delta s_t = \sum_{e} \mathbb{1}[t \in e]\,(\alpha_e + \beta_e\,\Delta d_t) + \varepsilon_t .
+\]</div>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\mathbb{1}[t \in e]\)</span></td>
+<td>equals 1 if day <span class="arithmatex">\(t\)</span> lies in era <span class="arithmatex">\(e\)</span>, else 0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\alpha_e,\ \beta_e\)</span></td>
+<td>intercept and slope specific to era <span class="arithmatex">\(e\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\varepsilon_t\)</span></td>
+<td>error term</td>
+</tr>
+</tbody>
+</table>
+<p>On a day in 2015, every indicator except "2013–2021" is zero, so the equation reduces to
+<span class="arithmatex">\(\Delta s_t = \alpha_{2013\text{–}21} + \beta_{2013\text{–}21}\Delta d_t + \varepsilon_t\)</span>.
+Because each coefficient pair only "sees" its own era's days, the least-squares problem
+splits into five independent problems, and <strong>the point estimates equal five separate
+regressions</strong>.</p>
+<p>Why pool, then? Because the test needs the <em>joint</em> uncertainty of two era slopes, i.e. their
+covariance (chapter 4). A pooled model delivers one covariance matrix for all ten
+coefficients, and its HAC standard errors let each era have its own error variance (ADR 0006
+§4.4).</p>
+<h2 id="7-r2-share-of-variance-not-strength-of-a-link">7. R²: share of variance, not strength of a link<a class="headerlink" href="#7-r2-share-of-variance-not-strength-of-a-link" title="Permanent link">&para;</a></h2>
+<p>Split each <span class="arithmatex">\(y_i\)</span> into fitted value and residual, <span class="arithmatex">\(y_i = \hat y_i + e_i\)</span>. Least squares
+makes the residuals uncorrelated with the fitted values, so the variance splits too:</p>
+<div class="arithmatex">\[
+\operatorname{Var}(y) = \operatorname{Var}(\hat y) + \operatorname{Var}(e) .
+\]</div>
+<p>The <strong>coefficient of determination</strong> is the share explained:</p>
+<div class="arithmatex">\[
+R^2 = \frac{\operatorname{Var}(\hat y)}{\operatorname{Var}(y)} = 1 - \frac{\operatorname{Var}(e)}{\operatorname{Var}(y)} .
+\]</div>
+<p>With one regressor, <span class="arithmatex">\(\hat y_i = \hat a + \hat b x_i\)</span>, so <span class="arithmatex">\(\operatorname{Var}(\hat y) = \hat
+b^2 \operatorname{Var}(x)\)</span>, and</p>
+<div class="arithmatex">\[
+R^2 = \hat b^2\,\frac{\operatorname{Var}(x)}{\operatorname{Var}(y)}
+= \left(\rho\,\frac{\operatorname{sd}(y)}{\operatorname{sd}(x)}\right)^2 \frac{\operatorname{sd}(x)^2}{\operatorname{sd}(y)^2} = \rho^2 .
+\]</div>
+<p>This is exactly ADR 0006 §4.3's definition <span class="arithmatex">\(R^2_e = \beta_e^2\operatorname{Var}_e(\Delta d)
+/ \operatorname{Var}_e(\Delta s)\)</span>.</p>
+<div class="admonition example">
+<p class="admonition-title">Why H1a's R² rose while β fell (verified numbers, notebook 02)</p>
+<table>
+<thead>
+<tr>
+<th>Era</th>
+<th style="text-align: right;">β</th>
+<th style="text-align: right;">R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013–2021</td>
+<td style="text-align: right;">6.44</td>
+<td style="text-align: right;">0.133</td>
+</tr>
+<tr>
+<td>2022–</td>
+<td style="text-align: right;">4.05</td>
+<td style="text-align: right;">0.191</td>
+</tr>
+</tbody>
+</table>
+<p>R² depends on <span class="arithmatex">\(\beta^2\)</span> <em>and</em> on how much the differential moved. In 2022– the
+differential's daily changes were more than twice as variable (sd 0.073 vs 0.032 pp in
+the exploratory data), which more than offsets the smaller slope. <strong>R² can rise when a
+link weakens</strong> and fall when the regressor is quiet even if the link is unchanged. That
+is why ADR 0006 makes the slope the primary quantity and R² "descriptive only".</p>
+</div>
+<h2 id="8-association-not-causation">8. Association, not causation<a class="headerlink" href="#8-association-not-causation" title="Permanent link">&para;</a></h2>
+<p>The slope formula <span class="arithmatex">\(\operatorname{Cov}/\operatorname{Var}\)</span> can be computed for any two
+series. It is the <strong>best linear predictor</strong> coefficient (the linear projection): the <span class="arithmatex">\(b\)</span>
+minimising average squared prediction error. That interpretation needs no assumption
+beyond finite variances. ADR 0006 assumption A3 says exactly this: the residual is
+uncorrelated with <span class="arithmatex">\(\Delta d\)</span> <em>by construction</em>, "not an assumption of exogeneity".</p>
+<p>To read <span class="arithmatex">\(\beta\)</span> as "the effect of a rate move on the yen", we would need <span class="arithmatex">\(\Delta d\)</span> to
+be as good as randomly assigned relative to everything else that moves the yen. It is not:</p>
+<ul>
+<li><strong>Common shocks.</strong> A strong US payrolls report raises US yields <em>and</em> the dollar. Both
+  move, neither causes the other.</li>
+<li><strong>Reverse causality.</strong> A falling yen can raise Japanese inflation expectations and move
+  JGB yields.</li>
+<li><strong>Timing.</strong> USD/JPY is fixed at noon New York; US yields close about 3.5 hours later
+  (ADR 0006 §4.5). The same-day slope includes post-fix US news. It is a contemporaneous
+  association, not a real-time-feasible or forecasting relationship.</li>
+</ul>
+<p>Hence KAGURA's rule: write "a 1 pp wider differential <em>is associated with</em> a 4.05 % higher
+USD/JPY", never "raises" or "drives".</p>
+<h2 id="9-how-precise-is-a-slope-standard-errors">9. How precise is a slope? Standard errors<a class="headerlink" href="#9-how-precise-is-a-slope-standard-errors" title="Permanent link">&para;</a></h2>
+<h3 id="91-the-idea">9.1 The idea<a class="headerlink" href="#91-the-idea" title="Permanent link">&para;</a></h3>
+<p>Re-run history with different daily news and you would get a different <span class="arithmatex">\(\hat\beta\)</span>.
+The <strong>standard error</strong> <span class="arithmatex">\(\operatorname{se}(\hat\beta)\)</span> estimates how much <span class="arithmatex">\(\hat\beta\)</span> would
+vary across such re-runs (its sampling standard deviation). Chapter 4 turns it into
+intervals and tests. Here we need only its formula.</p>
+<p>Write the slope as a weighted sum of errors. If <span class="arithmatex">\(y_i = a + b x_i + \varepsilon_i\)</span>, then</p>
+<div class="arithmatex">\[
+\hat b = b + \frac{\sum_i (x_i - \bar x)\,\varepsilon_i}{\sum_i (x_i - \bar x)^2} .
+\]</div>
+<p>(Substitute <span class="arithmatex">\(y_i - \bar y = b(x_i - \bar x) + (\varepsilon_i - \bar\varepsilon)\)</span> into the
+formula of §3.4; the <span class="arithmatex">\(\bar\varepsilon\)</span> term vanishes because deviations of <span class="arithmatex">\(x\)</span> sum to zero.)</p>
+<h3 id="92-the-classical-formula-and-its-assumptions">9.2 The classical formula and its assumptions<a class="headerlink" href="#92-the-classical-formula-and-its-assumptions" title="Permanent link">&para;</a></h3>
+<p>If the errors all have the same variance <span class="arithmatex">\(\sigma^2\)</span> (<strong>homoskedasticity</strong>) and are
+uncorrelated with one another, the variance of a sum of uncorrelated terms is the sum of
+their variances:</p>
+<div class="arithmatex">\[
+\operatorname{Var}(\hat b) = \frac{\sum_i (x_i - \bar x)^2 \sigma^2}{\big(\sum_i (x_i - \bar x)^2\big)^2}
+= \frac{\sigma^2}{\sum_i (x_i - \bar x)^2} .
+\]</div>
+<p>Larger samples and more variation in <span class="arithmatex">\(x\)</span> give more precise slopes.</p>
+<h3 id="93-why-kagura-uses-hac-standard-errors">9.3 Why KAGURA uses HAC standard errors<a class="headerlink" href="#93-why-kagura-uses-hac-standard-errors" title="Permanent link">&para;</a></h3>
+<p>Daily FX data violate both assumptions:</p>
+<ul>
+<li><strong>Heteroskedasticity.</strong> Volatility clusters: calm months, then turbulent ones.</li>
+<li><strong>Autocorrelation.</strong> The timing mismatch spreads a US news shock across two FX days, so
+  errors on consecutive days can be correlated (ADR 0006 §6.2).</li>
+</ul>
+<p>The general variance replaces <span class="arithmatex">\(\sigma^2\sum(x_i-\bar x)^2\)</span> by the variance of the <em>sum</em> of
+scores <span class="arithmatex">\(g_i = (x_i - \bar x)\varepsilon_i\)</span>, including the covariances between nearby days.
+The <strong>Newey–West</strong> estimator approximates it as</p>
+<div class="arithmatex">\[
+\widehat{\operatorname{Var}}\Big(\sum_i g_i\Big) = \sum_i \hat g_i^2 + 2\sum_{\ell=1}^{L} w_\ell \sum_{i=\ell+1}^{n} \hat g_i\,\hat g_{i-\ell},
+\qquad w_\ell = 1 - \frac{\ell}{L+1} .
+\]</div>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\hat g_i\)</span></td>
+<td>score built from the fitted residual <span class="arithmatex">\(\hat e_i\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(L\)</span></td>
+<td>number of lags whose covariances are included</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(w_\ell\)</span></td>
+<td>Bartlett weight: down-weights distant lags and keeps the variance positive</td>
+</tr>
+</tbody>
+</table>
+<p>The result is <strong>heteroskedasticity- and autocorrelation-consistent (HAC)</strong>. ADR 0006 §4.4
+fixes <span class="arithmatex">\(L = \lfloor 4(T/100)^{2/9} \rfloor\)</span>. With <span class="arithmatex">\(T = 10{,}279\)</span> daily rows:
+<span class="arithmatex">\((102.79)^{2/9} = e^{(2/9)\ln 102.79} = e^{1.0295} = 2.80\)</span>, so <span class="arithmatex">\(L = \lfloor 11.2 \rfloor = 11\)</span>,
+as notebook 02 reports.</p>
+<details class="question">
+<summary>Knowledge check: what does HAC fix, and what not?</summary>
+<p>HAC corrects the <em>standard error</em> for heteroskedasticity and short-range serial
+correlation. It does not change <span class="arithmatex">\(\hat\beta\)</span>, does not remove bias from omitted
+variables, and does not make a slope causal. With heavy tails or very persistent
+errors, its intervals can still be too narrow (ADR 0006 A2).</p>
+</details>
+<h2 id="10-where-kagura-uses-this">10. Where KAGURA uses this<a class="headerlink" href="#10-where-kagura-uses-this" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>KAGURA use</th>
+<th>Read more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLS slope, Cov/Var</td>
+<td>H1a's <span class="arithmatex">\(\beta_e\)</span> by era; disclosure of approximate slopes</td>
+<td><a href="../../reports/01-h1a-short-run-comovement/">H1a report §3</a>, ADR 0006 §1.1, §4.3</td>
+</tr>
+<tr>
+<td>Interactions</td>
+<td>Fully era-interacted pooled regression</td>
+<td><code>kagura.models.era_regression</code> (src/kagura/models.py)</td>
+</tr>
+<tr>
+<td>R² descriptive</td>
+<td>R² 0.133 → 0.191 while β 6.44 → 4.05</td>
+<td><a href="../../concepts/inference/#r-squared">Concept: R²</a></td>
+</tr>
+<tr>
+<td>HAC</td>
+<td>Newey–West, Bartlett, L = 11</td>
+<td><code>kagura.models.hac_lag</code>; <a href="../../concepts/inference/#hac-standard-errors">concept: HAC</a></td>
+</tr>
+<tr>
+<td>Log-log slopes</td>
+<td>H1b's PPP coefficient θ on relative prices</td>
+<td><a href="../../reports/02-h1b-long-run-fundamentals/">H1b report §3</a></td>
+</tr>
+<tr>
+<td>Association language</td>
+<td>Every write-up</td>
+<td><a href="../../concepts/methodology/#association-vs-causation">Concept: association vs causation</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-common-mistakes">11. Common mistakes<a class="headerlink" href="#11-common-mistakes" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Reading a slope as a correlation</strong>, or comparing slopes across eras by their R².</li>
+<li><strong>Forgetting units.</strong> "β = 4.05" means nothing without "% per pp".</li>
+<li><strong>Interpreting the intercept</strong> when <span class="arithmatex">\(x = 0\)</span> is not meaningful.</li>
+<li><strong>Treating "the residual is uncorrelated with <span class="arithmatex">\(x\)</span>" as an assumption you can test.</strong> OLS
+   residuals are uncorrelated with <span class="arithmatex">\(x\)</span> by construction; it says nothing about causality.</li>
+<li><strong>Using classical standard errors on daily financial data.</strong> They ignore volatility
+   clustering and serial correlation.</li>
+<li><strong>Calling β "the effect".</strong> It is a projection coefficient: an association.</li>
+</ol>
+<h2 id="12-defending-it-in-an-interview">12. Defending it in an interview<a class="headerlink" href="#12-defending-it-in-an-interview" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><em>"Your slope fell but your R² rose. Isn't that contradictory?"</em>
+No. R² equals β² times the variance ratio Var(Δd)/Var(Δs). After 2022 the differential
+moved more than twice as much day to day, so it accounts for a larger share of FX variance
+even with a smaller slope. That's why we test the slope and treat R² as descriptive.</p>
+<p><em>"Doesn't the regression show that rates drive the yen?"</em>
+It shows a contemporaneous association. Common news moves both, and the same-day
+specification even includes US yield moves after the FX fix. We use association language
+throughout.</p>
+</blockquote>
+<h2 id="13-practice-problems">13. Practice problems<a class="headerlink" href="#13-practice-problems" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Using the five observations in §3.5, verify that the residuals sum to zero and compute
+   <span class="arithmatex">\(R^2\)</span>.</li>
+<li>Show that if every <span class="arithmatex">\(y_i\)</span> is multiplied by 100, <span class="arithmatex">\(\hat b\)</span> is multiplied by 100 and
+   <span class="arithmatex">\(R^2\)</span> is unchanged.</li>
+<li>A regression of daily % changes in USD/JPY on daily changes in the differential measured
+   in <strong>basis points</strong> gives a slope of 0.0644. What is the slope in % per pp?</li>
+<li>In an era, <span class="arithmatex">\(\rho = 0.30\)</span>, sd(Δs) = 0.60 %, sd(Δd) = 0.05 pp. Compute β and R².</li>
+<li>Explain, using §9.2, why the JGB-leg coefficient in H1a's two-leg decomposition is
+   imprecise in 1999–2022.</li>
+<li>A colleague writes: "The 2022– slope of 4.05 shows that a 100 bp BOJ hike would
+   strengthen the yen by 4 %." List three problems with this sentence.</li>
+</ol>
+<hr />
+<h2 id="solutions">Solutions<a class="headerlink" href="#solutions" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Solutions (try the problems first)</summary>
+<ol>
+<li>Fitted values <span class="arithmatex">\(\hat y = 0.1 + 5.4x\)</span>: −0.44, −0.17, 0.10, 0.37, 0.64. Residuals:
+   −0.06, 0.27, −0.30, 0.03, 0.06, summing to 0.00. <span class="arithmatex">\(\sum e_i^2 = 0.0036 + 0.0729 +
+   0.09 + 0.0009 + 0.0036 = 0.171\)</span>. <span class="arithmatex">\(\sum (y_i - \bar y)^2 = 0.36 + 0 + 0.09 + 0.09 +
+   0.36 = 0.90\)</span>. <span class="arithmatex">\(R^2 = 1 - 0.171/0.90 = 0.81\)</span>. Check: <span class="arithmatex">\(\hat b^2 \sum(x-\bar
+   x)^2/\sum(y-\bar y)^2 = 29.16 \times 0.025/0.90 = 0.81\)</span>. ✓</li>
+<li><span class="arithmatex">\(\operatorname{Cov}(x, 100y) = 100\operatorname{Cov}(x,y)\)</span> and <span class="arithmatex">\(\operatorname{Var}(x)\)</span>
+   is unchanged, so <span class="arithmatex">\(\hat b\)</span> scales by 100. <span class="arithmatex">\(\rho\)</span> is unchanged by rescaling, so
+   <span class="arithmatex">\(R^2 = \rho^2\)</span> is too.</li>
+<li>1 pp = 100 bp, so the slope per pp is <span class="arithmatex">\(0.0644 \times 100 = 6.44\)</span> % per pp.</li>
+<li><span class="arithmatex">\(\beta = 0.30 \times 0.60/0.05 = 3.6\)</span> % per pp; <span class="arithmatex">\(R^2 = 0.30^2 = 0.09\)</span>.</li>
+<li><span class="arithmatex">\(\operatorname{Var}(\hat b) = \sigma^2/\sum(x_i - \bar x)^2\)</span>. With the JGB 2Y yield
+   pinned near zero, its daily changes are almost all zero, so the denominator is tiny
+   and the variance huge (ADR 0006 §6.3).</li>
+<li>(i) Causal language: β is an association. (ii) Extrapolation: a 100 bp BOJ hike is
+   far outside typical daily moves, and the slope was estimated mostly on US-leg
+   variation (US leg 4.21, JGB leg −0.19 in 2022–, a descriptive split). (iii) It ignores
+   uncertainty (95 % interval 3.43 to 4.67) and the timing caveat (same-day includes
+   post-fix US news).</li>
+</ol>
+</details>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Specification and assumptions: <a href="../../../decisions/0006-h1-formal-testing-protocol/">ADR 0006</a>
+  §1.1, §4.1–§4.5, §6.3, §7.</li>
+<li>Results: <code>notebooks/02_h1a_formal.ipynb</code> (β, se, R², L = 11, rows), via the
+  <a href="../../reports/01-h1a-short-run-comovement/">H1a report</a>.</li>
+<li>Code: <code>kagura.models.era_regression</code>, <code>kagura.models.hac_lag</code>, <code>kagura.models.monthly_changes</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../exchange-rates-logs-real-depreciation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 1 · Exchange rates, logs and real depreciation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                1 · Exchange rates, logs and real depreciation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../stationarity-unit-roots/" class="md-footer__link md-footer__link--next" aria-label="Next: 3 · Stationarity, unit roots and differencing">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                3 · Stationarity, unit roots and differencing
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Data: Board of Governors of the Federal Reserve System and U.S. Bureau of Labor Statistics, retrieved from FRED, Federal Reserve Bank of St. Louis; Ministry of Finance Japan (PDL 1.0, edited by KAGURA); Bank for International Settlements. Terms and attribution: Reproducibility, Data provenance.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.path", "toc.follow", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../../assets/public.js"></script>
+      
+        <script src="../../../assets/mathjax.js"></script>
+      
+        <script src="../../../assets/vendor/tex-svg.js"></script>
+      
+        <script src="../../../assets/vendor/plotly.min.js"></script>
+      
+        <script src="../../../assets/charts.js"></script>
+      
+    
+  </body>
+</html>

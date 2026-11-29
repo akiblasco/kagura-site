@@ -1,0 +1,3529 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Has USD/JPY decoupled from US–Japan interest-rate differentials? Findings, methods, data and the preliminary manuscript of Project KAGURA, 1981–2026">
+      
+      
+      
+        <link rel="canonical" href="https://akiblasco.github.io/kagura-site/findings/phase-a-report/">
+      
+      
+        <link rel="prev" href="../../learning/reports/02-h1b-long-run-fundamentals/">
+      
+      
+        <link rel="next" href="../phase-c-results/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Phase A report: structural breaks - KAGURA Research</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../assets/external/fonts.googleapis.com/css.804a7bde.css">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/external/fonts.googleapis.com/css2.4ffb4530.css">
+    
+      <link rel="stylesheet" href="../../assets/kagura.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phase-a-report-descriptive-structural-break-estimation-of-the-usdjpyrate-differential-link" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KAGURA Research" class="md-header__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KAGURA Research
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Phase A report: structural breaks
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Findings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../data/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Explore the data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../methods/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Methods
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../learning/INDEX/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../paper/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Research paper
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reproducibility/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reproducibility
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KAGURA Research" class="md-nav__button md-logo" aria-label="KAGURA Research" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 19v1h18v2H2V2h2v15c3 0 6-2 8.1-5.6 3-5 6.3-7.4 9.9-7.4v2c-2.8 0-5.5 2.1-8.1 6.5C11.3 16.6 7.7 19 4 19"/></svg>
+
+    </a>
+    KAGURA Research
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Findings
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Findings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/reports/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full reports
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Full reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/reports/00-research-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research overview (v0.1 foundation)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/reports/01-h1a-short-run-comovement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1a · Short-run sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/reports/02-h1b-long-run-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    H1b · Long-run fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase A · Structural breaks
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase A · Structural breaks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-question-and-why-2022-was-plausible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Question and why 2022 was plausible
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-method-and-its-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Method and its limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-full-sample-the-link-strengthened-around-2004" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Full sample: the link strengthened around 2004
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-recent-sample-bic-finds-a-late-2017-break-lwz-finds-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Recent sample: BIC finds a late-2017 break, LWZ finds none
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-why-the-fixed-era-h1a-contrast-differs-from-estimated-regimes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Why the fixed-era H1a contrast differs from estimated regimes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-differences-across-specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Differences across specifications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-interval-widths-and-why-their-coverage-is-not-established" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Interval widths, and why their coverage is not established
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-competing-economic-interpretations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Competing economic interpretations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-what-phase-a-does-not-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. What Phase A does not establish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-post-hoc-checks-4-5-not-committed-as-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A: post hoc checks (§4, §5), not committed as output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erratum-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erratum, 2026-11-24
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-c-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase C · Policy events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/INDEX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA Research &amp; Learning Companion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/textbook/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Textbook
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Textbook
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/exchange-rates-logs-real-depreciation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Exchange rates, logs and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/regression-coefficients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Regression and interpreting coefficients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/stationarity-unit-roots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Stationarity, unit roots and differencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/textbook/hypothesis-testing-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Hypothesis tests, intervals and uncertainty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/economics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economics and finance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and measurement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-series econometrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/concepts/methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/cheatsheets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheatsheets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheatsheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/fx-inflation-ppp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FX, inflation, PPP and real depreciation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, intervals and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series, stationarity and cointegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/cheatsheets/kagura-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KAGURA results, decisions and limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learning/journal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case study
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning/journal/h1b-methodological-journey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How H1b became "not assessable"
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research paper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reproducibility/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reproducibility
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproducibility/supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper supplement S1–S6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproducibility/site-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintaining this site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RESEARCH_SPEC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../HYPOTHESES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hypotheses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions (ADRs)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions (ADRs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0001-sample-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0001 Sample period
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0002-data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0002 Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0003-time-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0003 Time alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0004-h1-exploratory-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0004 H1 exploratory specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0005-carried-share-guard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0005 Carried-share guard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0006-h1-formal-testing-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0006 H1 formal testing protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0007-exploratory-structural-break-dating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0007 Exploratory structural-break dating
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0008-h1b-long-run-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0008 H1b long-run protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0009-official-policy-event-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0009 Official policy-event data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0010-policy-event-collection-clarifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0010 Policy-event collection clarifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0011-validation-resolution-and-scoped-break-reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0011 Validation resolution and scoped break reporting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0012-bai-interval-correction-and-audit-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0012 Bai interval correction and audit resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0013-phase-c-event-comparison-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0013 Phase C event-comparison protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/0014-phase-c-implementation-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0014 Phase C implementation conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-question-and-why-2022-was-plausible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Question and why 2022 was plausible
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-method-and-its-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Method and its limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-full-sample-the-link-strengthened-around-2004" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Full sample: the link strengthened around 2004
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-recent-sample-bic-finds-a-late-2017-break-lwz-finds-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Recent sample: BIC finds a late-2017 break, LWZ finds none
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-why-the-fixed-era-h1a-contrast-differs-from-estimated-regimes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Why the fixed-era H1a contrast differs from estimated regimes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-differences-across-specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Differences across specifications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-interval-widths-and-why-their-coverage-is-not-established" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Interval widths, and why their coverage is not established
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-competing-economic-interpretations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Competing economic interpretations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-what-phase-a-does-not-establish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. What Phase A does not establish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-post-hoc-checks-4-5-not-committed-as-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A: post hoc checks (§4, §5), not committed as output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erratum-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erratum, 2026-11-24
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Findings
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../learning/reports/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Full reports
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="admonition note">
+<p class="admonition-title">Included verbatim from <code>research/adr0007/PHASE_A_REPORT.md</code></p>
+<p>Exploratory (ADR 0007, 0011, 0012). Break counts are information-criterion preferences, not
+tests, and Bai intervals are nominal. The dated erratum of 2026-11-24 at the end corrects the
+description of BIC's margin. Figures named below are in
+<code>research/adr0007/out/phase_a/figures/</code>; their interactive counterparts are on
+<a href="../#timing">Findings</a>. Summary: <a href="../#timing">Findings §4</a>.</p>
+</div>
+<h1 id="phase-a-report-descriptive-structural-break-estimation-of-the-usdjpyrate-differential-link">Phase A report: descriptive structural-break estimation of the USD/JPY–rate-differential link<a class="headerlink" href="#phase-a-report-descriptive-structural-break-estimation-of-the-usdjpyrate-differential-link" title="Permanent link">&para;</a></h1>
+<p>Status: draft for review, 2026-11-18. Exploratory (ADR 0007), Phase A (ADR 0011), Bai intervals
+per ADR 0012. Outputs: commit <code>02032cb</code>, <code>research/adr0007/out/phase_a/</code>.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>Under the Phase A daily-change specifications, model-selection procedures do not identify 2022
+as a preferred structural-break date. This does not rule out changes around 2022 or resolve
+long-run exchange-rate decoupling.</p>
+<ul>
+<li><strong>Full sample (1981–2026), primary specification:</strong> BIC and LWZ both select one break at
+  <strong>2004-04</strong>, where the daily slope rises from 0.51 to 4.44 % per percentage point.</li>
+<li><strong>Recent sample (2013–2026):</strong> <strong>BIC selects one break at 2017-10 (slope 7.97 → 4.21); LWZ
+  selects no break.</strong> The two criteria disagree on whether any break is worth adding, and
+  BIC's margin is small (ΔBIC = −0.0049).</li>
+<li>The slope that H1a compared across fixed eras moves mostly with the <strong>variability of the two
+  series</strong>, not with their correlation. The daily correlation of ΔUSD/JPY with Δ2Y differential
+  is <strong>higher</strong> in 2022–2026 (0.44) than in any earlier period examined.</li>
+</ul>
+<p>Nothing here is a statistical test. Break dates are least-squares partitions; break counts are
+model-selection preferences; intervals are nominal.</p>
+<h2 id="1-question-and-why-2022-was-plausible">1. Question and why 2022 was plausible<a class="headerlink" href="#1-question-and-why-2022-was-plausible" title="Permanent link">&para;</a></h2>
+<p>KAGURA asks: <em>has USD/JPY decoupled from the US–Japan interest-rate differential, and if so,
+when and by how much?</em></p>
+<p>2022 was a natural candidate:</p>
+<ul>
+<li>the Fed began a fast tightening cycle in March 2022;</li>
+<li>the BOJ kept yield-curve control until 2024, so the differential widened mainly on the US side;</li>
+<li>USD/JPY moved from about 115 to above 150, and MOF intervened in September and October 2022;</li>
+<li>H1a (ADR 0006) used 2022-01 as its pre-specified era boundary. It found the daily slope fell
+  from 6.44 (2013–21) to 4.05 (2022–), a −37 % change. Its frozen verdict is <strong>inconclusive</strong>:
+  the pre-registered test could not tell whether the decline was material, meaning at least
+  one third.</li>
+</ul>
+<p>Phase A asks a different question from H1a: <strong>if the data are allowed to choose where the slope
+changes, where do they put the boundaries?</strong> H1a's verdict stands as frozen. Phase A neither
+confirms nor overturns it.</p>
+<h2 id="2-method-and-its-limits">2. Method and its limits<a class="headerlink" href="#2-method-and-its-limits" title="Permanent link">&para;</a></h2>
+<p><strong>Frozen design (ADR 0007, ADR 0011 §7, ADR 0012):</strong></p>
+<ul>
+<li>Model: Δlog USD/JPY (%) on a constant and the same-day Δ2Y US–Japan differential (pp).</li>
+<li>Breaks: global least-squares partitions for m = 0…5 by dynamic programming.</li>
+<li>Candidate dates: month-start rows only, plus a daily-grid sensitivity for m = 1.</li>
+<li>Trimming: ε = 15 % (conventional), 10 % and 5 % (sensitivity).</li>
+<li>Selection: BIC and LWZ.</li>
+<li>Intervals: Bai (1997) intervals, robust form, with the ADR 0012 correction.</li>
+<li>Standard errors: HAC (Newey–West), conditional on the dates.</li>
+<li>Grid: 5 specifications × 2 samples × 3 trimmings = 30 cells.</li>
+</ul>
+<p><strong>Verification:</strong></p>
+<ul>
+<li>The gate passed: the R comparison has 0 FAIL, and the five ADR 0011 hashes are unchanged.</li>
+<li>Rerunning <code>run_breaks.py</code> and <code>phase_a_figures.py</code> reproduces every output file byte for byte.</li>
+<li>Lint and mypy are clean; tests pass (177 passed, 1 skipped).</li>
+</ul>
+<p><strong>What descriptive break estimation cannot do:</strong></p>
+<ul>
+<li>A least-squares partition always places m breaks, even when no break exists. A date is where
+  the fit improves most, not evidence that something changed.</li>
+<li>BIC and LWZ trade fit against parameters under the model's assumptions. They express a
+  preference, not a probability that a break exists. Under heteroskedastic, serially correlated
+  daily errors, their behaviour is not validated here.</li>
+<li>Phase B (sup-F, UDmax, WDmax, sequential tests, wild bootstrap) is withheld. The ADR 0007 §9.1
+  critical-value check failed and remains failed (ADR 0011 §1). <strong>No break count is
+  statistically established.</strong></li>
+<li>Bai intervals are nominal (§7).</li>
+<li><strong>Eligibility constraint:</strong> in the full sample at ε = 15 %, the last eligible break date is
+  <strong>2019-10-01</strong>. That cell cannot place a break in 2022 at all. Only the recent sample, and the
+  full sample at ε = 10 % or 5 %, can.</li>
+</ul>
+<h2 id="3-full-sample-the-link-strengthened-around-2004">3. Full sample: the link strengthened around 2004<a class="headerlink" href="#3-full-sample-the-link-strengthened-around-2004" title="Permanent link">&para;</a></h2>
+<p>Figures: <code>figures/01_regime_slopes.png</code> (top), <code>02_break_map.png</code>, <code>03_information_criteria.png</code>.</p>
+<table>
+<thead>
+<tr>
+<th>ε</th>
+<th>BIC m</th>
+<th>LWZ m</th>
+<th>m = 1 date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 %</td>
+<td>1</td>
+<td>1</td>
+<td>2004-04-01</td>
+</tr>
+<tr>
+<td>10 %</td>
+<td>2</td>
+<td>1</td>
+<td>2004-04-01</td>
+</tr>
+<tr>
+<td>5 %</td>
+<td>3</td>
+<td>1</td>
+<td>2004-04-01</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>m = 1 (all ε):</strong> slope 0.51 (SE 0.14) before 2004-04, <strong>4.44</strong> (0.22) after.</li>
+<li>Nominal 95 % interval: 2003-07-15 .. 2004-07-30, 381 days.</li>
+<li>The daily grid puts the date at 2004-04-02. SSR is 4160.02 there against 4160.27 on the
+    month grid.</li>
+<li><strong>BIC at smaller trimming</strong> adds dates in the 1980s:</li>
+<li>ε = 5 %, m = 3: 1986-11 and 1989-03, with slopes 1.09 | −2.53 | 0.21 | 4.44.</li>
+<li>The 1986–89 negative regime is 520 rows long and appears only at small trimming. ADR 0007
+    §3.4 says a date found only at ε = 5 % "is reported as such and never promoted".</li>
+<li><strong>Higher-m partitions</strong> that neither criterion selects add 2011-12 and 2018-11 (ε = 15 %), or
+  2009-05 and 2017-10 (ε = 10 % and 5 %).</li>
+</ul>
+<p><strong>Reading:</strong> across 1981–2026 the dominant pattern is a strengthening of daily co-movement, not
+a weakening. Before 2004 the daily association was near zero. Figure 4 shows the correlation
+moving from about 0.07 before 2004 to 0.34–0.44 afterwards.</p>
+<h2 id="4-recent-sample-bic-finds-a-late-2017-break-lwz-finds-none">4. Recent sample: BIC finds a late-2017 break, LWZ finds none<a class="headerlink" href="#4-recent-sample-bic-finds-a-late-2017-break-lwz-finds-none" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ε</th>
+<th>BIC m</th>
+<th>LWZ m</th>
+<th>m = 1 date</th>
+<th>ΔBIC(m = 1)</th>
+<th>ΔLWZ(m = 1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 %</td>
+<td>1</td>
+<td><strong>0</strong></td>
+<td>2017-10-02</td>
+<td>−0.0049</td>
+<td>+0.0115</td>
+</tr>
+<tr>
+<td>10 %</td>
+<td>1</td>
+<td><strong>0</strong></td>
+<td>2017-10-02</td>
+<td>−0.0049</td>
+<td>+0.0115</td>
+</tr>
+<tr>
+<td>5 %</td>
+<td>1</td>
+<td><strong>0</strong></td>
+<td>2017-10-02</td>
+<td>−0.0049</td>
+<td>+0.0115</td>
+</tr>
+</tbody>
+</table>
+<p>ΔIC is measured relative to m = 0; negative means preferred.</p>
+<p><strong>m = 1:</strong> slope <strong>7.97</strong> (SE 0.87) for 2013-01 to 2017-09, then <strong>4.21</strong> (0.29) from 2017-10
+to 2026-09. The fall is 3.76, or −47 %.</p>
+<ul>
+<li>The nominal 95 % interval is 2017-03-15 .. 2020-07-20: 1,223 days, or 27–35 % of the eligible
+  range.</li>
+<li>The daily grid puts the date at 2017-09-14.</li>
+</ul>
+<p><strong>Exploratory post hoc sensitivity: a break forced at 2022-01.</strong> This is not a hypothesis test,
+and it was chosen after the results were seen. It uses the same cell (primary, recent, ε = 15 %),
+the same model, the same 115 eligible month-start candidates and the same objective (SSR) as
+Phase A. The code is in Appendix A; its output is not committed.</p>
+<table>
+<thead>
+<tr>
+<th>Single break at</th>
+<th>SSR</th>
+<th>Δlog SSR vs m = 0</th>
+<th>ΔBIC vs m = 0</th>
+<th>Rank of 115</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017-10-02 (selected)</td>
+<td>924.847</td>
+<td>−0.01275</td>
+<td>−0.00486</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2021-12-01</td>
+<td>928.131</td>
+<td>−0.00920</td>
+<td>−0.00131</td>
+<td>30</td>
+</tr>
+<tr>
+<td>2022-01-05</td>
+<td>928.313</td>
+<td>−0.00901</td>
+<td>−0.00112</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The profile minimum reproduces the <code>partitions.csv</code> m = 1 SSR exactly. Penalties per break,
+  implied by <code>partitions.csv</code>, are 0.00789 (BIC) and 0.02429 (LWZ).</li>
+<li>A 2022-01 break obtains <strong>71 %</strong> of the SSR reduction that the best single break obtains. Its
+  SSR is 3.47 (0.37 %) higher than at 2017-10.</li>
+<li>BIC would still prefer a 2022-01 break to no break, by a smaller margin. LWZ prefers no break
+  to any single date.</li>
+<li>The profile is not flat near the optimum. All 12 best candidates lie in 2017-03 .. 2018-03,
+  and 2022-01 ranks 31st. <strong>2022-01 is a clearly inferior single-break location, though not one
+  that fits worse than no break under BIC.</strong></li>
+</ul>
+<p><strong>Exploratory m = 4 partition</strong> (ε = 15 %, not selected by either criterion):</p>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th>Slope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013-01 .. 2015-05</td>
+<td>7.52</td>
+</tr>
+<tr>
+<td>2015-06 .. 2017-09</td>
+<td>8.26</td>
+</tr>
+<tr>
+<td>2017-10 .. 2019-10</td>
+<td>4.08</td>
+</tr>
+<tr>
+<td>2019-11 .. 2021-11</td>
+<td>6.66</td>
+</tr>
+<tr>
+<td>2021-12 .. 2026-09</td>
+<td>4.05</td>
+</tr>
+</tbody>
+</table>
+<p>It hints at a second step down at 2021-12. That pattern is a hypothesis for later work, not a
+result.</p>
+<h2 id="5-why-the-fixed-era-h1a-contrast-differs-from-estimated-regimes">5. Why the fixed-era H1a contrast differs from estimated regimes<a class="headerlink" href="#5-why-the-fixed-era-h1a-contrast-differs-from-estimated-regimes" title="Permanent link">&para;</a></h2>
+<p>For a regression with an intercept, the pooled OLS slope decomposes exactly into within-group
+slopes plus a between-group term:</p>
+<p>b_pooled = [Σ_g S_xx,g · b_g + Σ_g n_g (x̄_g − x̄)(ȳ_g − ȳ)] / [Σ_g S_xx,g + Σ_g n_g (x̄_g − x̄)²]</p>
+<p>Here S_xx,g is the within-group sum of squared deviations of Δdiff.</p>
+<p>Applied to the H1a "old" era (2013-01-07 .. 2021-12-30, 2,007 rows) split at the Phase A date:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Rows</th>
+<th>Slope</th>
+<th>Weight</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013-01 .. 2017-09 (within)</td>
+<td>1,063</td>
+<td>7.9737</td>
+<td>0.4780</td>
+<td>3.8116</td>
+</tr>
+<tr>
+<td>2017-10 .. 2021-12 (within)</td>
+<td>944</td>
+<td>5.0326</td>
+<td>0.5209</td>
+<td>2.6216</td>
+</tr>
+<tr>
+<td>Between-group means</td>
+<td>—</td>
+<td>—</td>
+<td>0.0011</td>
+<td>0.0114</td>
+</tr>
+<tr>
+<td><strong>Pooled</strong></td>
+<td>2,007</td>
+<td><strong>6.4446</strong></td>
+<td>1</td>
+<td>6.4446</td>
+</tr>
+</tbody>
+</table>
+<p>The sum reproduces the pooled slope to 10⁻⁶, and the pooled slope matches the H1a reference
+slope of 6.44. The between-group term is negligible because the mean daily changes barely differ
+between the two periods.</p>
+<p>So the H1a contrast of 6.44 against 4.05 compares 2022– with an average over 2013–21:</p>
+<ul>
+<li>Most of the gap is already present between 2013–17 and 2017–21.</li>
+<li>2017–21 to 2022– is a smaller step, 5.03 to 4.05.</li>
+</ul>
+<p>A pre-specified era boundary and an estimated regime boundary answer different questions, so
+both numbers are correct descriptions. They should not be read as the same claim.</p>
+<h2 id="6-differences-across-specifications">6. Differences across specifications<a class="headerlink" href="#6-differences-across-specifications" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Specification</th>
+<th>Full sample (selection; m = 1 date; slopes)</th>
+<th>Recent sample (selection)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary: 2Y, same day</td>
+<td>BIC 1–3, LWZ 1; 2004-04; 0.51 → 4.44</td>
+<td>BIC 1 (2017-10), LWZ 0</td>
+</tr>
+<tr>
+<td>V1: US leg lagged one day</td>
+<td>BIC 1, LWZ 0; 1996-08; −0.02 → 1.46</td>
+<td>BIC 0, LWZ 0</td>
+</tr>
+<tr>
+<td>V2: 10Y</td>
+<td>BIC 3, LWZ 1; 2004-02; −0.72 → 3.75</td>
+<td>BIC 2 (2016-01, 2018-02), LWZ 0</td>
+</tr>
+<tr>
+<td>V3: monthly</td>
+<td>BIC 1, LWZ 1; 2005-03; 0.52 → 7.04</td>
+<td>BIC 0, LWZ 0</td>
+</tr>
+<tr>
+<td>Lag-augmented (p = 1)</td>
+<td>BIC 1–3, LWZ 1; 2004-04; 0.50 → 4.54</td>
+<td>BIC 1 (2017-10), LWZ 0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>10Y (V2).</strong> The full-sample rise is gradual, in three steps: −1.26 | 1.03 (1999-02) | 2.90
+  (2005-12) | 4.59 (2012-02). In the recent sample, BIC isolates a high-slope window from
+  2016-01 to 2018-01 (8.77) between two periods near 4, which matches the 2Y story. The V2
+  recent m = 1 interval at ε = 15 % spans 143 % of the eligible range and is uninformative.</li>
+<li><strong>Monthly (V3).</strong> The full-sample break is in 2005 and of similar shape. No recent-sample
+  break is selected. The unselected m = 1 date is 2023-08, with the slope <em>rising</em> from 5.80 to
+  9.88 over only 37 months.</li>
+<li><strong>Lagged US leg (V1).</strong> Slopes are small throughout, so the association is same-day. Next-day
+  FX does not respond to yesterday's US yield move.</li>
+<li><strong>Lag-augmented model: a different estimand.</strong> It is the same-day slope after conditioning on
+  lagged FX and lagged differential changes, so its coefficients are not comparable with the
+  static slopes. What can be compared is the dates, which agree: 2004-04 and 2017-10.</li>
+</ul>
+<p>Robust across these: a full-sample strengthening around 2004–05, and the absence of a selected
+2022 break.</p>
+<p>Not robust: the number of breaks, the 1980s dates, and the 2015–18 detail.</p>
+<h2 id="7-interval-widths-and-why-their-coverage-is-not-established">7. Interval widths, and why their coverage is not established<a class="headerlink" href="#7-interval-widths-and-why-their-coverage-is-not-established" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cell (m = 1)</th>
+<th>Nominal 95 % interval</th>
+<th>Width</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary full</td>
+<td>2003-07-15 .. 2004-07-30</td>
+<td>381 days</td>
+</tr>
+<tr>
+<td>Lag-augmented full</td>
+<td>2003-07-25 .. 2004-06-30</td>
+<td>341 days</td>
+</tr>
+<tr>
+<td>Lag-augmented recent</td>
+<td>2017-04-26 .. 2019-01-10</td>
+<td>624 days</td>
+</tr>
+<tr>
+<td>V3 full</td>
+<td>2003-02-28 .. 2007-02-28</td>
+<td>1,461 days</td>
+</tr>
+<tr>
+<td>Primary recent</td>
+<td>2017-03-15 .. 2020-07-20</td>
+<td>1,223 days</td>
+</tr>
+<tr>
+<td>V1 full</td>
+<td>1991-05-10 .. 1997-07-29</td>
+<td>2,272 days</td>
+</tr>
+<tr>
+<td>V2 recent, ε = 15 %</td>
+<td>2015-02-02 .. 2024-08-01</td>
+<td>3,468 days, truncated</td>
+</tr>
+</tbody>
+</table>
+<p>Bai's interval is derived for one true break of shrinking size in a correctly specified model.
+Here m is unknown, the model is a deliberate simplification, the errors are heteroskedastic and
+serially correlated, and the dates sit on a month grid.</p>
+<p>In simulations, coverage at nominal 95 % ranged from 76.5 % (ADR 0011 §6) to 97.2 % (ADR 0012
+§3.2), depending on design. <strong>That range is not a bound for these estimates.</strong> Widths are
+reported as a rough sense of how sharply the fit locates a date, not as confidence sets.</p>
+<h2 id="8-competing-economic-interpretations">8. Competing economic interpretations<a class="headerlink" href="#8-competing-economic-interpretations" title="Permanent link">&para;</a></h2>
+<p>None of these is tested here. They are not mutually exclusive.</p>
+<p><strong>1. Changing rate volatility and yield-curve control.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>sd Δdiff (pp)</th>
+<th>sd ΔFX (%)</th>
+<th>corr</th>
+<th>slope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1981 .. 2004-03</td>
+<td>0.093</td>
+<td>0.68</td>
+<td>0.07</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>2004-04 .. 2012</td>
+<td>0.056</td>
+<td>0.67</td>
+<td>0.34</td>
+<td>4.14</td>
+</tr>
+<tr>
+<td>2013 .. 2017-09</td>
+<td>0.030</td>
+<td>0.66</td>
+<td>0.36</td>
+<td>7.97</td>
+</tr>
+<tr>
+<td>2017-10 .. 2021</td>
+<td>0.033</td>
+<td>0.40</td>
+<td>0.42</td>
+<td>5.03</td>
+</tr>
+<tr>
+<td>2022 .. 2026-09</td>
+<td>0.073</td>
+<td>0.68</td>
+<td>0.44</td>
+<td>4.05</td>
+</tr>
+</tbody>
+</table>
+<p>Source: <code>figures/04_rate_volatility.csv</code>, figure 4. The slope equals corr × sd(ΔFX) / sd(Δdiff).</p>
+<ul>
+<li>The high 2013–17 slope comes with an unusually quiet differential: the zero lower bound, then
+  negative rates and yield-curve control pinning the Japanese leg. The correlation in that
+  period was not unusually high.</li>
+<li>After 2017, FX volatility fell to historic lows (2017–21).</li>
+<li>From 2022, rate volatility more than doubled.</li>
+<li>Correlation rose in every period.</li>
+</ul>
+<p>On the correlation measure, the 2022– period shows the <strong>closest</strong> daily co-movement in the
+sample. ADR 0006 had already noted, before H1a was run, that the correlation was higher in
+2022– (0.44 against 0.37).</p>
+<p><strong>The estimand is unchanged.</strong> The H1a slope, % USD/JPY per pp, remains the primary short-run
+sensitivity measure. Correlation and relative volatility are reported only as complementary
+descriptive measures that help read the slope. They are not alternative definitions of
+decoupling chosen after seeing these results. Long-run (level) decoupling remains H1b's
+separate question.</p>
+<p><strong>2. Composition of shocks.</strong> When the differential barely moves, the few days it does move are
+dominated by specific news, such as US data and FOMC days. The slope then describes FX's
+response to those shocks. When rate volatility is broad-based (2022–), it averages over many
+kinds of news, including risk-off moves and intervention days, where yen and yields may move
+differently. A changed slope can therefore reflect a changed mix of shocks rather than a
+changed transmission.</p>
+<p><strong>3. Observation timing (ADR 0012 L19).</strong> FX is the New York noon fix, yields close around
+15:30, and FOMC statements arrive at 14:00–14:15 ET. Afternoon news therefore reaches FX one row
+after yields.</p>
+<ul>
+<li>V1's small slopes say the next-row response is weak on average.</li>
+<li>If the share of afternoon news varied by era, the same-day slope would move with it.</li>
+<li>MOF New York-afternoon interventions (ADR 0012 L21) add the same issue for 2022 and 2024
+  specifically.</li>
+<li>The monthly V3 specification, which is immune to intraday timing, still dates the
+  full-sample rise to 2005 and selects no recent break.</li>
+</ul>
+<p><strong>4. Model dependence.</strong> Dates and counts depend on:</p>
+<ul>
+<li>the criterion (BIC adds breaks, LWZ is conservative);</li>
+<li>the maturity (10Y shows gradual steps);</li>
+<li>the frequency;</li>
+<li>trimming, which decides whether 2022 is even eligible in the full sample.</li>
+</ul>
+<p><strong>5. Level versus change decoupling.</strong> All Phase A models are in daily or monthly changes. Long-run
+divergence between the level of USD/JPY and the differential is H1b's question and is not
+addressed here.</p>
+<h2 id="9-what-phase-a-does-not-establish">9. What Phase A does not establish<a class="headerlink" href="#9-what-phase-a-does-not-establish" title="Permanent link">&para;</a></h2>
+<ul>
+<li>That any break exists, or how many. There are no tests; BIC and LWZ express preferences.</li>
+<li>That 2017-10 or 2004-04 is the date of an economic change. The intervals are wide and nominal.</li>
+<li>That nothing changed around 2022. A forced 2022-01 split still captures 71 % of the best
+  single-break SSR reduction, though it ranks 31st of 115. The exploratory m = 4 partition has
+  a step at 2021-12.</li>
+<li>Any cause. No event comparison has been run (Phase C), and estimated dates near policy events
+  would not imply causation (ADR 0009 §7.4).</li>
+<li>Anything about long-run level decoupling (H1b).</li>
+<li>Any revision of H1a's frozen inconclusive verdict.</li>
+</ul>
+<h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>out/phase_a/selection.csv</code></td>
+<td>m chosen by BIC and LWZ; T, h, candidates and eligible range per cell</td>
+</tr>
+<tr>
+<td><code>out/phase_a/partitions.csv</code></td>
+<td>m = 0…5: SSR, BIC, LWZ, dates</td>
+</tr>
+<tr>
+<td><code>out/phase_a/break_table.csv</code></td>
+<td>Every break with nominal 90/95 % intervals and widths</td>
+</tr>
+<tr>
+<td><code>out/phase_a/regime_table.csv</code></td>
+<td>Regime coefficients and HAC SE</td>
+</tr>
+<tr>
+<td><code>out/phase_a/daily_sensitivity.csv</code></td>
+<td>Primary m = 1 on the daily grid</td>
+</tr>
+<tr>
+<td><code>out/phase_a/figures/01–04</code></td>
+<td>Regime slopes, break map, information criteria, volatility decomposition</td>
+</tr>
+<tr>
+<td><code>out/phase_a/figures/04_rate_volatility.csv</code></td>
+<td>The §8 table</td>
+</tr>
+</tbody>
+</table>
+<p>Reproduce:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>research/adr0007/run_breaks.py
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>research/adr0007/phase_a_figures.py
+</code></pre></div>
+<h2 id="appendix-a-post-hoc-checks-4-5-not-committed-as-output">Appendix A: post hoc checks (§4, §5), not committed as output<a class="headerlink" href="#appendix-a-post-hoc-checks-4-5-not-committed-as-output" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"research/adr0007"</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">data</span><span class="w"> </span><span class="kn">import</span> <span class="n">cell</span>
+
+<span class="n">c</span> <span class="o">=</span> <span class="n">cell</span><span class="p">(</span><span class="s2">"primary"</span><span class="p">,</span> <span class="s2">"recent"</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">)</span>
+<span class="n">T</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ssr</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(((</span><span class="n">y</span> <span class="o">-</span> <span class="n">X</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+
+<span class="c1"># §4: single-break SSR profile over the same eligible month-start candidates</span>
+<span class="n">s0</span> <span class="o">=</span> <span class="n">ssr</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">xm</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+<span class="n">prof</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">dates</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="n">ssr</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">xm</span><span class="p">[:</span><span class="n">k</span><span class="p">],</span> <span class="n">c</span><span class="o">.</span><span class="n">y</span><span class="p">[:</span><span class="n">k</span><span class="p">])</span> <span class="o">+</span> <span class="n">ssr</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">xm</span><span class="p">[</span><span class="n">k</span><span class="p">:],</span> <span class="n">c</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">k</span><span class="p">:]))</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">month_grid</span>
+        <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">h</span> <span class="o">&lt;=</span> <span class="n">k</span> <span class="o">&lt;=</span> <span class="n">T</span> <span class="o">-</span> <span class="n">c</span><span class="o">.</span><span class="n">h</span>
+    <span class="p">],</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"date"</span><span class="p">,</span> <span class="s2">"ssr"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">prof</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">]</span> <span class="o">=</span> <span class="n">prof</span><span class="o">.</span><span class="n">ssr</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prof</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"ssr"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">31</span><span class="p">))</span>
+<span class="c1"># §5: exact pooled-OLS decomposition of the 2013-21 slope</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"date"</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">dates</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">xm</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]})</span>
+<span class="n">P</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">date</span> <span class="o">&lt;=</span> <span class="s2">"2021-12-31"</span><span class="p">]</span>
+<span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="n">P</span><span class="p">[</span><span class="n">P</span><span class="o">.</span><span class="n">date</span> <span class="o">&lt;</span> <span class="s2">"2017-10-02"</span><span class="p">],</span> <span class="n">P</span><span class="p">[</span><span class="n">P</span><span class="o">.</span><span class="n">date</span> <span class="o">&gt;=</span> <span class="s2">"2017-10-02"</span><span class="p">]]</span>
+<span class="n">sxx</span> <span class="o">=</span> <span class="p">[((</span><span class="n">s</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">s</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">g</span><span class="p">]</span>
+<span class="n">sxy</span> <span class="o">=</span> <span class="p">[((</span><span class="n">s</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">s</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">s</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">g</span><span class="p">]</span>
+<span class="n">bxx</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">P</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">g</span><span class="p">)</span>
+<span class="n">bxy</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">P</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">P</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">g</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">((</span><span class="nb">sum</span><span class="p">(</span><span class="n">sxy</span><span class="p">)</span> <span class="o">+</span> <span class="n">bxy</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">sxx</span><span class="p">)</span> <span class="o">+</span> <span class="n">bxx</span><span class="p">))</span>  <span class="c1"># = pooled slope</span>
+</code></pre></div>
+<h2 id="erratum-2026-11-24">Erratum, 2026-11-24<a class="headerlink" href="#erratum-2026-11-24" title="Permanent link">&para;</a></h2>
+<p><strong>Where:</strong> the second Summary bullet. The §4 table reports the same per-observation values without
+stating their scale.</p>
+<p><strong>What was wrong.</strong> The report describes the recent-sample BIC margin as "small (ΔBIC = −0.0049)".
+That description is incorrect, because it reads the number on the wrong scale.</p>
+<p>The value itself is correct. Phase A computes both criteria per observation (ADR 0007 §5.2;
+<code>kagura.breaks.bic</code> and <code>lwz</code>):</p>
+<ul>
+<li>BIC = ln(S/n) + p*·ln(n)/n</li>
+<li>LWZ = ln(S/(n − p<em>)) + p</em>·c₀(ln n)^(2+δ₀)/n</li>
+</ul>
+<p>Multiplied by n = 3,052, the m = 1 against m = 0 differences in the primary recent cell at
+ε = 15 %, 10 % and 5 % are:</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Per observation</th>
+<th style="text-align: right;">Total-sample scale (× n)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BIC</td>
+<td style="text-align: right;">−0.00486</td>
+<td style="text-align: right;">−14.8</td>
+</tr>
+<tr>
+<td>LWZ</td>
+<td style="text-align: right;">+0.01154</td>
+<td style="text-align: right;">+35.2</td>
+</tr>
+</tbody>
+</table>
+<p>The −14.8 is the sum of a fit improvement of n·ln(S₁/S₀) = −38.9 and a BIC penalty of
+3·ln n = +24.1. LWZ's penalty for the same break is about +71.1, which exceeds the fit
+improvement.</p>
+<p><strong>The criteria therefore disagree clearly, not marginally.</strong> Neither value is a test of whether a
+break exists. Neither criterion has been validated for these heteroskedastic, serially correlated
+daily errors, so the magnitudes are model-selection preferences, not probabilities.</p>
+<p><strong>What is unchanged:</strong> every number, date, selection and output file in this report, and the
+frozen methodology.</p>
+<p><strong>Source:</strong> <code>paper/supplement/out/s3_ic_margins.csv</code>, generated by <code>paper/supplement/post_hoc.py</code>
+from the committed <code>out/phase_a/partitions.csv</code>.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../learning/reports/02-h1b-long-run-fundamentals/" class="md-footer__link md-footer__link--prev" aria-label="Previous: H1b · Long-run fundamentals">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                H1b · Long-run fundamentals
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../phase-c-results/" class="md-footer__link md-footer__link--next" aria-label="Next: Phase C · Policy events">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Phase C · Policy events
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Data: Board of Governors of the Federal Reserve System and U.S. Bureau of Labor Statistics, retrieved from FRED, Federal Reserve Bank of St. Louis; Ministry of Finance Japan (PDL 1.0, edited by KAGURA); Bank for International Settlements. Terms and attribution: Reproducibility, Data provenance.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.path", "toc.follow", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../assets/public.js"></script>
+      
+        <script src="../../assets/mathjax.js"></script>
+      
+        <script src="../../assets/vendor/tex-svg.js"></script>
+      
+        <script src="../../assets/vendor/plotly.min.js"></script>
+      
+        <script src="../../assets/charts.js"></script>
+      
+    
+  </body>
+</html>
